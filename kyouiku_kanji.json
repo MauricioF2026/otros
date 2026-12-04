@@ -1,0 +1,9804 @@
+{
+  "nombre": "Kyōiku Kanji",
+  "version": 1,
+  "fecha_exportacion": "2026-12-04T03:06:40.515Z",
+  "total_grados": 6,
+  "total_kanji": 1006,
+  "grados": [
+    {
+      "numero": 1,
+      "nombre": "Kyōiku kanji Primer Grado (80 kanjis)",
+      "cantidad": 80,
+      "esperado": 80,
+      "kanji": [
+        {
+          "kanji": "一",
+          "significado": "uno",
+          "on": [
+            "イチ",
+            "イツ"
+          ],
+          "kun": [
+            "ひと.つ"
+          ]
+        },
+        {
+          "kanji": "二",
+          "significado": "dos",
+          "on": [
+            "二",
+            "ジ"
+          ],
+          "kun": [
+            "ふた.つ"
+          ]
+        },
+        {
+          "kanji": "三",
+          "significado": "tres",
+          "on": [
+            "サン"
+          ],
+          "kun": [
+            "み",
+            "み.つ",
+            "みっ.つ"
+          ]
+        },
+        {
+          "kanji": "四",
+          "significado": "cuatro",
+          "on": [
+            "シ"
+          ],
+          "kun": [
+            "よ",
+            "よ.つ",
+            "よっ.つ",
+            "よん"
+          ]
+        },
+        {
+          "kanji": "五",
+          "significado": "cinco",
+          "on": [
+            "ゴ"
+          ],
+          "kun": [
+            "いつ",
+            "いつ.つ"
+          ]
+        },
+        {
+          "kanji": "六",
+          "significado": "seis",
+          "on": [
+            "ロク"
+          ],
+          "kun": [
+            "む",
+            "む.つ",
+            "むっ.つ",
+            "むい"
+          ]
+        },
+        {
+          "kanji": "七",
+          "significado": "siete",
+          "on": [
+            "シチ"
+          ],
+          "kun": [
+            "なな",
+            "なな.つ",
+            "なの"
+          ]
+        },
+        {
+          "kanji": "八",
+          "significado": "ocho",
+          "on": [
+            "ハチ"
+          ],
+          "kun": [
+            "や",
+            "や.つ",
+            "やっ.つ",
+            "よう"
+          ]
+        },
+        {
+          "kanji": "九",
+          "significado": "nueve",
+          "on": [
+            "ク",
+            "キュウ"
+          ],
+          "kun": [
+            "ここの.つ"
+          ]
+        },
+        {
+          "kanji": "十",
+          "significado": "diez",
+          "on": [
+            "ジュウ"
+          ],
+          "kun": [
+            "とお"
+          ]
+        },
+        {
+          "kanji": "百",
+          "significado": "cien",
+          "on": [
+            "ヒャク"
+          ],
+          "kun": [
+            "もも"
+          ]
+        },
+        {
+          "kanji": "千",
+          "significado": "mil",
+          "on": [
+            "セン"
+          ],
+          "kun": [
+            "ち"
+          ]
+        },
+        {
+          "kanji": "上",
+          "significado": "arriba",
+          "on": [
+            "ジョウ"
+          ],
+          "kun": [
+            "うえ",
+            "うわ-",
+            "かみ",
+            "あ.げる",
+            "あ.がる",
+            "あ.がり",
+            "のぼ.る",
+            "のぼ.せる",
+            "のぼ.す",
+            "たてまつ"
+          ]
+        },
+        {
+          "kanji": "下",
+          "significado": "abajo",
+          "on": [
+            "カ",
+            "ゲ"
+          ],
+          "kun": [
+            "した",
+            "しも",
+            "もと",
+            "さ.げる",
+            "さ.がる",
+            "くだ.る",
+            "くだ.す",
+            "くだ.さる",
+            "お.ろす",
+            "お.りる"
+          ]
+        },
+        {
+          "kanji": "左",
+          "significado": "izquierda",
+          "on": [
+            "サ"
+          ],
+          "kun": [
+            "ひだり"
+          ]
+        },
+        {
+          "kanji": "右",
+          "significado": "derecha",
+          "on": [
+            "ウ",
+            "ユウ"
+          ],
+          "kun": [
+            "みぎ"
+          ]
+        },
+        {
+          "kanji": "中",
+          "significado": "dentro, en medio",
+          "on": [
+            "チュウ"
+          ],
+          "kun": [
+            "なか",
+            "うち",
+            "あた.る"
+          ]
+        },
+        {
+          "kanji": "大",
+          "significado": "grande",
+          "on": [
+            "ダイ",
+            "タイ"
+          ],
+          "kun": [
+            "おお.きい"
+          ]
+        },
+        {
+          "kanji": "小",
+          "significado": "pequeño",
+          "on": [
+            "ショウ"
+          ],
+          "kun": [
+            "ちい.さい"
+          ]
+        },
+        {
+          "kanji": "月",
+          "significado": "mes, luna",
+          "on": [
+            "ガツ",
+            "ゲツ"
+          ],
+          "kun": [
+            "つき"
+          ]
+        },
+        {
+          "kanji": "日",
+          "significado": "día, sol",
+          "on": [
+            "ニチ",
+            "ジツ"
+          ],
+          "kun": [
+            "ひ",
+            "-び",
+            ".か"
+          ]
+        },
+        {
+          "kanji": "年",
+          "significado": "año",
+          "on": [
+            "ネン"
+          ],
+          "kun": [
+            "とし"
+          ]
+        },
+        {
+          "kanji": "早",
+          "significado": "temprano",
+          "on": [
+            "ソウ",
+            "サッ"
+          ],
+          "kun": [
+            "はや.い"
+          ]
+        },
+        {
+          "kanji": "木",
+          "significado": "árbol",
+          "on": [
+            "モク",
+            "ボク"
+          ],
+          "kun": [
+            "き"
+          ]
+        },
+        {
+          "kanji": "林",
+          "significado": "arboleda",
+          "on": [
+            "リン"
+          ],
+          "kun": [
+            "はやし"
+          ]
+        },
+        {
+          "kanji": "山",
+          "significado": "montaña",
+          "on": [
+            "サン"
+          ],
+          "kun": [
+            "やま"
+          ]
+        },
+        {
+          "kanji": "川",
+          "significado": "río",
+          "on": [
+            "セン"
+          ],
+          "kun": [
+            "かわ"
+          ]
+        },
+        {
+          "kanji": "土",
+          "significado": "tierra",
+          "on": [
+            "ド"
+          ],
+          "kun": [
+            "つち"
+          ]
+        },
+        {
+          "kanji": "空",
+          "significado": "cielo",
+          "on": [
+            "クウ"
+          ],
+          "kun": [
+            "そら",
+            "あ.く",
+            "あ.き",
+            "あ.ける",
+            "から",
+            "す.く",
+            "す.かす",
+            "むな.しい"
+          ]
+        },
+        {
+          "kanji": "田",
+          "significado": "campo de arroz",
+          "on": [
+            "デン"
+          ],
+          "kun": [
+            "た"
+          ]
+        },
+        {
+          "kanji": "天",
+          "significado": "paraíso",
+          "on": [
+            "テン"
+          ],
+          "kun": [
+            "あま"
+          ]
+        },
+        {
+          "kanji": "生",
+          "significado": "vida",
+          "on": [
+            "セイ",
+            "ショウ"
+          ],
+          "kun": [
+            "い.きる",
+            "う.む",
+            "なま"
+          ]
+        },
+        {
+          "kanji": "花",
+          "significado": "flor",
+          "on": [
+            "カ"
+          ],
+          "kun": [
+            "はな"
+          ]
+        },
+        {
+          "kanji": "草",
+          "significado": "hierba",
+          "on": [
+            "ソウ"
+          ],
+          "kun": [
+            "くさ"
+          ]
+        },
+        {
+          "kanji": "虫",
+          "significado": "insecto",
+          "on": [
+            "チュウ"
+          ],
+          "kun": [
+            "むし"
+          ]
+        },
+        {
+          "kanji": "犬",
+          "significado": "perro",
+          "on": [
+            "ケン"
+          ],
+          "kun": [
+            "いぬ"
+          ]
+        },
+        {
+          "kanji": "人",
+          "significado": "persona",
+          "on": [
+            "ジン",
+            "ニン"
+          ],
+          "kun": [
+            "ひと"
+          ]
+        },
+        {
+          "kanji": "名",
+          "significado": "nombre",
+          "on": [
+            "メイ",
+            "ミョウ"
+          ],
+          "kun": [
+            "な"
+          ]
+        },
+        {
+          "kanji": "女",
+          "significado": "mujer",
+          "on": [
+            "ジョ",
+            "ニョ"
+          ],
+          "kun": [
+            "おんな"
+          ]
+        },
+        {
+          "kanji": "男",
+          "significado": "hombre",
+          "on": [
+            "ダン",
+            "ナン"
+          ],
+          "kun": [
+            "おとこ"
+          ]
+        },
+        {
+          "kanji": "子",
+          "significado": "niño",
+          "on": [
+            "シ",
+            "ㇲ"
+          ],
+          "kun": [
+            "こ"
+          ]
+        },
+        {
+          "kanji": "目",
+          "significado": "ojo",
+          "on": [
+            "モク"
+          ],
+          "kun": [
+            "め"
+          ]
+        },
+        {
+          "kanji": "耳",
+          "significado": "oreja",
+          "on": [
+            "ジ",
+            "二"
+          ],
+          "kun": [
+            "みみ"
+          ]
+        },
+        {
+          "kanji": "口",
+          "significado": "boca",
+          "on": [
+            "コウ"
+          ],
+          "kun": [
+            "くち"
+          ]
+        },
+        {
+          "kanji": "手",
+          "significado": "mano",
+          "on": [
+            "シュ"
+          ],
+          "kun": [
+            "て"
+          ]
+        },
+        {
+          "kanji": "足",
+          "significado": "pierna",
+          "on": [
+            "ソク"
+          ],
+          "kun": [
+            "あし"
+          ]
+        },
+        {
+          "kanji": "見",
+          "significado": "ver",
+          "on": [
+            "ケン"
+          ],
+          "kun": [
+            "み.る"
+          ]
+        },
+        {
+          "kanji": "音",
+          "significado": "sonido",
+          "on": [
+            "オン"
+          ],
+          "kun": [
+            "ね",
+            "おと"
+          ]
+        },
+        {
+          "kanji": "力",
+          "significado": "fuerza",
+          "on": [
+            "リキ",
+            "リョク"
+          ],
+          "kun": [
+            "ちから"
+          ]
+        },
+        {
+          "kanji": "気",
+          "significado": "espíritu",
+          "on": [
+            "キ",
+            "ケ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "円",
+          "significado": "círculo, yen",
+          "on": [
+            "エン"
+          ],
+          "kun": [
+            "まる"
+          ]
+        },
+        {
+          "kanji": "入",
+          "significado": "entrar",
+          "on": [
+            "ニュウ"
+          ],
+          "kun": [
+            "はい.る",
+            "い.る"
+          ]
+        },
+        {
+          "kanji": "出",
+          "significado": "salir",
+          "on": [
+            "シュツ"
+          ],
+          "kun": [
+            "で.る",
+            "-で",
+            "だ.す",
+            ".だ.す",
+            "い.でる",
+            "い.だす"
+          ]
+        },
+        {
+          "kanji": "立",
+          "significado": "levantarse",
+          "on": [
+            "リツ"
+          ],
+          "kun": [
+            "た",
+            "つ"
+          ]
+        },
+        {
+          "kanji": "休",
+          "significado": "descansar",
+          "on": [
+            "キュウ"
+          ],
+          "kun": [
+            "やす.む"
+          ]
+        },
+        {
+          "kanji": "先",
+          "significado": "anterior",
+          "on": [
+            "セン"
+          ],
+          "kun": [
+            "さき",
+            "ま.ず"
+          ]
+        },
+        {
+          "kanji": "夕",
+          "significado": "tarde",
+          "on": [
+            "セキ"
+          ],
+          "kun": [
+            "ゆう"
+          ]
+        },
+        {
+          "kanji": "本",
+          "significado": "libro",
+          "on": [
+            "ホン"
+          ],
+          "kun": [
+            "もと"
+          ]
+        },
+        {
+          "kanji": "文",
+          "significado": "escritura",
+          "on": [
+            "ブン",
+            "モン"
+          ],
+          "kun": [
+            "ふみ",
+            "あや"
+          ]
+        },
+        {
+          "kanji": "字",
+          "significado": "carácter",
+          "on": [
+            "ジ"
+          ],
+          "kun": [
+            "あざ",
+            "あざな",
+            ".な"
+          ]
+        },
+        {
+          "kanji": "学",
+          "significado": "estudio",
+          "on": [
+            "ガク"
+          ],
+          "kun": [
+            "まな.ぶ"
+          ]
+        },
+        {
+          "kanji": "校",
+          "significado": "escuela",
+          "on": [
+            "コウ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "村",
+          "significado": "pueblo",
+          "on": [
+            "ソン"
+          ],
+          "kun": [
+            "むら"
+          ]
+        },
+        {
+          "kanji": "町",
+          "significado": "ciudad",
+          "on": [
+            "チョウ"
+          ],
+          "kun": [
+            "まち"
+          ]
+        },
+        {
+          "kanji": "森",
+          "significado": "bosque",
+          "on": [
+            "シン"
+          ],
+          "kun": [
+            "もり"
+          ]
+        },
+        {
+          "kanji": "正",
+          "significado": "correcto",
+          "on": [
+            "セイ"
+          ],
+          "kun": [
+            "ただ.しい"
+          ]
+        },
+        {
+          "kanji": "水",
+          "significado": "agua",
+          "on": [
+            "スイ"
+          ],
+          "kun": [
+            "みず"
+          ]
+        },
+        {
+          "kanji": "火",
+          "significado": "fuego",
+          "on": [
+            "カ"
+          ],
+          "kun": [
+            "ひ"
+          ]
+        },
+        {
+          "kanji": "玉",
+          "significado": "bola, joya",
+          "on": [
+            "ギョク"
+          ],
+          "kun": [
+            "たま"
+          ]
+        },
+        {
+          "kanji": "王",
+          "significado": "rey",
+          "on": [
+            "オウ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "石",
+          "significado": "piedra",
+          "on": [
+            "セキ"
+          ],
+          "kun": [
+            "いし"
+          ]
+        },
+        {
+          "kanji": "竹",
+          "significado": "bambú",
+          "on": [
+            "チク"
+          ],
+          "kun": [
+            "タケ"
+          ]
+        },
+        {
+          "kanji": "糸",
+          "significado": "hilo",
+          "on": [
+            "シ"
+          ],
+          "kun": [
+            "いと"
+          ]
+        },
+        {
+          "kanji": "貝",
+          "significado": "concha",
+          "on": [
+            "バイ"
+          ],
+          "kun": [
+            "かい"
+          ]
+        },
+        {
+          "kanji": "車",
+          "significado": "coche",
+          "on": [
+            "シャ"
+          ],
+          "kun": [
+            "くるま"
+          ]
+        },
+        {
+          "kanji": "金",
+          "significado": "oro",
+          "on": [
+            "キン"
+          ],
+          "kun": [
+            "かね"
+          ]
+        },
+        {
+          "kanji": "雨",
+          "significado": "lluvia",
+          "on": [
+            "ウ"
+          ],
+          "kun": [
+            "あめ"
+          ]
+        },
+        {
+          "kanji": "赤",
+          "significado": "rojo",
+          "on": [
+            "セキ"
+          ],
+          "kun": [
+            "あか"
+          ]
+        },
+        {
+          "kanji": "青",
+          "significado": "azul",
+          "on": [
+            "セイ"
+          ],
+          "kun": [
+            "あお"
+          ]
+        },
+        {
+          "kanji": "白",
+          "significado": "blanco",
+          "on": [
+            "ハク",
+            "ビャク"
+          ],
+          "kun": [
+            "しろ",
+            "しら-",
+            "しろ.い"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "nombre": "Kyōiku kanji Segundo Grado (160 kanjis)",
+      "cantidad": 160,
+      "esperado": 160,
+      "kanji": [
+        {
+          "kanji": "数",
+          "significado": "números",
+          "on": [
+            "スウ"
+          ],
+          "kun": [
+            "かず",
+            "かぞ.える",
+            "しばしば",
+            "せ.める",
+            "わずらわ.しい"
+          ]
+        },
+        {
+          "kanji": "多",
+          "significado": "mucho",
+          "on": [
+            "タ"
+          ],
+          "kun": [
+            "おお.い",
+            "まさ.に",
+            "まさ.る"
+          ]
+        },
+        {
+          "kanji": "少",
+          "significado": "un poco",
+          "on": [
+            "ショウ"
+          ],
+          "kun": [
+            "すく.ない",
+            "すこ.し"
+          ]
+        },
+        {
+          "kanji": "万",
+          "significado": "diez mil",
+          "on": [
+            "マン"
+          ],
+          "kun": [
+            "よろず"
+          ]
+        },
+        {
+          "kanji": "半",
+          "significado": "mitad, y media",
+          "on": [
+            "ハン"
+          ],
+          "kun": [
+            "なか.ば"
+          ]
+        },
+        {
+          "kanji": "形",
+          "significado": "forma",
+          "on": [
+            "ケイ",
+            "ギョウ"
+          ],
+          "kun": [
+            "かたち"
+          ]
+        },
+        {
+          "kanji": "太",
+          "significado": "gordo",
+          "on": [
+            "タ"
+          ],
+          "kun": [
+            "ふと.い",
+            "ふと.る"
+          ]
+        },
+        {
+          "kanji": "細",
+          "significado": "delgado",
+          "on": [
+            "サイ"
+          ],
+          "kun": [
+            "ほそ.い",
+            "ほそ.る",
+            "こま.か",
+            "こま.かい"
+          ]
+        },
+        {
+          "kanji": "広",
+          "significado": "ancho",
+          "on": [
+            "コウ"
+          ],
+          "kun": [
+            "ひろ.い",
+            "ひろ.まる",
+            "ひろ.める",
+            "ひろ.がる",
+            "ひろ.げる"
+          ]
+        },
+        {
+          "kanji": "長",
+          "significado": "largo",
+          "on": [
+            "チョウ"
+          ],
+          "kun": [
+            "なが.い",
+            "おさ"
+          ]
+        },
+        {
+          "kanji": "点",
+          "significado": "puntos",
+          "on": [
+            "テン"
+          ],
+          "kun": [
+            "ぼち"
+          ]
+        },
+        {
+          "kanji": "丸",
+          "significado": "círculo, redondo",
+          "on": [
+            "ガン"
+          ],
+          "kun": [
+            "まる"
+          ]
+        },
+        {
+          "kanji": "交",
+          "significado": "mezcla",
+          "on": [
+            "コウ"
+          ],
+          "kun": [
+            "まじ.わる",
+            "まじ.える",
+            "ま.じる",
+            "ま.ざる",
+            "ま.ぜる",
+            "か.う",
+            "か.わす"
+          ]
+        },
+        {
+          "kanji": "光",
+          "significado": "brillo",
+          "on": [
+            "コウ"
+          ],
+          "kun": [
+            "ひか.る",
+            "ひかり"
+          ]
+        },
+        {
+          "kanji": "角",
+          "significado": "esquina",
+          "on": [
+            "カク"
+          ],
+          "kun": [
+            "かど",
+            "つの"
+          ]
+        },
+        {
+          "kanji": "計",
+          "significado": "medida",
+          "on": [
+            "ケイ"
+          ],
+          "kun": [
+            "はか.る"
+          ]
+        },
+        {
+          "kanji": "直",
+          "significado": "de inmediato, recto, correcto",
+          "on": [
+            "チョク",
+            "ジキ"
+          ],
+          "kun": [
+            "ただ.ちに",
+            "なお.す"
+          ]
+        },
+        {
+          "kanji": "線",
+          "significado": "línea, cable",
+          "on": [
+            "セン"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "矢",
+          "significado": "flecha",
+          "on": [
+            "シ"
+          ],
+          "kun": [
+            "や"
+          ]
+        },
+        {
+          "kanji": "弱",
+          "significado": "débil",
+          "on": [
+            "ジャク"
+          ],
+          "kun": [
+            "よわ.い",
+            "よわ.る",
+            "よわ.まる",
+            "よわ.める"
+          ]
+        },
+        {
+          "kanji": "強",
+          "significado": "fuerte",
+          "on": [
+            "キョウ"
+          ],
+          "kun": [
+            "つよ.い",
+            "つよ.まる",
+            "つよ.める",
+            "し.いる",
+            "こわ.い"
+          ]
+        },
+        {
+          "kanji": "高",
+          "significado": "alto",
+          "on": [
+            "コウ"
+          ],
+          "kun": [
+            "たか.い",
+            "たか",
+            ".だか",
+            "たか.まる",
+            "たか.める"
+          ]
+        },
+        {
+          "kanji": "同",
+          "significado": "igual",
+          "on": [
+            "ドウ"
+          ],
+          "kun": [
+            "おな",
+            "じ"
+          ]
+        },
+        {
+          "kanji": "親",
+          "significado": "padres",
+          "on": [
+            "シン"
+          ],
+          "kun": [
+            "おや",
+            "した.しい",
+            "した.しむ"
+          ]
+        },
+        {
+          "kanji": "母",
+          "significado": "madre",
+          "on": [
+            "ボ"
+          ],
+          "kun": [
+            "はは",
+            "も"
+          ]
+        },
+        {
+          "kanji": "父",
+          "significado": "padre",
+          "on": [
+            "フ"
+          ],
+          "kun": [
+            "ちち"
+          ]
+        },
+        {
+          "kanji": "姉",
+          "significado": "hermana mayor",
+          "on": [
+            "シ"
+          ],
+          "kun": [
+            "あね",
+            "はは"
+          ]
+        },
+        {
+          "kanji": "兄",
+          "significado": "hermano mayor",
+          "on": [
+            "ケイ",
+            "キョウ"
+          ],
+          "kun": [
+            "あに"
+          ]
+        },
+        {
+          "kanji": "弟",
+          "significado": "hermano menor",
+          "on": [
+            "テイ",
+            "ダイ"
+          ],
+          "kun": [
+            "おとうと"
+          ]
+        },
+        {
+          "kanji": "妹",
+          "significado": "hermana menor",
+          "on": [
+            "マイ"
+          ],
+          "kun": [
+            "いもうと"
+          ]
+        },
+        {
+          "kanji": "自",
+          "significado": "uno mismo",
+          "on": [
+            "じ",
+            "し"
+          ],
+          "kun": [
+            "みずか.ら"
+          ]
+        },
+        {
+          "kanji": "友",
+          "significado": "amigo",
+          "on": [
+            "ユウ"
+          ],
+          "kun": [
+            "とも"
+          ]
+        },
+        {
+          "kanji": "体",
+          "significado": "cuerpo",
+          "on": [
+            "タイ"
+          ],
+          "kun": [
+            "からだ"
+          ]
+        },
+        {
+          "kanji": "毛",
+          "significado": "pelaje, vello",
+          "on": [
+            "mō"
+          ],
+          "kun": [
+            "け"
+          ]
+        },
+        {
+          "kanji": "頭",
+          "significado": "cabeza",
+          "on": [
+            "tō"
+          ],
+          "kun": [
+            "あたま"
+          ]
+        },
+        {
+          "kanji": "顔",
+          "significado": "cara",
+          "on": [
+            "gan"
+          ],
+          "kun": [
+            "かお"
+          ]
+        },
+        {
+          "kanji": "首",
+          "significado": "cuello",
+          "on": [
+            "シュ"
+          ],
+          "kun": [
+            "くび"
+          ]
+        },
+        {
+          "kanji": "心",
+          "significado": "corazón",
+          "on": [
+            "シン"
+          ],
+          "kun": [
+            "こころ"
+          ]
+        },
+        {
+          "kanji": "時",
+          "significado": "tiempo",
+          "on": [
+            "ジ"
+          ],
+          "kun": [
+            "とき"
+          ]
+        },
+        {
+          "kanji": "曜",
+          "significado": "día de la semana",
+          "on": [
+            "よう"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "朝",
+          "significado": "mañana",
+          "on": [
+            "chō"
+          ],
+          "kun": [
+            "あさ"
+          ]
+        },
+        {
+          "kanji": "昼",
+          "significado": "tarde",
+          "on": [
+            "チュウ"
+          ],
+          "kun": [
+            "ひる"
+          ]
+        },
+        {
+          "kanji": "夜",
+          "significado": "noche",
+          "on": [
+            "ヤ"
+          ],
+          "kun": [
+            "よる"
+          ]
+        },
+        {
+          "kanji": "分",
+          "significado": "minuto, entender",
+          "on": [
+            "フン",
+            "ブン"
+          ],
+          "kun": [
+            "わ.かる"
+          ]
+        },
+        {
+          "kanji": "週",
+          "significado": "semana",
+          "on": [
+            "しゅう"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "春",
+          "significado": "primavera",
+          "on": [
+            "シュン"
+          ],
+          "kun": [
+            "はる"
+          ]
+        },
+        {
+          "kanji": "夏",
+          "significado": "verano",
+          "on": [
+            "カ"
+          ],
+          "kun": [
+            "なつ"
+          ]
+        },
+        {
+          "kanji": "秋",
+          "significado": "otoño",
+          "on": [
+            "シュウ"
+          ],
+          "kun": [
+            "あき"
+          ]
+        },
+        {
+          "kanji": "冬",
+          "significado": "invierno",
+          "on": [
+            "tō"
+          ],
+          "kun": [
+            "ふゆ"
+          ]
+        },
+        {
+          "kanji": "今",
+          "significado": "ahora",
+          "on": [
+            "コン"
+          ],
+          "kun": [
+            "いま"
+          ]
+        },
+        {
+          "kanji": "新",
+          "significado": "nuevo",
+          "on": [
+            "シン"
+          ],
+          "kun": [
+            "あたら.しい"
+          ]
+        },
+        {
+          "kanji": "古",
+          "significado": "viejo",
+          "on": [
+            "コ"
+          ],
+          "kun": [
+            "ふる.い"
+          ]
+        },
+        {
+          "kanji": "間",
+          "significado": "intervalo de tiempo, espacio",
+          "on": [
+            "カン",
+            "ケン"
+          ],
+          "kun": [
+            "ま",
+            "あいだ"
+          ]
+        },
+        {
+          "kanji": "方",
+          "significado": "persona, manera",
+          "on": [
+            "hō"
+          ],
+          "kun": [
+            "かた"
+          ]
+        },
+        {
+          "kanji": "北",
+          "significado": "norte",
+          "on": [
+            "ホク"
+          ],
+          "kun": [
+            "きた"
+          ]
+        },
+        {
+          "kanji": "南",
+          "significado": "sur",
+          "on": [
+            "ナン"
+          ],
+          "kun": [
+            "みなみ"
+          ]
+        },
+        {
+          "kanji": "東",
+          "significado": "este",
+          "on": [
+            "tō"
+          ],
+          "kun": [
+            "ひがし",
+            "あずま"
+          ]
+        },
+        {
+          "kanji": "西",
+          "significado": "oeste",
+          "on": [
+            "sei",
+            "sai"
+          ],
+          "kun": [
+            "にし"
+          ]
+        },
+        {
+          "kanji": "遠",
+          "significado": "lejos",
+          "on": [
+            "エン"
+          ],
+          "kun": [
+            "tō.i"
+          ]
+        },
+        {
+          "kanji": "近",
+          "significado": "cerca",
+          "on": [
+            "キン"
+          ],
+          "kun": [
+            "ちか.い"
+          ]
+        },
+        {
+          "kanji": "前",
+          "significado": "antes, delante de",
+          "on": [
+            "ゼン"
+          ],
+          "kun": [
+            "まえ"
+          ]
+        },
+        {
+          "kanji": "後",
+          "significado": "detrás, después de",
+          "on": [
+            "ゴ",
+            "コウ"
+          ],
+          "kun": [
+            "のち",
+            "うし.ろ",
+            "あと"
+          ]
+        },
+        {
+          "kanji": "内",
+          "significado": "dentro",
+          "on": [
+            "ナイ"
+          ],
+          "kun": [
+            "うち"
+          ]
+        },
+        {
+          "kanji": "外",
+          "significado": "fuera",
+          "on": [
+            "ガイ",
+            "ゲ"
+          ],
+          "kun": [
+            "そと",
+            "ほか",
+            "はず.す"
+          ]
+        },
+        {
+          "kanji": "場",
+          "significado": "lugar",
+          "on": [
+            "jō"
+          ],
+          "kun": [
+            "ば"
+          ]
+        },
+        {
+          "kanji": "地",
+          "significado": "tierra",
+          "on": [
+            "chi",
+            "ji"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "国",
+          "significado": "país",
+          "on": [
+            "コク"
+          ],
+          "kun": [
+            "くに"
+          ]
+        },
+        {
+          "kanji": "園",
+          "significado": "parque, jardín",
+          "on": [
+            "エン"
+          ],
+          "kun": [
+            "その"
+          ]
+        },
+        {
+          "kanji": "谷",
+          "significado": "valle",
+          "on": [
+            "コク"
+          ],
+          "kun": [
+            "たに"
+          ]
+        },
+        {
+          "kanji": "野",
+          "significado": "llanura",
+          "on": [
+            "ヤ"
+          ],
+          "kun": [
+            "ノ"
+          ]
+        },
+        {
+          "kanji": "原",
+          "significado": "prado",
+          "on": [
+            "ゲン"
+          ],
+          "kun": [
+            "はら"
+          ]
+        },
+        {
+          "kanji": "里",
+          "significado": "aldea, pueblo",
+          "on": [
+            "リ"
+          ],
+          "kun": [
+            "さと"
+          ]
+        },
+        {
+          "kanji": "市",
+          "significado": "ciudad",
+          "on": [
+            "シ"
+          ],
+          "kun": [
+            "いち"
+          ]
+        },
+        {
+          "kanji": "京",
+          "significado": "capital",
+          "on": [
+            "kyō",
+            "kei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "風",
+          "significado": "viento",
+          "on": [
+            "fū"
+          ],
+          "kun": [
+            "かぜ"
+          ]
+        },
+        {
+          "kanji": "雪",
+          "significado": "nieve",
+          "on": [
+            "セツ"
+          ],
+          "kun": [
+            "ゆき"
+          ]
+        },
+        {
+          "kanji": "雲",
+          "significado": "nube",
+          "on": [
+            "ウン"
+          ],
+          "kun": [
+            "くも"
+          ]
+        },
+        {
+          "kanji": "池",
+          "significado": "lago",
+          "on": [
+            "chi"
+          ],
+          "kun": [
+            "ike"
+          ]
+        },
+        {
+          "kanji": "海",
+          "significado": "mar",
+          "on": [
+            "kai"
+          ],
+          "kun": [
+            "umi"
+          ]
+        },
+        {
+          "kanji": "岩",
+          "significado": "roca",
+          "on": [
+            "gan"
+          ],
+          "kun": [
+            "iwa"
+          ]
+        },
+        {
+          "kanji": "星",
+          "significado": "estrella",
+          "on": [
+            "sei"
+          ],
+          "kun": [
+            "hoshi"
+          ]
+        },
+        {
+          "kanji": "室",
+          "significado": "habitación",
+          "on": [
+            "shitsu"
+          ],
+          "kun": [
+            "muro"
+          ]
+        },
+        {
+          "kanji": "戸",
+          "significado": "puerta",
+          "on": [
+            "ko"
+          ],
+          "kun": [
+            "to",
+            "be"
+          ]
+        },
+        {
+          "kanji": "家",
+          "significado": "casa",
+          "on": [
+            "ka",
+            "ke"
+          ],
+          "kun": [
+            "ie"
+          ]
+        },
+        {
+          "kanji": "寺",
+          "significado": "templo budista",
+          "on": [
+            "ji"
+          ],
+          "kun": [
+            "tera"
+          ]
+        },
+        {
+          "kanji": "通",
+          "significado": "atravesar",
+          "on": [
+            "tsū"
+          ],
+          "kun": [
+            "tō.ru"
+          ]
+        },
+        {
+          "kanji": "門",
+          "significado": "puertas",
+          "on": [
+            "mon"
+          ],
+          "kun": [
+            "kado"
+          ]
+        },
+        {
+          "kanji": "道",
+          "significado": "camino",
+          "on": [
+            "dō"
+          ],
+          "kun": [
+            "michi"
+          ]
+        },
+        {
+          "kanji": "話",
+          "significado": "hablar",
+          "on": [
+            "wa"
+          ],
+          "kun": [
+            "hanashi"
+          ]
+        },
+        {
+          "kanji": "言",
+          "significado": "decir",
+          "on": [
+            "gen",
+            "gon"
+          ],
+          "kun": [
+            "i.u",
+            "koto"
+          ]
+        },
+        {
+          "kanji": "答",
+          "significado": "responder",
+          "on": [
+            "tō"
+          ],
+          "kun": [
+            "kota.eru"
+          ]
+        },
+        {
+          "kanji": "声",
+          "significado": "voz",
+          "on": [
+            "sei"
+          ],
+          "kun": [
+            "koe"
+          ]
+        },
+        {
+          "kanji": "聞",
+          "significado": "escuchar",
+          "on": [
+            "bun",
+            "mon"
+          ],
+          "kun": [
+            "ki.ku"
+          ]
+        },
+        {
+          "kanji": "語",
+          "significado": "idioma",
+          "on": [
+            "go"
+          ],
+          "kun": [
+            "kata.ru"
+          ]
+        },
+        {
+          "kanji": "読",
+          "significado": "leer",
+          "on": [
+            "doku"
+          ],
+          "kun": [
+            "yo.mu"
+          ]
+        },
+        {
+          "kanji": "書",
+          "significado": "escribir",
+          "on": [
+            "sho"
+          ],
+          "kun": [
+            "ka.ku"
+          ]
+        },
+        {
+          "kanji": "記",
+          "significado": "anotar",
+          "on": [
+            "ki"
+          ],
+          "kun": [
+            "shiru.su"
+          ]
+        },
+        {
+          "kanji": "紙",
+          "significado": "papel",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "kami"
+          ]
+        },
+        {
+          "kanji": "画",
+          "significado": "dibujo",
+          "on": [
+            "ga",
+            "kaku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "絵",
+          "significado": "cuadro, pintura",
+          "on": [
+            "kai"
+          ],
+          "kun": [
+            "e"
+          ]
+        },
+        {
+          "kanji": "図",
+          "significado": "dibujo, planear, diseñar",
+          "on": [
+            "zu"
+          ],
+          "kun": [
+            "haka.ru"
+          ]
+        },
+        {
+          "kanji": "工",
+          "significado": "construcción",
+          "on": [
+            "kō",
+            "ku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "教",
+          "significado": "enseñar, ser enseñado",
+          "on": [
+            "kyō"
+          ],
+          "kun": [
+            "oshi.eru"
+          ]
+        },
+        {
+          "kanji": "晴",
+          "significado": "despejarse (tiempo atmosférico)",
+          "on": [
+            "sei"
+          ],
+          "kun": [
+            "hare"
+          ]
+        },
+        {
+          "kanji": "思",
+          "significado": "pensar",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "omo.u"
+          ]
+        },
+        {
+          "kanji": "考",
+          "significado": "pensar, considerar",
+          "on": [
+            "kō"
+          ],
+          "kun": [
+            "kanga.eru"
+          ]
+        },
+        {
+          "kanji": "知",
+          "significado": "saber",
+          "on": [
+            "chi"
+          ],
+          "kun": [
+            "shi.ru"
+          ]
+        },
+        {
+          "kanji": "才",
+          "significado": "talento, habilidad",
+          "on": [
+            "sai",
+            "zai"
+          ],
+          "kun": [
+            "wazukani",
+            "zae"
+          ]
+        },
+        {
+          "kanji": "理",
+          "significado": "lógica, razón",
+          "on": [
+            "ri"
+          ],
+          "kun": [
+            "kotowari"
+          ]
+        },
+        {
+          "kanji": "算",
+          "significado": "cálculo",
+          "on": [
+            "san"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "作",
+          "significado": "hacer, construir",
+          "on": [
+            "saku"
+          ],
+          "kun": [
+            "tsuku.ru"
+          ]
+        },
+        {
+          "kanji": "元",
+          "significado": "origen, comienzo",
+          "on": [
+            "gen",
+            "gan"
+          ],
+          "kun": [
+            "moto"
+          ]
+        },
+        {
+          "kanji": "食",
+          "significado": "comer",
+          "on": [
+            "shoku"
+          ],
+          "kun": [
+            "ta.beru",
+            "ku.u"
+          ]
+        },
+        {
+          "kanji": "肉",
+          "significado": "carne",
+          "on": [
+            "niku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "馬",
+          "significado": "caballo",
+          "on": [
+            "ba"
+          ],
+          "kun": [
+            "uma",
+            "ma"
+          ]
+        },
+        {
+          "kanji": "牛",
+          "significado": "vaca",
+          "on": [
+            "gyū"
+          ],
+          "kun": [
+            "ushi"
+          ]
+        },
+        {
+          "kanji": "魚",
+          "significado": "pez",
+          "on": [
+            "gyo"
+          ],
+          "kun": [
+            "uo",
+            "sakana"
+          ]
+        },
+        {
+          "kanji": "鳥",
+          "significado": "pájaro",
+          "on": [
+            "chō"
+          ],
+          "kun": [
+            "tori"
+          ]
+        },
+        {
+          "kanji": "羽",
+          "significado": "plumas",
+          "on": [
+            "u"
+          ],
+          "kun": [
+            "ha",
+            "hane"
+          ]
+        },
+        {
+          "kanji": "鳴",
+          "significado": "emitir sonido (animal)",
+          "on": [
+            "mei"
+          ],
+          "kun": [
+            "na.ku"
+          ]
+        },
+        {
+          "kanji": "麦",
+          "significado": "cebada, trigo",
+          "on": [
+            "baku"
+          ],
+          "kun": [
+            "mugi"
+          ]
+        },
+        {
+          "kanji": "米",
+          "significado": "arroz",
+          "on": [
+            "bei",
+            "mai"
+          ],
+          "kun": [
+            "kome"
+          ]
+        },
+        {
+          "kanji": "茶",
+          "significado": "té",
+          "on": [
+            "cha",
+            "sa"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "色",
+          "significado": "color",
+          "on": [
+            "shoku"
+          ],
+          "kun": [
+            "iro"
+          ]
+        },
+        {
+          "kanji": "黄",
+          "significado": "amarillo",
+          "on": [
+            "ō"
+          ],
+          "kun": [
+            "ki"
+          ]
+        },
+        {
+          "kanji": "黒",
+          "significado": "negro",
+          "on": [
+            "koku"
+          ],
+          "kun": [
+            "kuro"
+          ]
+        },
+        {
+          "kanji": "来",
+          "significado": "venir",
+          "on": [
+            "rai"
+          ],
+          "kun": [
+            "ku.ru"
+          ]
+        },
+        {
+          "kanji": "行",
+          "significado": "ir",
+          "on": [
+            "kō",
+            "gyō"
+          ],
+          "kun": [
+            "i.ku",
+            "yu.ku",
+            "okonau"
+          ]
+        },
+        {
+          "kanji": "帰",
+          "significado": "volver",
+          "on": [
+            "ki"
+          ],
+          "kun": [
+            "kae.ru"
+          ]
+        },
+        {
+          "kanji": "歩",
+          "significado": "andar",
+          "on": [
+            "ho"
+          ],
+          "kun": [
+            "aru.ku",
+            "ayu.mu"
+          ]
+        },
+        {
+          "kanji": "走",
+          "significado": "correr",
+          "on": [
+            "sō"
+          ],
+          "kun": [
+            "hashi.ru"
+          ]
+        },
+        {
+          "kanji": "止",
+          "significado": "parar",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "to.maru"
+          ]
+        },
+        {
+          "kanji": "活",
+          "significado": "vida, energía",
+          "on": [
+            "katsu"
+          ],
+          "kun": [
+            "i.kiru"
+          ]
+        },
+        {
+          "kanji": "店",
+          "significado": "tienda",
+          "on": [
+            "ten"
+          ],
+          "kun": [
+            "mise"
+          ]
+        },
+        {
+          "kanji": "買",
+          "significado": "comprar",
+          "on": [
+            "bai"
+          ],
+          "kun": [
+            "ka.u"
+          ]
+        },
+        {
+          "kanji": "売",
+          "significado": "vender",
+          "on": [
+            "bai"
+          ],
+          "kun": [
+            "u.ru"
+          ]
+        },
+        {
+          "kanji": "午",
+          "significado": "mediodía",
+          "on": [
+            "go"
+          ],
+          "kun": [
+            "uma"
+          ]
+        },
+        {
+          "kanji": "汽",
+          "significado": "vapor",
+          "on": [
+            "ki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "弓",
+          "significado": "arco",
+          "on": [
+            "kyū"
+          ],
+          "kun": [
+            "yumi"
+          ]
+        },
+        {
+          "kanji": "回",
+          "significado": "-n.º de veces, girar",
+          "on": [
+            "kai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "会",
+          "significado": "reunirse",
+          "on": [
+            "kai",
+            "e"
+          ],
+          "kun": [
+            "a.u"
+          ]
+        },
+        {
+          "kanji": "組",
+          "significado": "grupo, equipo",
+          "on": [
+            "so"
+          ],
+          "kun": [
+            "kumi"
+          ]
+        },
+        {
+          "kanji": "船",
+          "significado": "barco",
+          "on": [
+            "sen"
+          ],
+          "kun": [
+            "fune"
+          ]
+        },
+        {
+          "kanji": "明",
+          "significado": "luz, claro",
+          "on": [
+            "mei"
+          ],
+          "kun": [
+            "aka.rui"
+          ]
+        },
+        {
+          "kanji": "社",
+          "significado": "compañía",
+          "on": [
+            "sha"
+          ],
+          "kun": [
+            "yashiro"
+          ]
+        },
+        {
+          "kanji": "切",
+          "significado": "cortar",
+          "on": [
+            "setsu"
+          ],
+          "kun": [
+            "ki.ru"
+          ]
+        },
+        {
+          "kanji": "電",
+          "significado": "electricidad",
+          "on": [
+            "den"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "毎",
+          "significado": "cada",
+          "on": [
+            "mai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "合",
+          "significado": "ser correcto",
+          "on": [
+            "gō"
+          ],
+          "kun": [
+            "a.u"
+          ]
+        },
+        {
+          "kanji": "当",
+          "significado": "acertar",
+          "on": [
+            "tō"
+          ],
+          "kun": [
+            "a.taru"
+          ]
+        },
+        {
+          "kanji": "台",
+          "significado": "estante",
+          "on": [
+            "dai",
+            "tai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "楽",
+          "significado": "diversión",
+          "on": [
+            "raku"
+          ],
+          "kun": [
+            "tano.shii"
+          ]
+        },
+        {
+          "kanji": "公",
+          "significado": "público",
+          "on": [
+            "kou"
+          ],
+          "kun": [
+            "ōyake"
+          ]
+        },
+        {
+          "kanji": "引",
+          "significado": "tirar",
+          "on": [
+            "in"
+          ],
+          "kun": [
+            "hi.ku"
+          ]
+        },
+        {
+          "kanji": "科",
+          "significado": "departamento",
+          "on": [
+            "カ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "歌",
+          "significado": "canción",
+          "on": [
+            "カ"
+          ],
+          "kun": [
+            "うた"
+          ]
+        },
+        {
+          "kanji": "刀",
+          "significado": "espada",
+          "on": [
+            "トウ"
+          ],
+          "kun": [
+            "かたな"
+          ]
+        },
+        {
+          "kanji": "番",
+          "significado": "turno, orden",
+          "on": [
+            "バン"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "用",
+          "significado": "usar",
+          "on": [
+            "ヨウ"
+          ],
+          "kun": [
+            "mochi.iru"
+          ]
+        },
+        {
+          "kanji": "何",
+          "significado": "¿qué?",
+          "on": [
+            "カ"
+          ],
+          "kun": [
+            "nani",
+            "nan"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "nombre": "Kyōiku kanji  Tercer grado (200 kanjis)",
+      "cantidad": 200,
+      "esperado": 200,
+      "kanji": [
+        {
+          "kanji": "丁",
+          "significado": "barrio, distrito",
+          "on": [
+            "chō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "世",
+          "significado": "mundo",
+          "on": [
+            "sei",
+            "se"
+          ],
+          "kun": [
+            "yo"
+          ]
+        },
+        {
+          "kanji": "両",
+          "significado": "ambos",
+          "on": [
+            "ryō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "主",
+          "significado": "dueño, señor",
+          "on": [
+            "shu"
+          ],
+          "kun": [
+            "nushi",
+            "omo"
+          ]
+        },
+        {
+          "kanji": "乗",
+          "significado": "montar, subir en vehículo",
+          "on": [
+            "jō"
+          ],
+          "kun": [
+            "no.ru"
+          ]
+        },
+        {
+          "kanji": "予",
+          "significado": "previo",
+          "on": [
+            "yo"
+          ],
+          "kun": [
+            "あらかじ.め"
+          ]
+        },
+        {
+          "kanji": "事",
+          "significado": "cosa, hecho",
+          "on": [
+            "ji"
+          ],
+          "kun": [
+            "koto"
+          ]
+        },
+        {
+          "kanji": "仕",
+          "significado": "servir, asistir",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "tsuka.eru"
+          ]
+        },
+        {
+          "kanji": "他",
+          "significado": "otro",
+          "on": [
+            "ta"
+          ],
+          "kun": [
+            "hoka"
+          ]
+        },
+        {
+          "kanji": "代",
+          "significado": "sustituir",
+          "on": [
+            "dai",
+            "tai"
+          ],
+          "kun": [
+            "ka.waru",
+            "yo"
+          ]
+        },
+        {
+          "kanji": "住",
+          "significado": "vivir",
+          "on": [
+            "jū"
+          ],
+          "kun": [
+            "su.mu"
+          ]
+        },
+        {
+          "kanji": "使",
+          "significado": "usar",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "tsuka.u"
+          ]
+        },
+        {
+          "kanji": "係",
+          "significado": "deber, concernir",
+          "on": [
+            "kei"
+          ],
+          "kun": [
+            "kakari",
+            "kaka.ru"
+          ]
+        },
+        {
+          "kanji": "倍",
+          "significado": "doble, veces",
+          "on": [
+            "bai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "全",
+          "significado": "todo, entero",
+          "on": [
+            "zen"
+          ],
+          "kun": [
+            "matta.ku"
+          ]
+        },
+        {
+          "kanji": "具",
+          "significado": "herramienta",
+          "on": [
+            "gu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "写",
+          "significado": "copiar",
+          "on": [
+            "sha"
+          ],
+          "kun": [
+            "utsu.su"
+          ]
+        },
+        {
+          "kanji": "列",
+          "significado": "fila, línea",
+          "on": [
+            "retsu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "助",
+          "significado": "ayudar, salvar",
+          "on": [
+            "jo"
+          ],
+          "kun": [
+            "tasu.keru"
+          ]
+        },
+        {
+          "kanji": "勉",
+          "significado": "esforzarse",
+          "on": [
+            "ben"
+          ],
+          "kun": [
+            "tsuto.meru"
+          ]
+        },
+        {
+          "kanji": "動",
+          "significado": "moverse",
+          "on": [
+            "dō"
+          ],
+          "kun": [
+            "ugo.ku"
+          ]
+        },
+        {
+          "kanji": "勝",
+          "significado": "ganar",
+          "on": [
+            "shō"
+          ],
+          "kun": [
+            "ka.tsu"
+          ]
+        },
+        {
+          "kanji": "化",
+          "significado": "cambiar, transformarse",
+          "on": [
+            "ka"
+          ],
+          "kun": [
+            "ba.keru"
+          ]
+        },
+        {
+          "kanji": "区",
+          "significado": "barrio",
+          "on": [
+            "ku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "医",
+          "significado": "doctor, médico",
+          "on": [
+            "i"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "去",
+          "significado": "dejar, abandonar",
+          "on": [
+            "kyo",
+            "ko"
+          ],
+          "kun": [
+            "sa.ru"
+          ]
+        },
+        {
+          "kanji": "反",
+          "significado": "anti-",
+          "on": [
+            "han"
+          ],
+          "kun": [
+            "so.ru"
+          ]
+        },
+        {
+          "kanji": "取",
+          "significado": "tomar, coger",
+          "on": [
+            "shu"
+          ],
+          "kun": [
+            "to.ru"
+          ]
+        },
+        {
+          "kanji": "受",
+          "significado": "recibir",
+          "on": [
+            "ju"
+          ],
+          "kun": [
+            "u.keru"
+          ]
+        },
+        {
+          "kanji": "号",
+          "significado": "número",
+          "on": [
+            "gō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "向",
+          "significado": "oponerse",
+          "on": [
+            "kō"
+          ],
+          "kun": [
+            "mu.kau"
+          ]
+        },
+        {
+          "kanji": "君",
+          "significado": "tú",
+          "on": [
+            "kun"
+          ],
+          "kun": [
+            "kimi"
+          ]
+        },
+        {
+          "kanji": "味",
+          "significado": "sabor",
+          "on": [
+            "mi"
+          ],
+          "kun": [
+            "aji",
+            "aji.wau"
+          ]
+        },
+        {
+          "kanji": "命",
+          "significado": "vida",
+          "on": [
+            "mei"
+          ],
+          "kun": [
+            "inochi"
+          ]
+        },
+        {
+          "kanji": "和",
+          "significado": "paz, calma",
+          "on": [
+            "wa"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "品",
+          "significado": "artículo",
+          "on": [
+            "hin"
+          ],
+          "kun": [
+            "shina"
+          ]
+        },
+        {
+          "kanji": "員",
+          "significado": "empleado",
+          "on": [
+            "in"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "商",
+          "significado": "vender, negociar",
+          "on": [
+            "shō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "問",
+          "significado": "pregunta",
+          "on": [
+            "mon"
+          ],
+          "kun": [
+            "to.u",
+            "ton"
+          ]
+        },
+        {
+          "kanji": "坂",
+          "significado": "cuesta",
+          "on": [],
+          "kun": [
+            "saka"
+          ]
+        },
+        {
+          "kanji": "央",
+          "significado": "centro, en medio",
+          "on": [
+            "ō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "始",
+          "significado": "comenzar",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "haji.meru"
+          ]
+        },
+        {
+          "kanji": "委",
+          "significado": "confiar",
+          "on": [
+            "i"
+          ],
+          "kun": [
+            "yuda.neru"
+          ]
+        },
+        {
+          "kanji": "守",
+          "significado": "guardar, proteger",
+          "on": [
+            "shu"
+          ],
+          "kun": [
+            "mamo.ru"
+          ]
+        },
+        {
+          "kanji": "安",
+          "significado": "barato",
+          "on": [
+            "an"
+          ],
+          "kun": [
+            "yasu.i"
+          ]
+        },
+        {
+          "kanji": "定",
+          "significado": "decidir",
+          "on": [
+            "tei",
+            "jō"
+          ],
+          "kun": [
+            "sada.meru"
+          ]
+        },
+        {
+          "kanji": "実",
+          "significado": "fruta, contenido",
+          "on": [
+            "jitsu"
+          ],
+          "kun": [
+            "mi",
+            "mino.ru"
+          ]
+        },
+        {
+          "kanji": "客",
+          "significado": "visitante",
+          "on": [
+            "kyaku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "宮",
+          "significado": "príncipe, palacio",
+          "on": [
+            "kyū"
+          ],
+          "kun": [
+            "miya"
+          ]
+        },
+        {
+          "kanji": "宿",
+          "significado": "posada, alojar",
+          "on": [
+            "shuku"
+          ],
+          "kun": [
+            "yado",
+            "yado.ru"
+          ]
+        },
+        {
+          "kanji": "寒",
+          "significado": "frío",
+          "on": [
+            "kan"
+          ],
+          "kun": [
+            "samu.i"
+          ]
+        },
+        {
+          "kanji": "対",
+          "significado": "opuesto",
+          "on": [
+            "tai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "局",
+          "significado": "oficina",
+          "on": [
+            "kyoku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "屋",
+          "significado": "casa, tienda",
+          "on": [
+            "oku"
+          ],
+          "kun": [
+            "ya"
+          ]
+        },
+        {
+          "kanji": "岸",
+          "significado": "playa, costa",
+          "on": [
+            "gan"
+          ],
+          "kun": [
+            "kishi"
+          ]
+        },
+        {
+          "kanji": "島",
+          "significado": "isla",
+          "on": [
+            "tō"
+          ],
+          "kun": [
+            "shima"
+          ]
+        },
+        {
+          "kanji": "州",
+          "significado": "estado, provincia",
+          "on": [
+            "shū"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "帳",
+          "significado": "registro",
+          "on": [
+            "chō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "平",
+          "significado": "llano, liso",
+          "on": [
+            "hei",
+            "byō"
+          ],
+          "kun": [
+            "tai.ra",
+            "hira"
+          ]
+        },
+        {
+          "kanji": "幸",
+          "significado": "felicidad",
+          "on": [
+            "kō"
+          ],
+          "kun": [
+            "saiwa.i",
+            "shiawa.se"
+          ]
+        },
+        {
+          "kanji": "度",
+          "significado": "veces, grados",
+          "on": [
+            "do"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "庫",
+          "significado": "almacén",
+          "on": [
+            "ko"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "庭",
+          "significado": "jardín",
+          "on": [
+            "tei"
+          ],
+          "kun": [
+            "niwa"
+          ]
+        },
+        {
+          "kanji": "式",
+          "significado": "método, sistema",
+          "on": [
+            "shiki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "役",
+          "significado": "oficio",
+          "on": [
+            "yaku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "待",
+          "significado": "esperar",
+          "on": [
+            "tai"
+          ],
+          "kun": [
+            "ma.tsu"
+          ]
+        },
+        {
+          "kanji": "急",
+          "significado": "apresurarse",
+          "on": [
+            "kyū"
+          ],
+          "kun": [
+            "iso.gu"
+          ]
+        },
+        {
+          "kanji": "息",
+          "significado": "respiración",
+          "on": [
+            "soku"
+          ],
+          "kun": [
+            "iki"
+          ]
+        },
+        {
+          "kanji": "悪",
+          "significado": "malo",
+          "on": [
+            "aku"
+          ],
+          "kun": [
+            "waru.i"
+          ]
+        },
+        {
+          "kanji": "悲",
+          "significado": "tristeza",
+          "on": [
+            "hi"
+          ],
+          "kun": [
+            "kana.shii"
+          ]
+        },
+        {
+          "kanji": "想",
+          "significado": "pensamiento",
+          "on": [
+            "sō"
+          ],
+          "kun": [
+            "omo.i"
+          ]
+        },
+        {
+          "kanji": "意",
+          "significado": "idea",
+          "on": [
+            "i"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "感",
+          "significado": "sentimiento",
+          "on": [
+            "kan"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "所",
+          "significado": "lugar",
+          "on": [
+            "sho"
+          ],
+          "kun": [
+            "tokoro"
+          ]
+        },
+        {
+          "kanji": "打",
+          "significado": "golpear",
+          "on": [
+            "da"
+          ],
+          "kun": [
+            "u.tsu"
+          ]
+        },
+        {
+          "kanji": "投",
+          "significado": "lanzar, arrojar",
+          "on": [
+            "tō"
+          ],
+          "kun": [
+            "na.geru"
+          ]
+        },
+        {
+          "kanji": "拾",
+          "significado": "recoger",
+          "on": [],
+          "kun": [
+            "hiro.u"
+          ]
+        },
+        {
+          "kanji": "持",
+          "significado": "sostener",
+          "on": [
+            "ji"
+          ],
+          "kun": [
+            "mo.tsu"
+          ]
+        },
+        {
+          "kanji": "指",
+          "significado": "dedo",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "yubi",
+            "sa.su"
+          ]
+        },
+        {
+          "kanji": "放",
+          "significado": "liberar",
+          "on": [
+            "hō"
+          ],
+          "kun": [
+            "hana.su"
+          ]
+        },
+        {
+          "kanji": "整",
+          "significado": "poner en orden",
+          "on": [
+            "sei"
+          ],
+          "kun": [
+            "totono.eru"
+          ]
+        },
+        {
+          "kanji": "旅",
+          "significado": "viaje",
+          "on": [
+            "ryo"
+          ],
+          "kun": [
+            "tabi"
+          ]
+        },
+        {
+          "kanji": "族",
+          "significado": "tribu, familia",
+          "on": [
+            "zoku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "昔",
+          "significado": "tiempo pasado",
+          "on": [],
+          "kun": [
+            "mukashi"
+          ]
+        },
+        {
+          "kanji": "昭",
+          "significado": "luminoso",
+          "on": [
+            "shō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "暑",
+          "significado": "caliente",
+          "on": [
+            "sho"
+          ],
+          "kun": [
+            "atsu.i"
+          ]
+        },
+        {
+          "kanji": "暗",
+          "significado": "oscuro",
+          "on": [
+            "an"
+          ],
+          "kun": [
+            "kura.i"
+          ]
+        },
+        {
+          "kanji": "曲",
+          "significado": "torcer, girar",
+          "on": [
+            "kyoku"
+          ],
+          "kun": [
+            "ma.garu"
+          ]
+        },
+        {
+          "kanji": "有",
+          "significado": "tener, ser",
+          "on": [
+            "yū"
+          ],
+          "kun": [
+            "a.ru"
+          ]
+        },
+        {
+          "kanji": "服",
+          "significado": "ropa",
+          "on": [
+            "fuku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "期",
+          "significado": "periodo de tiempo",
+          "on": [
+            "ki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "板",
+          "significado": "tablero",
+          "on": [
+            "han",
+            "ban"
+          ],
+          "kun": [
+            "ita"
+          ]
+        },
+        {
+          "kanji": "柱",
+          "significado": "pilar",
+          "on": [
+            "chū"
+          ],
+          "kun": [
+            "hashira"
+          ]
+        },
+        {
+          "kanji": "根",
+          "significado": "raíz",
+          "on": [
+            "kon"
+          ],
+          "kun": [
+            "ne"
+          ]
+        },
+        {
+          "kanji": "植",
+          "significado": "plantar",
+          "on": [
+            "shoku"
+          ],
+          "kun": [
+            "u.eru"
+          ]
+        },
+        {
+          "kanji": "業",
+          "significado": "negocio, industria",
+          "on": [
+            "gyō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "様",
+          "significado": "señor",
+          "on": [
+            "yō"
+          ],
+          "kun": [
+            "sama"
+          ]
+        },
+        {
+          "kanji": "横",
+          "significado": "lado",
+          "on": [
+            "ō"
+          ],
+          "kun": [
+            "yoko"
+          ]
+        },
+        {
+          "kanji": "橋",
+          "significado": "puente",
+          "on": [
+            "kyō"
+          ],
+          "kun": [
+            "hashi"
+          ]
+        },
+        {
+          "kanji": "次",
+          "significado": "siguiente",
+          "on": [
+            "ji"
+          ],
+          "kun": [
+            "tsugi",
+            "tsu.gu"
+          ]
+        },
+        {
+          "kanji": "歯",
+          "significado": "dientes",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "ha"
+          ]
+        },
+        {
+          "kanji": "死",
+          "significado": "muerte",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "shi.nu"
+          ]
+        },
+        {
+          "kanji": "氷",
+          "significado": "hielo",
+          "on": [
+            "hyō"
+          ],
+          "kun": [
+            "kōri"
+          ]
+        },
+        {
+          "kanji": "決",
+          "significado": "decidir",
+          "on": [
+            "ketsu"
+          ],
+          "kun": [
+            "ki.meru"
+          ]
+        },
+        {
+          "kanji": "油",
+          "significado": "aceite",
+          "on": [
+            "yu"
+          ],
+          "kun": [
+            "abura"
+          ]
+        },
+        {
+          "kanji": "波",
+          "significado": "ola",
+          "on": [
+            "ha"
+          ],
+          "kun": [
+            "nami"
+          ]
+        },
+        {
+          "kanji": "注",
+          "significado": "verter",
+          "on": [
+            "chū"
+          ],
+          "kun": [
+            "soso.gu"
+          ]
+        },
+        {
+          "kanji": "泳",
+          "significado": "nadar",
+          "on": [
+            "ei"
+          ],
+          "kun": [
+            "oyo.gu"
+          ]
+        },
+        {
+          "kanji": "洋",
+          "significado": "océano, occidental",
+          "on": [
+            "yō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "流",
+          "significado": "corriente",
+          "on": [
+            "ryū"
+          ],
+          "kun": [
+            "naga.reru"
+          ]
+        },
+        {
+          "kanji": "消",
+          "significado": "borrar, eliminar",
+          "on": [
+            "shō"
+          ],
+          "kun": [
+            "ki.eru",
+            "ke.su"
+          ]
+        },
+        {
+          "kanji": "深",
+          "significado": "hondo",
+          "on": [
+            "shin"
+          ],
+          "kun": [
+            "fuka.i"
+          ]
+        },
+        {
+          "kanji": "温",
+          "significado": "templado",
+          "on": [
+            "on"
+          ],
+          "kun": [
+            "atata.kai"
+          ]
+        },
+        {
+          "kanji": "港",
+          "significado": "puerto",
+          "on": [
+            "kō"
+          ],
+          "kun": [
+            "minato"
+          ]
+        },
+        {
+          "kanji": "湖",
+          "significado": "lago",
+          "on": [
+            "ko"
+          ],
+          "kun": [
+            "mizūmi"
+          ]
+        },
+        {
+          "kanji": "湯",
+          "significado": "agua caliente",
+          "on": [
+            "tō"
+          ],
+          "kun": [
+            "yu"
+          ]
+        },
+        {
+          "kanji": "漢",
+          "significado": "china",
+          "on": [
+            "kan"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "炭",
+          "significado": "carbón",
+          "on": [
+            "tan"
+          ],
+          "kun": [
+            "sumi"
+          ]
+        },
+        {
+          "kanji": "物",
+          "significado": "cosa",
+          "on": [
+            "butsu",
+            "motsu"
+          ],
+          "kun": [
+            "mono"
+          ]
+        },
+        {
+          "kanji": "球",
+          "significado": "pelota, bola",
+          "on": [
+            "kyū"
+          ],
+          "kun": [
+            "tama"
+          ]
+        },
+        {
+          "kanji": "由",
+          "significado": "razón",
+          "on": [
+            "yū",
+            "yu"
+          ],
+          "kun": [
+            "yoshi"
+          ]
+        },
+        {
+          "kanji": "申",
+          "significado": "decir",
+          "on": [],
+          "kun": [
+            "mō.su"
+          ]
+        },
+        {
+          "kanji": "界",
+          "significado": "mundo",
+          "on": [
+            "kai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "畑",
+          "significado": "campo",
+          "on": [],
+          "kun": [
+            "hata",
+            "hatake"
+          ]
+        },
+        {
+          "kanji": "病",
+          "significado": "enfermeda",
+          "on": [
+            "byō"
+          ],
+          "kun": [
+            "yamai"
+          ]
+        },
+        {
+          "kanji": "発",
+          "significado": "abrir, exponer",
+          "on": [
+            "hatsu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "登",
+          "significado": "escalar",
+          "on": [
+            "tō",
+            "to"
+          ],
+          "kun": [
+            "nobo.ru"
+          ]
+        },
+        {
+          "kanji": "皮",
+          "significado": "piel",
+          "on": [
+            "hi"
+          ],
+          "kun": [
+            "kawa"
+          ]
+        },
+        {
+          "kanji": "皿",
+          "significado": "plato",
+          "on": [],
+          "kun": [
+            "sara"
+          ]
+        },
+        {
+          "kanji": "相",
+          "significado": "conjuntamente",
+          "on": [
+            "sō"
+          ],
+          "kun": [
+            "ai"
+          ]
+        },
+        {
+          "kanji": "県",
+          "significado": "prefectura",
+          "on": [
+            "ken"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "真",
+          "significado": "puro",
+          "on": [
+            "shin"
+          ],
+          "kun": [
+            "ma"
+          ]
+        },
+        {
+          "kanji": "着",
+          "significado": "vestir, llegar",
+          "on": [
+            "chaku"
+          ],
+          "kun": [
+            "ki.ru",
+            "tsu.ku"
+          ]
+        },
+        {
+          "kanji": "短",
+          "significado": "corto",
+          "on": [
+            "tan"
+          ],
+          "kun": [
+            "mijika.i"
+          ]
+        },
+        {
+          "kanji": "研",
+          "significado": "pulir, afilar",
+          "on": [
+            "ken"
+          ],
+          "kun": [
+            "to.gu"
+          ]
+        },
+        {
+          "kanji": "礼",
+          "significado": "saludo",
+          "on": [
+            "rei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "神",
+          "significado": "dios",
+          "on": [
+            "shin",
+            "jin"
+          ],
+          "kun": [
+            "kami"
+          ]
+        },
+        {
+          "kanji": "祭",
+          "significado": "festival",
+          "on": [
+            "sai"
+          ],
+          "kun": [
+            "matsu.ri"
+          ]
+        },
+        {
+          "kanji": "福",
+          "significado": "fortuna",
+          "on": [
+            "fuku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "秒",
+          "significado": "segundo (ud. de tiempo)",
+          "on": [
+            "byō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "究",
+          "significado": "profundizar",
+          "on": [
+            "kyū"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "章",
+          "significado": "capítulo",
+          "on": [
+            "shō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "童",
+          "significado": "niño",
+          "on": [
+            "dō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "笛",
+          "significado": "flauta",
+          "on": [
+            "teki"
+          ],
+          "kun": [
+            "fue"
+          ]
+        },
+        {
+          "kanji": "第",
+          "significado": "prefijo ordinal",
+          "on": [
+            "dai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "筆",
+          "significado": "pincel de escritura",
+          "on": [
+            "hitsu"
+          ],
+          "kun": [
+            "fude"
+          ]
+        },
+        {
+          "kanji": "等",
+          "significado": "clase",
+          "on": [
+            "tō"
+          ],
+          "kun": [
+            "hito.shii"
+          ]
+        },
+        {
+          "kanji": "箱",
+          "significado": "caja",
+          "on": [],
+          "kun": [
+            "hako"
+          ]
+        },
+        {
+          "kanji": "級",
+          "significado": "nivel",
+          "on": [
+            "kyū"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "終",
+          "significado": "terminar, fin",
+          "on": [
+            "shū"
+          ],
+          "kun": [
+            "o.waru"
+          ]
+        },
+        {
+          "kanji": "緑",
+          "significado": "verde",
+          "on": [
+            "ryoku"
+          ],
+          "kun": [
+            "midori"
+          ]
+        },
+        {
+          "kanji": "練",
+          "significado": "ejercitar",
+          "on": [
+            "ren"
+          ],
+          "kun": [
+            "ne.ru"
+          ]
+        },
+        {
+          "kanji": "羊",
+          "significado": "oveja",
+          "on": [
+            "yō"
+          ],
+          "kun": [
+            "hitsuji"
+          ]
+        },
+        {
+          "kanji": "美",
+          "significado": "belleza",
+          "on": [
+            "bi"
+          ],
+          "kun": [
+            "utsuku.shii"
+          ]
+        },
+        {
+          "kanji": "習",
+          "significado": "aprender, estudiar",
+          "on": [
+            "shū"
+          ],
+          "kun": [
+            "nara.u"
+          ]
+        },
+        {
+          "kanji": "者",
+          "significado": "persona",
+          "on": [
+            "sha"
+          ],
+          "kun": [
+            "mono"
+          ]
+        },
+        {
+          "kanji": "育",
+          "significado": "criar, educar",
+          "on": [
+            "iku"
+          ],
+          "kun": [
+            "soda.tsu"
+          ]
+        },
+        {
+          "kanji": "苦",
+          "significado": "doloroso, sufrimiento",
+          "on": [
+            "ku"
+          ],
+          "kun": [
+            "kuru.shii",
+            "niga.i"
+          ]
+        },
+        {
+          "kanji": "荷",
+          "significado": "carga, equipaje",
+          "on": [
+            "ka"
+          ],
+          "kun": [
+            "ni"
+          ]
+        },
+        {
+          "kanji": "落",
+          "significado": "caer",
+          "on": [
+            "raku"
+          ],
+          "kun": [
+            "o.chiru"
+          ]
+        },
+        {
+          "kanji": "葉",
+          "significado": "hoja",
+          "on": [
+            "yō"
+          ],
+          "kun": [
+            "ha"
+          ]
+        },
+        {
+          "kanji": "薬",
+          "significado": "medicina",
+          "on": [
+            "yaku"
+          ],
+          "kun": [
+            "kusuri"
+          ]
+        },
+        {
+          "kanji": "血",
+          "significado": "sangre",
+          "on": [
+            "ketsu"
+          ],
+          "kun": [
+            "chi"
+          ]
+        },
+        {
+          "kanji": "表",
+          "significado": "superficie",
+          "on": [
+            "hyō"
+          ],
+          "kun": [
+            "omote",
+            "arawa.su"
+          ]
+        },
+        {
+          "kanji": "詩",
+          "significado": "poema",
+          "on": [
+            "shi"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "調",
+          "significado": "investigar",
+          "on": [
+            "chō"
+          ],
+          "kun": [
+            "shira.beru"
+          ]
+        },
+        {
+          "kanji": "談",
+          "significado": "discutir",
+          "on": [
+            "dan"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "豆",
+          "significado": "legumbres, habichuelas",
+          "on": [
+            "tō",
+            "zu"
+          ],
+          "kun": [
+            "mame"
+          ]
+        },
+        {
+          "kanji": "負",
+          "significado": "perder",
+          "on": [
+            "fu"
+          ],
+          "kun": [
+            "ma.keru",
+            "o.u"
+          ]
+        },
+        {
+          "kanji": "起",
+          "significado": "levantarse, despertarse",
+          "on": [
+            "ki"
+          ],
+          "kun": [
+            "o.kiru"
+          ]
+        },
+        {
+          "kanji": "路",
+          "significado": "camino",
+          "on": [
+            "ro"
+          ],
+          "kun": [
+            "ji"
+          ]
+        },
+        {
+          "kanji": "身",
+          "significado": "cuerpo",
+          "on": [
+            "shin"
+          ],
+          "kun": [
+            "mi"
+          ]
+        },
+        {
+          "kanji": "転",
+          "significado": "rodar",
+          "on": [
+            "ten"
+          ],
+          "kun": [
+            "koro.bu"
+          ]
+        },
+        {
+          "kanji": "軽",
+          "significado": "ligero",
+          "on": [
+            "kei"
+          ],
+          "kun": [
+            "karu.i"
+          ]
+        },
+        {
+          "kanji": "農",
+          "significado": "agricultura",
+          "on": [
+            "nō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "返",
+          "significado": "devolver",
+          "on": [
+            "hen"
+          ],
+          "kun": [
+            "kae.su"
+          ]
+        },
+        {
+          "kanji": "追",
+          "significado": "expulsar",
+          "on": [
+            "tsui"
+          ],
+          "kun": [
+            "o.u"
+          ]
+        },
+        {
+          "kanji": "送",
+          "significado": "regalar, enviar",
+          "on": [
+            "sō"
+          ],
+          "kun": [
+            "oku.ru"
+          ]
+        },
+        {
+          "kanji": "速",
+          "significado": "rápido",
+          "on": [
+            "soku"
+          ],
+          "kun": [
+            "haya.i"
+          ]
+        },
+        {
+          "kanji": "進",
+          "significado": "avanzar",
+          "on": [
+            "shin"
+          ],
+          "kun": [
+            "susu.mu"
+          ]
+        },
+        {
+          "kanji": "遊",
+          "significado": "jugar",
+          "on": [
+            "yū"
+          ],
+          "kun": [
+            "aso.bu"
+          ]
+        },
+        {
+          "kanji": "運",
+          "significado": "transportar",
+          "on": [
+            "un"
+          ],
+          "kun": [
+            "hako.bu"
+          ]
+        },
+        {
+          "kanji": "部",
+          "significado": "sección",
+          "on": [
+            "bu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "都",
+          "significado": "capital",
+          "on": [
+            "to",
+            "tsu"
+          ],
+          "kun": [
+            "miyako"
+          ]
+        },
+        {
+          "kanji": "配",
+          "significado": "distribuir",
+          "on": [
+            "hai"
+          ],
+          "kun": [
+            "kuba.ru"
+          ]
+        },
+        {
+          "kanji": "酒",
+          "significado": "vino de arroz, sake",
+          "on": [
+            "shu"
+          ],
+          "kun": [
+            "sake",
+            "saka"
+          ]
+        },
+        {
+          "kanji": "重",
+          "significado": "pesado",
+          "on": [
+            "jū",
+            "chō"
+          ],
+          "kun": [
+            "omo.i",
+            "kasa.neru"
+          ]
+        },
+        {
+          "kanji": "鉄",
+          "significado": "hierro",
+          "on": [
+            "tetsu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "銀",
+          "significado": "plata",
+          "on": [
+            "gin"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "開",
+          "significado": "abrir",
+          "on": [
+            "kai"
+          ],
+          "kun": [
+            "hira.ku",
+            "a.ku"
+          ]
+        },
+        {
+          "kanji": "院",
+          "significado": "institución",
+          "on": [
+            "in"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "陽",
+          "significado": "positivo",
+          "on": [
+            "yō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "階",
+          "significado": "planta",
+          "on": [
+            "kai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "集",
+          "significado": "coleccionar",
+          "on": [
+            "shū"
+          ],
+          "kun": [
+            "atsu.maru"
+          ]
+        },
+        {
+          "kanji": "面",
+          "significado": "cara",
+          "on": [
+            "men"
+          ],
+          "kun": [
+            "omo.te",
+            "tsura"
+          ]
+        },
+        {
+          "kanji": "題",
+          "significado": "tema",
+          "on": [
+            "dai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "飲",
+          "significado": "bebida",
+          "on": [
+            "in"
+          ],
+          "kun": [
+            "no.mu"
+          ]
+        },
+        {
+          "kanji": "館",
+          "significado": "edificio",
+          "on": [
+            "kan"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "駅",
+          "significado": "estación de tren",
+          "on": [
+            "eki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "鼻",
+          "significado": "nariz",
+          "on": [
+            "bi"
+          ],
+          "kun": [
+            "hana"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "nombre": "Cuarto Grado (200 kanjis)",
+      "cantidad": 200,
+      "esperado": 200,
+      "kanji": [
+        {
+          "kanji": "不",
+          "significado": "prefijo negativo: in-, des-",
+          "on": [
+            "fu",
+            "bu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "争",
+          "significado": "pelear",
+          "on": [
+            "sō"
+          ],
+          "kun": [
+            "araso.u"
+          ]
+        },
+        {
+          "kanji": "付",
+          "significado": "pegar, adjuntar",
+          "on": [
+            "fu"
+          ],
+          "kun": [
+            "tsu.ku"
+          ]
+        },
+        {
+          "kanji": "令",
+          "significado": "órdenes",
+          "on": [
+            "rei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "以",
+          "significado": "además de, más que",
+          "on": [
+            "i"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "仲",
+          "significado": "mediación",
+          "on": [
+            "chū"
+          ],
+          "kun": [
+            "naka"
+          ]
+        },
+        {
+          "kanji": "伝",
+          "significado": "transmitir",
+          "on": [
+            "den"
+          ],
+          "kun": [
+            "tsuta.eru"
+          ]
+        },
+        {
+          "kanji": "位",
+          "significado": "posición, aproximadamente",
+          "on": [
+            "i"
+          ],
+          "kun": [
+            "kurai"
+          ]
+        },
+        {
+          "kanji": "低",
+          "significado": "bajo",
+          "on": [
+            "tei"
+          ],
+          "kun": [
+            "hiku.i"
+          ]
+        },
+        {
+          "kanji": "例",
+          "significado": "ejemplo",
+          "on": [
+            "rei"
+          ],
+          "kun": [
+            "tato.eru"
+          ]
+        },
+        {
+          "kanji": "便",
+          "significado": "conveniencia",
+          "on": [
+            "ben",
+            "bin"
+          ],
+          "kun": [
+            "tayo.ri"
+          ]
+        },
+        {
+          "kanji": "信",
+          "significado": "confiar",
+          "on": [
+            "shin"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "倉",
+          "significado": "almacén",
+          "on": [
+            "sō"
+          ],
+          "kun": [
+            "kura"
+          ]
+        },
+        {
+          "kanji": "候",
+          "significado": "clima",
+          "on": [
+            "kō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "借",
+          "significado": "pedir prestado, alquilar",
+          "on": [
+            "shaku"
+          ],
+          "kun": [
+            "ka.riru"
+          ]
+        },
+        {
+          "kanji": "停",
+          "significado": "parada, interrupción",
+          "on": [
+            "tei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "健",
+          "significado": "salud, saludable",
+          "on": [
+            "ken"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "側",
+          "significado": "lado",
+          "on": [
+            "soku"
+          ],
+          "kun": [
+            "kawa"
+          ]
+        },
+        {
+          "kanji": "働",
+          "significado": "trabajar",
+          "on": [
+            "dō"
+          ],
+          "kun": [
+            "hatara.ku"
+          ]
+        },
+        {
+          "kanji": "億",
+          "significado": "cien millones",
+          "on": [
+            "oku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "兆",
+          "significado": "presagio, billón",
+          "on": [
+            "chō"
+          ],
+          "kun": [
+            "kiza.shi"
+          ]
+        },
+        {
+          "kanji": "児",
+          "significado": "recién nacido",
+          "on": [
+            "ji",
+            "ni"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "共",
+          "significado": "ambos, juntos",
+          "on": [
+            "kyō"
+          ],
+          "kun": [
+            "tomo"
+          ]
+        },
+        {
+          "kanji": "兵",
+          "significado": "soldado",
+          "on": [
+            "hei",
+            "hyō"
+          ],
+          "kun": [
+            "tsuwamono"
+          ]
+        },
+        {
+          "kanji": "典",
+          "significado": "escrito, código",
+          "on": [
+            "ten"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "冷",
+          "significado": "frío(objeto)",
+          "on": [
+            "rei"
+          ],
+          "kun": [
+            "tsume.tai",
+            "hi.eru",
+            "sa.meru"
+          ]
+        },
+        {
+          "kanji": "初",
+          "significado": "comienzo",
+          "on": [
+            "sho"
+          ],
+          "kun": [
+            "hatsu",
+            "haji.me"
+          ]
+        },
+        {
+          "kanji": "別",
+          "significado": "separar",
+          "on": [
+            "betsu"
+          ],
+          "kun": [
+            "waka.reru"
+          ]
+        },
+        {
+          "kanji": "利",
+          "significado": "ser efectivo",
+          "on": [
+            "ri"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "刷",
+          "significado": "impreso",
+          "on": [
+            "satsu"
+          ],
+          "kun": [
+            "su.ru"
+          ]
+        },
+        {
+          "kanji": "副",
+          "significado": "vice-, duplicado",
+          "on": [
+            "fuku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "功",
+          "significado": "logro, mérito",
+          "on": [
+            "kō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "加",
+          "significado": "añadir, sumar",
+          "on": [
+            "ka"
+          ],
+          "kun": [
+            "kuwa.eru"
+          ]
+        },
+        {
+          "kanji": "努",
+          "significado": "esfuerzo",
+          "on": [
+            "do"
+          ],
+          "kun": [
+            "tsuto.meru"
+          ]
+        },
+        {
+          "kanji": "労",
+          "significado": "trabajo duro",
+          "on": [
+            "rō"
+          ],
+          "kun": [
+            "negira.u"
+          ]
+        },
+        {
+          "kanji": "勇",
+          "significado": "estar en buen estado",
+          "on": [
+            "yū"
+          ],
+          "kun": [
+            "isa.mu"
+          ]
+        },
+        {
+          "kanji": "包",
+          "significado": "envolver, empaquetar",
+          "on": [
+            "hō"
+          ],
+          "kun": [
+            "tsutsu.mu"
+          ]
+        },
+        {
+          "kanji": "卒",
+          "significado": "graduación",
+          "on": [
+            "sotsu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "協",
+          "significado": "colaboración",
+          "on": [
+            "kyō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "単",
+          "significado": "sencillo",
+          "on": [
+            "tan"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "博",
+          "significado": "amplio, abundante",
+          "on": [
+            "haku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "印",
+          "significado": "marca, signo",
+          "on": [
+            "in"
+          ],
+          "kun": [
+            "shirushi"
+          ]
+        },
+        {
+          "kanji": "参",
+          "significado": "asistir, ir [hum]",
+          "on": [
+            "san"
+          ],
+          "kun": [
+            "mai.ru"
+          ]
+        },
+        {
+          "kanji": "史",
+          "significado": "historia",
+          "on": [
+            "shi"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "司",
+          "significado": "dirigir, gobernar",
+          "on": [
+            "shi"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "各",
+          "significado": "cada uno",
+          "on": [
+            "kaku"
+          ],
+          "kun": [
+            "ono.ono"
+          ]
+        },
+        {
+          "kanji": "告",
+          "significado": "informar, revelar",
+          "on": [
+            "koku"
+          ],
+          "kun": [
+            "tsu.geru"
+          ]
+        },
+        {
+          "kanji": "周",
+          "significado": "circunferencia",
+          "on": [
+            "shū"
+          ],
+          "kun": [
+            "mawa.ri"
+          ]
+        },
+        {
+          "kanji": "唱",
+          "significado": "recitar",
+          "on": [
+            "shō"
+          ],
+          "kun": [
+            "tona.eru"
+          ]
+        },
+        {
+          "kanji": "喜",
+          "significado": "divertirse",
+          "on": [
+            "ki"
+          ],
+          "kun": [
+            "yoroko.bu"
+          ]
+        },
+        {
+          "kanji": "器",
+          "significado": "vasija, envase",
+          "on": [
+            "ki"
+          ],
+          "kun": [
+            "utsuwa"
+          ]
+        },
+        {
+          "kanji": "囲",
+          "significado": "rodear",
+          "on": [
+            "i"
+          ],
+          "kun": [
+            "kako.u"
+          ]
+        },
+        {
+          "kanji": "固",
+          "significado": "endurecer, fijar",
+          "on": [
+            "ko"
+          ],
+          "kun": [
+            "kata.maru"
+          ]
+        },
+        {
+          "kanji": "型",
+          "significado": "modelo, patrón",
+          "on": [
+            "kei"
+          ],
+          "kun": [
+            "kata"
+          ]
+        },
+        {
+          "kanji": "堂",
+          "significado": "salón",
+          "on": [
+            "dō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "塩",
+          "significado": "sal",
+          "on": [
+            "en"
+          ],
+          "kun": [
+            "shio"
+          ]
+        },
+        {
+          "kanji": "士",
+          "significado": "samurái",
+          "on": [
+            "shi"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "変",
+          "significado": "cambiar, alterar",
+          "on": [
+            "hen"
+          ],
+          "kun": [
+            "ka.waru"
+          ]
+        },
+        {
+          "kanji": "夫",
+          "significado": "esposo",
+          "on": [
+            "fu fuu bu"
+          ],
+          "kun": [
+            "otto"
+          ]
+        },
+        {
+          "kanji": "失",
+          "significado": "perder",
+          "on": [
+            "shitsu"
+          ],
+          "kun": [
+            "ushina.u"
+          ]
+        },
+        {
+          "kanji": "好",
+          "significado": "gustar, preferir",
+          "on": [
+            "kō"
+          ],
+          "kun": [
+            "su.ku",
+            "kono.mu"
+          ]
+        },
+        {
+          "kanji": "季",
+          "significado": "estación del año",
+          "on": [
+            "ki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "孫",
+          "significado": "nieto",
+          "on": [
+            "son"
+          ],
+          "kun": [
+            "mago"
+          ]
+        },
+        {
+          "kanji": "完",
+          "significado": "perfección, final",
+          "on": [
+            "kan"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "官",
+          "significado": "gobierno gubernamental",
+          "on": [
+            "kan"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "害",
+          "significado": "desastre, obstáculo",
+          "on": [
+            "gai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "察",
+          "significado": "adivinar",
+          "on": [
+            "satsu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "巣",
+          "significado": "nido",
+          "on": [
+            "sō"
+          ],
+          "kun": [
+            "su"
+          ]
+        },
+        {
+          "kanji": "差",
+          "significado": "diferencia",
+          "on": [
+            "sa"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "希",
+          "significado": "deseo, raro",
+          "on": [
+            "ki"
+          ],
+          "kun": [
+            "mare"
+          ]
+        },
+        {
+          "kanji": "席",
+          "significado": "asiento",
+          "on": [
+            "seki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "帯",
+          "significado": "faja",
+          "on": [
+            "tai"
+          ],
+          "kun": [
+            "obi"
+          ]
+        },
+        {
+          "kanji": "底",
+          "significado": "al fondo",
+          "on": [
+            "tei"
+          ],
+          "kun": [
+            "soko"
+          ]
+        },
+        {
+          "kanji": "府",
+          "significado": "municipio",
+          "on": [
+            "fu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "康",
+          "significado": "tranquilo",
+          "on": [
+            "kō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "建",
+          "significado": "construir",
+          "on": [
+            "ken"
+          ],
+          "kun": [
+            "ta.teru"
+          ]
+        },
+        {
+          "kanji": "径",
+          "significado": "diámetro",
+          "on": [
+            "kei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "徒",
+          "significado": "compañero",
+          "on": [
+            "to"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "得",
+          "significado": "conseguir, obtener",
+          "on": [
+            "toku"
+          ],
+          "kun": [
+            "e.ru"
+          ]
+        },
+        {
+          "kanji": "必",
+          "significado": "necesariamente",
+          "on": [
+            "hitsu"
+          ],
+          "kun": [
+            "kanara.zu"
+          ]
+        },
+        {
+          "kanji": "念",
+          "significado": "deseo, pensamiento",
+          "on": [
+            "nen"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "愛",
+          "significado": "amor",
+          "on": [
+            "ai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "成",
+          "significado": "llegar a ser, hacerse",
+          "on": [
+            "sei"
+          ],
+          "kun": [
+            "na.ru"
+          ]
+        },
+        {
+          "kanji": "戦",
+          "significado": "guerra, pelear",
+          "on": [
+            "sen"
+          ],
+          "kun": [
+            "ikusa",
+            "tataka.u"
+          ]
+        },
+        {
+          "kanji": "折",
+          "significado": "quebrar",
+          "on": [
+            "setsu"
+          ],
+          "kun": [
+            "o.ru"
+          ]
+        },
+        {
+          "kanji": "挙",
+          "significado": "levantar, poner un ejemplo",
+          "on": [
+            "kyo"
+          ],
+          "kun": [
+            "a.geru"
+          ]
+        },
+        {
+          "kanji": "改",
+          "significado": "cambiar, reformar",
+          "on": [
+            "kai"
+          ],
+          "kun": [
+            "arata.meru"
+          ]
+        },
+        {
+          "kanji": "救",
+          "significado": "rescatar, salvar",
+          "on": [
+            "kyū"
+          ],
+          "kun": [
+            "suku.u"
+          ]
+        },
+        {
+          "kanji": "敗",
+          "significado": "fallo, ser derrotado",
+          "on": [
+            "hai"
+          ],
+          "kun": [
+            "yabu.reru"
+          ]
+        },
+        {
+          "kanji": "散",
+          "significado": "esparcir",
+          "on": [
+            "san"
+          ],
+          "kun": [
+            "chi.ru"
+          ]
+        },
+        {
+          "kanji": "料",
+          "significado": "material, precio",
+          "on": [
+            "ryō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "旗",
+          "significado": "bandera",
+          "on": [
+            "ki"
+          ],
+          "kun": [
+            "hata"
+          ]
+        },
+        {
+          "kanji": "昨",
+          "significado": "previo",
+          "on": [
+            "saku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "景",
+          "significado": "paisaje, vista",
+          "on": [
+            "kei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "最",
+          "significado": "prefijo superlativo",
+          "on": [
+            "sai"
+          ],
+          "kun": [
+            "mo",
+            "motto.mo"
+          ]
+        },
+        {
+          "kanji": "望",
+          "significado": "desear, esperar",
+          "on": [
+            "bō"
+          ],
+          "kun": [
+            "nozo.mu"
+          ]
+        },
+        {
+          "kanji": "未",
+          "significado": "aún no, todavía",
+          "on": [
+            "mi"
+          ],
+          "kun": [
+            "ima.da"
+          ]
+        },
+        {
+          "kanji": "末",
+          "significado": "fin",
+          "on": [
+            "matsu"
+          ],
+          "kun": [
+            "sue"
+          ]
+        },
+        {
+          "kanji": "札",
+          "significado": "etiqueta",
+          "on": [
+            "satsu"
+          ],
+          "kun": [
+            "fuda"
+          ]
+        },
+        {
+          "kanji": "材",
+          "significado": "talento",
+          "on": [
+            "zai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "束",
+          "significado": "manojo, racimo",
+          "on": [
+            "soku"
+          ],
+          "kun": [
+            "taba",
+            "tsuka"
+          ]
+        },
+        {
+          "kanji": "松",
+          "significado": "pino",
+          "on": [
+            "shō"
+          ],
+          "kun": [
+            "matsu"
+          ]
+        },
+        {
+          "kanji": "果",
+          "significado": "fruto, resultado, llevar a cabo",
+          "on": [
+            "ka"
+          ],
+          "kun": [
+            "ha.tasu"
+          ]
+        },
+        {
+          "kanji": "栄",
+          "significado": "prosperar, florecer",
+          "on": [
+            "ei"
+          ],
+          "kun": [
+            "saka.eru"
+          ]
+        },
+        {
+          "kanji": "案",
+          "significado": "plan, idea, sugerencia",
+          "on": [
+            "an"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "梅",
+          "significado": "ciruela",
+          "on": [
+            "bai"
+          ],
+          "kun": [
+            "ume"
+          ]
+        },
+        {
+          "kanji": "械",
+          "significado": "artículo, instrumento",
+          "on": [
+            "kai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "極",
+          "significado": "polo terrestre, magnético",
+          "on": [
+            "kyoku"
+          ],
+          "kun": [
+            "kiwa.meru"
+          ]
+        },
+        {
+          "kanji": "標",
+          "significado": "marca, signo",
+          "on": [
+            "hyō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "機",
+          "significado": "máquina, telar",
+          "on": [
+            "ki"
+          ],
+          "kun": [
+            "hata"
+          ]
+        },
+        {
+          "kanji": "欠",
+          "significado": "romperse",
+          "on": [
+            "ketsu"
+          ],
+          "kun": [
+            "ka.keru"
+          ]
+        },
+        {
+          "kanji": "歴",
+          "significado": "pasar tiempo",
+          "on": [
+            "reki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "残",
+          "significado": "quedar, dejar",
+          "on": [
+            "zan"
+          ],
+          "kun": [
+            "noko.ru"
+          ]
+        },
+        {
+          "kanji": "殺",
+          "significado": "matar, asesinar",
+          "on": [
+            "satsu"
+          ],
+          "kun": [
+            "koro.su"
+          ]
+        },
+        {
+          "kanji": "毒",
+          "significado": "veneno",
+          "on": [
+            "doku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "氏",
+          "significado": "apellido",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "uji"
+          ]
+        },
+        {
+          "kanji": "民",
+          "significado": "gente",
+          "on": [
+            "min"
+          ],
+          "kun": [
+            "tami"
+          ]
+        },
+        {
+          "kanji": "求",
+          "significado": "pedir, demandar",
+          "on": [
+            "kyū"
+          ],
+          "kun": [
+            "moto.mu"
+          ]
+        },
+        {
+          "kanji": "治",
+          "significado": "gobernar",
+          "on": [
+            "chi",
+            "ji"
+          ],
+          "kun": [
+            "osa.meru",
+            "nao.ru"
+          ]
+        },
+        {
+          "kanji": "法",
+          "significado": "método, ley",
+          "on": [
+            "hō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "泣",
+          "significado": "llorar, cantar(pájaros)",
+          "on": [
+            "kyū"
+          ],
+          "kun": [
+            "na.ku"
+          ]
+        },
+        {
+          "kanji": "浅",
+          "significado": "poco profundo",
+          "on": [
+            "sen"
+          ],
+          "kun": [
+            "asa.i"
+          ]
+        },
+        {
+          "kanji": "浴",
+          "significado": "bañarse",
+          "on": [
+            "yoku"
+          ],
+          "kun": [
+            "abi.ru"
+          ]
+        },
+        {
+          "kanji": "清",
+          "significado": "puro",
+          "on": [
+            "sei",
+            "shō"
+          ],
+          "kun": [
+            "kiyo.raka"
+          ]
+        },
+        {
+          "kanji": "満",
+          "significado": "estar lleno",
+          "on": [
+            "man"
+          ],
+          "kun": [
+            "mi.chiru"
+          ]
+        },
+        {
+          "kanji": "漁",
+          "significado": "pesca",
+          "on": [
+            "ryō",
+            "gyō"
+          ],
+          "kun": [
+            "asa.ru"
+          ]
+        },
+        {
+          "kanji": "灯",
+          "significado": "lámpara, luz",
+          "on": [
+            "tō"
+          ],
+          "kun": [
+            "hi"
+          ]
+        },
+        {
+          "kanji": "無",
+          "significado": "nada",
+          "on": [
+            "mu",
+            "bu"
+          ],
+          "kun": [
+            "na.i"
+          ]
+        },
+        {
+          "kanji": "然",
+          "significado": "así, de esa forma",
+          "on": [
+            "zen",
+            "nen"
+          ],
+          "kun": [
+            "shika.shi"
+          ]
+        },
+        {
+          "kanji": "焼",
+          "significado": "quemar, asar",
+          "on": [
+            "shō"
+          ],
+          "kun": [
+            "ya.ku"
+          ]
+        },
+        {
+          "kanji": "照",
+          "significado": "iluminar",
+          "on": [
+            "shō"
+          ],
+          "kun": [
+            "te.rasu"
+          ]
+        },
+        {
+          "kanji": "熱",
+          "significado": "caliente",
+          "on": [
+            "netsu"
+          ],
+          "kun": [
+            "atsu.i"
+          ]
+        },
+        {
+          "kanji": "牧",
+          "significado": "pastorear",
+          "on": [
+            "boku"
+          ],
+          "kun": [
+            "maki"
+          ]
+        },
+        {
+          "kanji": "特",
+          "significado": "especial",
+          "on": [
+            "toku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "産",
+          "significado": "dar a luz",
+          "on": [
+            "san"
+          ],
+          "kun": [
+            "u.mu"
+          ]
+        },
+        {
+          "kanji": "的",
+          "significado": "objetivo, propósito",
+          "on": [
+            "teki"
+          ],
+          "kun": [
+            "mato"
+          ]
+        },
+        {
+          "kanji": "省",
+          "significado": "ministerio del gobierno",
+          "on": [
+            "sho",
+            "sei"
+          ],
+          "kun": [
+            "habu.ku"
+          ]
+        },
+        {
+          "kanji": "祝",
+          "significado": "celebrar",
+          "on": [
+            "shuku"
+          ],
+          "kun": [
+            "iwa.u"
+          ]
+        },
+        {
+          "kanji": "票",
+          "significado": "voto",
+          "on": [
+            "hyō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "種",
+          "significado": "semilla, tipo, clase",
+          "on": [
+            "shu"
+          ],
+          "kun": [
+            "tane"
+          ]
+        },
+        {
+          "kanji": "積",
+          "significado": "apilar, acumular",
+          "on": [
+            "seki"
+          ],
+          "kun": [
+            "tsu.mu"
+          ]
+        },
+        {
+          "kanji": "競",
+          "significado": "competir, rivalizar",
+          "on": [
+            "kyō"
+          ],
+          "kun": [
+            "kiso.u"
+          ]
+        },
+        {
+          "kanji": "笑",
+          "significado": "reír, sonreír",
+          "on": [
+            "shō"
+          ],
+          "kun": [
+            "wara.u"
+          ]
+        },
+        {
+          "kanji": "管",
+          "significado": "tubería",
+          "on": [
+            "kan"
+          ],
+          "kun": [
+            "kuda"
+          ]
+        },
+        {
+          "kanji": "節",
+          "significado": "articulación, unión",
+          "on": [
+            "setsu"
+          ],
+          "kun": [
+            "fushi"
+          ]
+        },
+        {
+          "kanji": "粉",
+          "significado": "harina, polvo",
+          "on": [
+            "fun"
+          ],
+          "kun": [
+            "ko",
+            "kona"
+          ]
+        },
+        {
+          "kanji": "紀",
+          "significado": "crónica",
+          "on": [
+            "ki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "約",
+          "significado": "promesa",
+          "on": [
+            "yaku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "結",
+          "significado": "atar, unir",
+          "on": [
+            "ketsu"
+          ],
+          "kun": [
+            "musu.bu",
+            "yu.u"
+          ]
+        },
+        {
+          "kanji": "給",
+          "significado": "sueldo",
+          "on": [
+            "kyū"
+          ],
+          "kun": [
+            "tama.u"
+          ]
+        },
+        {
+          "kanji": "続",
+          "significado": "continuar, seguir",
+          "on": [
+            "zoku"
+          ],
+          "kun": [
+            "tsudu.ku"
+          ]
+        },
+        {
+          "kanji": "置",
+          "significado": "colocar",
+          "on": [
+            "chi"
+          ],
+          "kun": [
+            "o.ku"
+          ]
+        },
+        {
+          "kanji": "老",
+          "significado": "envejecer",
+          "on": [
+            "rō"
+          ],
+          "kun": [
+            "o.iru"
+          ]
+        },
+        {
+          "kanji": "胃",
+          "significado": "estómago, barriga",
+          "on": [
+            "i"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "脈",
+          "significado": "vena",
+          "on": [
+            "myaku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "腸",
+          "significado": "intestino, vísceras",
+          "on": [
+            "chō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "臣",
+          "significado": "criado",
+          "on": [
+            "shin"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "航",
+          "significado": "navegar",
+          "on": [
+            "kō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "良",
+          "significado": "bueno",
+          "on": [
+            "ryō"
+          ],
+          "kun": [
+            "yo.i"
+          ]
+        },
+        {
+          "kanji": "芸",
+          "significado": "arte",
+          "on": [
+            "gei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "芽",
+          "significado": "brote",
+          "on": [
+            "ga"
+          ],
+          "kun": [
+            "me"
+          ]
+        },
+        {
+          "kanji": "英",
+          "significado": "inglaterra, excelente",
+          "on": [
+            "ei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "菜",
+          "significado": "verduras, vegetales",
+          "on": [
+            "sai"
+          ],
+          "kun": [
+            "na"
+          ]
+        },
+        {
+          "kanji": "街",
+          "significado": "ciudad",
+          "on": [
+            "gai"
+          ],
+          "kun": [
+            "machi"
+          ]
+        },
+        {
+          "kanji": "衣",
+          "significado": "ropas",
+          "on": [
+            "i"
+          ],
+          "kun": [
+            "koromo"
+          ]
+        },
+        {
+          "kanji": "要",
+          "significado": "necesitar",
+          "on": [
+            "yō"
+          ],
+          "kun": [
+            "i.ru"
+          ]
+        },
+        {
+          "kanji": "覚",
+          "significado": "recordar, memorizar",
+          "on": [
+            "kaku"
+          ],
+          "kun": [
+            "obo.eru",
+            "sa.meru"
+          ]
+        },
+        {
+          "kanji": "観",
+          "significado": "observar, punto de vista",
+          "on": [
+            "kan"
+          ],
+          "kun": [
+            "mi.ru"
+          ]
+        },
+        {
+          "kanji": "訓",
+          "significado": "lección, lectura kun",
+          "on": [
+            "kun"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "試",
+          "significado": "prueba",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "kokoromi.ru",
+            "tame.su"
+          ]
+        },
+        {
+          "kanji": "説",
+          "significado": "teoría, explicar",
+          "on": [
+            "setsu"
+          ],
+          "kun": [
+            "to.ku"
+          ]
+        },
+        {
+          "kanji": "課",
+          "significado": "capítulo, sección",
+          "on": [
+            "ka"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "議",
+          "significado": "deliberar, considerar",
+          "on": [
+            "gi"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "象",
+          "significado": "forma, imitar",
+          "on": [
+            "zō",
+            "shō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "貨",
+          "significado": "dinero, bienes",
+          "on": [
+            "ka"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "貯",
+          "significado": "ahorrar",
+          "on": [
+            "cho"
+          ],
+          "kun": [
+            "ta.meru"
+          ]
+        },
+        {
+          "kanji": "費",
+          "significado": "gastar",
+          "on": [
+            "hi"
+          ],
+          "kun": [
+            "tsui.yasu"
+          ]
+        },
+        {
+          "kanji": "賞",
+          "significado": "premio",
+          "on": [
+            "shō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "軍",
+          "significado": "ejército, tropas",
+          "on": [
+            "gun"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "輪",
+          "significado": "anillo, aro, rueda",
+          "on": [
+            "rin"
+          ],
+          "kun": [
+            "wa"
+          ]
+        },
+        {
+          "kanji": "辞",
+          "significado": "renunciar, dimitir",
+          "on": [
+            "ji"
+          ],
+          "kun": [
+            "ya.meru"
+          ]
+        },
+        {
+          "kanji": "辺",
+          "significado": "vecindad",
+          "on": [
+            "hen"
+          ],
+          "kun": [
+            "ata.ri"
+          ]
+        },
+        {
+          "kanji": "連",
+          "significado": "unir, acompañar",
+          "on": [
+            "ren"
+          ],
+          "kun": [
+            "tsu.reru",
+            "tsura.neru"
+          ]
+        },
+        {
+          "kanji": "達",
+          "significado": "realizar, alcanzar",
+          "on": [],
+          "kun": [
+            "tachi"
+          ]
+        },
+        {
+          "kanji": "選",
+          "significado": "elegir",
+          "on": [
+            "sen"
+          ],
+          "kun": [
+            "era.bu"
+          ]
+        },
+        {
+          "kanji": "郡",
+          "significado": "condado, distrito",
+          "on": [
+            "gun"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "量",
+          "significado": "medir",
+          "on": [
+            "ryō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "録",
+          "significado": "registro, copia",
+          "on": [
+            "roku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "鏡",
+          "significado": "espejo",
+          "on": [
+            "kyō"
+          ],
+          "kun": [
+            "kagami"
+          ]
+        },
+        {
+          "kanji": "関",
+          "significado": "barrera, valla",
+          "on": [
+            "kan"
+          ],
+          "kun": [
+            "seki"
+          ]
+        },
+        {
+          "kanji": "陸",
+          "significado": "tierra",
+          "on": [
+            "riku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "隊",
+          "significado": "grupo",
+          "on": [
+            "tai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "静",
+          "significado": "tranquilo",
+          "on": [
+            "sei"
+          ],
+          "kun": [
+            "shizu.ka"
+          ]
+        },
+        {
+          "kanji": "順",
+          "significado": "orden, turno",
+          "on": [
+            "jun"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "願",
+          "significado": "desear, pedir, rogar",
+          "on": [
+            "gan"
+          ],
+          "kun": [
+            "nega.u"
+          ]
+        },
+        {
+          "kanji": "類",
+          "significado": "variedad, clase",
+          "on": [
+            "rui"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "飛",
+          "significado": "volar",
+          "on": [
+            "hi"
+          ],
+          "kun": [
+            "to.bu"
+          ]
+        },
+        {
+          "kanji": "飯",
+          "significado": "comida",
+          "on": [
+            "han"
+          ],
+          "kun": [
+            "meshi"
+          ]
+        },
+        {
+          "kanji": "養",
+          "significado": "criar, mantener",
+          "on": [
+            "yō"
+          ],
+          "kun": [
+            "yashina.u"
+          ]
+        },
+        {
+          "kanji": "験",
+          "significado": "prueba",
+          "on": [
+            "ken"
+          ],
+          "kun": []
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "nombre": "Quinto Grado (185 kanjis)",
+      "cantidad": 185,
+      "esperado": 185,
+      "kanji": [
+        {
+          "kanji": "久",
+          "significado": "mucho tiempo, largo tiempo",
+          "on": [
+            "kyū"
+          ],
+          "kun": [
+            "hisa"
+          ]
+        },
+        {
+          "kanji": "仏",
+          "significado": "buda, francia, muerto",
+          "on": [
+            "hutsu",
+            "butsu"
+          ],
+          "kun": [
+            "hotoke"
+          ]
+        },
+        {
+          "kanji": "仮",
+          "significado": "temporal, falso",
+          "on": [
+            "ka",
+            "ke"
+          ],
+          "kun": [
+            "kari"
+          ]
+        },
+        {
+          "kanji": "件",
+          "significado": "asunto, caso",
+          "on": [
+            "ken"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "任",
+          "significado": "responsabilidad, confiar a",
+          "on": [
+            "nin"
+          ],
+          "kun": [
+            "maka.seru"
+          ]
+        },
+        {
+          "kanji": "似",
+          "significado": "parecerse",
+          "on": [
+            "ji"
+          ],
+          "kun": [
+            "ni.ru"
+          ]
+        },
+        {
+          "kanji": "余",
+          "significado": "ser demasiado, sobrar",
+          "on": [
+            "yo"
+          ],
+          "kun": [
+            "ama.ru"
+          ]
+        },
+        {
+          "kanji": "価",
+          "significado": "valor",
+          "on": [
+            "ka"
+          ],
+          "kun": [
+            "atai"
+          ]
+        },
+        {
+          "kanji": "保",
+          "significado": "mantener, garantizar",
+          "on": [
+            "ho"
+          ],
+          "kun": [
+            "tamo.tsu"
+          ]
+        },
+        {
+          "kanji": "修",
+          "significado": "disciplina, controlar",
+          "on": [
+            "shū"
+          ],
+          "kun": [
+            "osa.meru"
+          ]
+        },
+        {
+          "kanji": "俵",
+          "significado": "saco de paja",
+          "on": [
+            "hyō"
+          ],
+          "kun": [
+            "tawara"
+          ]
+        },
+        {
+          "kanji": "個",
+          "significado": "individual, individuo",
+          "on": [
+            "ko"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "備",
+          "significado": "equipar, proveer",
+          "on": [
+            "bi"
+          ],
+          "kun": [
+            "sona.eru"
+          ]
+        },
+        {
+          "kanji": "像",
+          "significado": "estatua, imagen, figura",
+          "on": [
+            "zō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "再",
+          "significado": "de nuevo",
+          "on": [
+            "sai",
+            "sa"
+          ],
+          "kun": [
+            "futata.bi"
+          ]
+        },
+        {
+          "kanji": "刊",
+          "significado": "publicar, editar",
+          "on": [
+            "kan"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "判",
+          "significado": "distinguir, juzgar",
+          "on": [
+            "han"
+          ],
+          "kun": [
+            "waka.ru"
+          ]
+        },
+        {
+          "kanji": "制",
+          "significado": "comprobar, determinar",
+          "on": [
+            "sei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "券",
+          "significado": "ticket, billete",
+          "on": [
+            "ken"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "則",
+          "significado": "norma, regla",
+          "on": [
+            "soku"
+          ],
+          "kun": [
+            "notto.ru"
+          ]
+        },
+        {
+          "kanji": "効",
+          "significado": "eficaz",
+          "on": [
+            "kō"
+          ],
+          "kun": [
+            "ki.ku"
+          ]
+        },
+        {
+          "kanji": "務",
+          "significado": "tarea, servir",
+          "on": [
+            "mu"
+          ],
+          "kun": [
+            "tsuto.meru"
+          ]
+        },
+        {
+          "kanji": "勢",
+          "significado": "fuerza, vigor",
+          "on": [
+            "sei"
+          ],
+          "kun": [
+            "ikio.i"
+          ]
+        },
+        {
+          "kanji": "厚",
+          "significado": "grueso, espeso",
+          "on": [
+            "kō"
+          ],
+          "kun": [
+            "atsu.i"
+          ]
+        },
+        {
+          "kanji": "句",
+          "significado": "frase, cláusula",
+          "on": [
+            "ku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "可",
+          "significado": "posible",
+          "on": [
+            "ka"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "営",
+          "significado": "dirigir un negocio",
+          "on": [
+            "ei"
+          ],
+          "kun": [
+            "itona.mu"
+          ]
+        },
+        {
+          "kanji": "因",
+          "significado": "causa",
+          "on": [
+            "in"
+          ],
+          "kun": [
+            "yo.ru"
+          ]
+        },
+        {
+          "kanji": "団",
+          "significado": "equipo, grupo",
+          "on": [
+            "dan",
+            "ton"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "圧",
+          "significado": "presión, opresión",
+          "on": [
+            "atsu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "在",
+          "significado": "existir, ser",
+          "on": [
+            "zai"
+          ],
+          "kun": [
+            "a.ru"
+          ]
+        },
+        {
+          "kanji": "均",
+          "significado": "nivel",
+          "on": [
+            "kin"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "基",
+          "significado": "fundamento, origen",
+          "on": [
+            "ki"
+          ],
+          "kun": [
+            "moto.duku"
+          ]
+        },
+        {
+          "kanji": "報",
+          "significado": "informar, recompensar",
+          "on": [
+            "hō"
+          ],
+          "kun": [
+            "muku.iru"
+          ]
+        },
+        {
+          "kanji": "境",
+          "significado": "borde, límite, frontera",
+          "on": [
+            "kyō"
+          ],
+          "kun": [
+            "sakai"
+          ]
+        },
+        {
+          "kanji": "墓",
+          "significado": "tumba",
+          "on": [
+            "bo"
+          ],
+          "kun": [
+            "haka"
+          ]
+        },
+        {
+          "kanji": "増",
+          "significado": "aumentar, incrementar",
+          "on": [
+            "zō"
+          ],
+          "kun": [
+            "ma.su",
+            "fu.eru"
+          ]
+        },
+        {
+          "kanji": "夢",
+          "significado": "sueño",
+          "on": [
+            "mu"
+          ],
+          "kun": [
+            "yume"
+          ]
+        },
+        {
+          "kanji": "妻",
+          "significado": "esposa",
+          "on": [
+            "sai"
+          ],
+          "kun": [
+            "tsuma"
+          ]
+        },
+        {
+          "kanji": "婦",
+          "significado": "señora, esposa",
+          "on": [
+            "fu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "容",
+          "significado": "contenido",
+          "on": [
+            "yō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "寄",
+          "significado": "colaborar, apoyarse en",
+          "on": [
+            "ki"
+          ],
+          "kun": [
+            "yo.ru"
+          ]
+        },
+        {
+          "kanji": "富",
+          "significado": "riqueza",
+          "on": [
+            "fu"
+          ],
+          "kun": [
+            "tomi"
+          ]
+        },
+        {
+          "kanji": "導",
+          "significado": "guiar",
+          "on": [
+            "dō"
+          ],
+          "kun": [
+            "michibi.ku"
+          ]
+        },
+        {
+          "kanji": "居",
+          "significado": "ser",
+          "on": [
+            "kyo"
+          ],
+          "kun": [
+            "i.ru"
+          ]
+        },
+        {
+          "kanji": "属",
+          "significado": "subordinación, obediencia",
+          "on": [
+            "zoku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "布",
+          "significado": "tela",
+          "on": [
+            "fu"
+          ],
+          "kun": [
+            "nuno"
+          ]
+        },
+        {
+          "kanji": "師",
+          "significado": "maestro, experto",
+          "on": [
+            "shi"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "常",
+          "significado": "normal, siempre",
+          "on": [
+            "jō"
+          ],
+          "kun": [
+            "tsune"
+          ]
+        },
+        {
+          "kanji": "幹",
+          "significado": "tronco del árbol, base",
+          "on": [
+            "kan"
+          ],
+          "kun": [
+            "miki"
+          ]
+        },
+        {
+          "kanji": "序",
+          "significado": "inicio, comienzo",
+          "on": [
+            "jo"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "弁",
+          "significado": "discurso, dialecto",
+          "on": [
+            "ben"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "張",
+          "significado": "hinchar, ensanchar",
+          "on": [
+            "chō"
+          ],
+          "kun": [
+            "ha.ru"
+          ]
+        },
+        {
+          "kanji": "往",
+          "significado": "viaje",
+          "on": [
+            "ō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "復",
+          "significado": "volver, regresar",
+          "on": [
+            "fuku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "徳",
+          "significado": "virtud",
+          "on": [
+            "toku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "志",
+          "significado": "aspirar, desear",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "kokorozashi"
+          ]
+        },
+        {
+          "kanji": "応",
+          "significado": "responder, contestar",
+          "on": [
+            "ō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "快",
+          "significado": "agradable, placentero",
+          "on": [
+            "kai"
+          ],
+          "kun": [
+            "kokoroyo.i"
+          ]
+        },
+        {
+          "kanji": "性",
+          "significado": "género, sexo",
+          "on": [
+            "sei",
+            "shō"
+          ],
+          "kun": [
+            "saga"
+          ]
+        },
+        {
+          "kanji": "恩",
+          "significado": "bondad",
+          "on": [
+            "on"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "情",
+          "significado": "simpatía, emoción",
+          "on": [
+            "jō"
+          ],
+          "kun": [
+            "nasa.ke"
+          ]
+        },
+        {
+          "kanji": "態",
+          "significado": "figura, apariencia",
+          "on": [
+            "tai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "慣",
+          "significado": "acostumbrarse",
+          "on": [
+            "kan"
+          ],
+          "kun": [
+            "na.reru"
+          ]
+        },
+        {
+          "kanji": "承",
+          "significado": "escuchar, ser informado",
+          "on": [
+            "shō"
+          ],
+          "kun": [
+            "uketamawa.ru"
+          ]
+        },
+        {
+          "kanji": "技",
+          "significado": "habilidad, arte, técnica",
+          "on": [
+            "gi"
+          ],
+          "kun": [
+            "waza"
+          ]
+        },
+        {
+          "kanji": "招",
+          "significado": "invitar, convocar",
+          "on": [
+            "shō"
+          ],
+          "kun": [
+            "mane.ku"
+          ]
+        },
+        {
+          "kanji": "授",
+          "significado": "instruir, conceder, otorgar",
+          "on": [
+            "ju"
+          ],
+          "kun": [
+            "sazu.keru"
+          ]
+        },
+        {
+          "kanji": "採",
+          "significado": "recoger (fruta), adoptar (medida)",
+          "on": [
+            "sai"
+          ],
+          "kun": [
+            "to.ru"
+          ]
+        },
+        {
+          "kanji": "接",
+          "significado": "unir, conectar, contactar",
+          "on": [
+            "setsu"
+          ],
+          "kun": [
+            "ses.suru",
+            "tsu.gu"
+          ]
+        },
+        {
+          "kanji": "提",
+          "significado": "tomar, llevar en la mano",
+          "on": [
+            "tei"
+          ],
+          "kun": [
+            "sa.geru"
+          ]
+        },
+        {
+          "kanji": "損",
+          "significado": "perder, dañar",
+          "on": [
+            "son"
+          ],
+          "kun": [
+            "soko.neru"
+          ]
+        },
+        {
+          "kanji": "支",
+          "significado": "soportar, soporte",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "sasa.eru"
+          ]
+        },
+        {
+          "kanji": "政",
+          "significado": "política, gobierno, reglas",
+          "on": [
+            "sei"
+          ],
+          "kun": [
+            "matsurigoto"
+          ]
+        },
+        {
+          "kanji": "故",
+          "significado": "razón, causa",
+          "on": [
+            "ko"
+          ],
+          "kun": [
+            "yue"
+          ]
+        },
+        {
+          "kanji": "敵",
+          "significado": "enemigo, rival",
+          "on": [
+            "teki"
+          ],
+          "kun": [
+            "kataki"
+          ]
+        },
+        {
+          "kanji": "断",
+          "significado": "cortar, rechazar",
+          "on": [
+            "dan"
+          ],
+          "kun": [
+            "ta.tsu",
+            "kotowa.ru"
+          ]
+        },
+        {
+          "kanji": "旧",
+          "significado": "antiguo, viejos tiempos",
+          "on": [
+            "kyū"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "易",
+          "significado": "fácil, sencillo",
+          "on": [
+            "eki"
+          ],
+          "kun": [
+            "yasa.shii"
+          ]
+        },
+        {
+          "kanji": "暴",
+          "significado": "violento, alboroto",
+          "on": [
+            "bō"
+          ],
+          "kun": [
+            "aba.ku"
+          ]
+        },
+        {
+          "kanji": "条",
+          "significado": "artículo, cláusula",
+          "on": [
+            "jō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "枝",
+          "significado": "rama, bifurcación",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "eda"
+          ]
+        },
+        {
+          "kanji": "査",
+          "significado": "investigar",
+          "on": [
+            "sa"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "格",
+          "significado": "estado",
+          "on": [
+            "kaku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "桜",
+          "significado": "cerezo",
+          "on": [
+            "ō"
+          ],
+          "kun": [
+            "sakura"
+          ]
+        },
+        {
+          "kanji": "検",
+          "significado": "examinar, analizar",
+          "on": [
+            "ken"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "構",
+          "significado": "construir",
+          "on": [
+            "kō"
+          ],
+          "kun": [
+            "kama.eru"
+          ]
+        },
+        {
+          "kanji": "武",
+          "significado": "guerrero",
+          "on": [
+            "bu",
+            "mu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "比",
+          "significado": "comparar",
+          "on": [
+            "hi"
+          ],
+          "kun": [
+            "kura.beru"
+          ]
+        },
+        {
+          "kanji": "永",
+          "significado": "eterno, infinito",
+          "on": [
+            "ei"
+          ],
+          "kun": [
+            "naga.i"
+          ]
+        },
+        {
+          "kanji": "河",
+          "significado": "río",
+          "on": [
+            "ga"
+          ],
+          "kun": [
+            "kawa"
+          ]
+        },
+        {
+          "kanji": "液",
+          "significado": "líquido, fluido",
+          "on": [
+            "eki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "混",
+          "significado": "mezclar",
+          "on": [
+            "kon"
+          ],
+          "kun": [
+            "ma.zaru"
+          ]
+        },
+        {
+          "kanji": "減",
+          "significado": "disminuir",
+          "on": [
+            "gen"
+          ],
+          "kun": [
+            "he.ru"
+          ]
+        },
+        {
+          "kanji": "測",
+          "significado": "medida, medir",
+          "on": [
+            "soku"
+          ],
+          "kun": [
+            "haka.ru"
+          ]
+        },
+        {
+          "kanji": "準",
+          "significado": "semi-, asociado",
+          "on": [
+            "jun"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "演",
+          "significado": "realizar, llevar a cabo",
+          "on": [
+            "en"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "潔",
+          "significado": "puro, honrado",
+          "on": [
+            "ketsu"
+          ],
+          "kun": [
+            "isagiyo.i"
+          ]
+        },
+        {
+          "kanji": "災",
+          "significado": "desastre",
+          "on": [
+            "sai"
+          ],
+          "kun": [
+            "wazawa.i"
+          ]
+        },
+        {
+          "kanji": "燃",
+          "significado": "quemar",
+          "on": [
+            "nen"
+          ],
+          "kun": [
+            "mo.eru"
+          ]
+        },
+        {
+          "kanji": "版",
+          "significado": "edición, impreso",
+          "on": [
+            "han"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "犯",
+          "significado": "crimen, delinquir",
+          "on": [
+            "han"
+          ],
+          "kun": [
+            "oka.su"
+          ]
+        },
+        {
+          "kanji": "状",
+          "significado": "estado, condición",
+          "on": [
+            "jō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "独",
+          "significado": "único, sólo, alemania",
+          "on": [
+            "doku"
+          ],
+          "kun": [
+            "hito.ri"
+          ]
+        },
+        {
+          "kanji": "率",
+          "significado": "liderar",
+          "on": [
+            "ritsu",
+            "sotsu"
+          ],
+          "kun": [
+            "hiki.iru"
+          ]
+        },
+        {
+          "kanji": "現",
+          "significado": "aparecer",
+          "on": [
+            "gen"
+          ],
+          "kun": [
+            "arawa.reru"
+          ]
+        },
+        {
+          "kanji": "留",
+          "significado": "parar, detener",
+          "on": [
+            "ryū ru"
+          ],
+          "kun": [
+            "todo.maru"
+          ]
+        },
+        {
+          "kanji": "略",
+          "significado": "abreviación",
+          "on": [
+            "ryaku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "益",
+          "significado": "beneficio",
+          "on": [
+            "eki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "眼",
+          "significado": "ojo, vista",
+          "on": [
+            "gan"
+          ],
+          "kun": [
+            "me"
+          ]
+        },
+        {
+          "kanji": "破",
+          "significado": "dañar, romper",
+          "on": [
+            "ha"
+          ],
+          "kun": [
+            "yabu.ru"
+          ]
+        },
+        {
+          "kanji": "確",
+          "significado": "seguro, cierto",
+          "on": [
+            "kaku"
+          ],
+          "kun": [
+            "tashi.ka"
+          ]
+        },
+        {
+          "kanji": "示",
+          "significado": "mostrar, enseñar",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "shime.su"
+          ]
+        },
+        {
+          "kanji": "祖",
+          "significado": "antepasado, fundador",
+          "on": [
+            "so"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "禁",
+          "significado": "prohibición",
+          "on": [
+            "kin"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "移",
+          "significado": "mudarse, trasladar",
+          "on": [
+            "i"
+          ],
+          "kun": [
+            "utsu.ru"
+          ]
+        },
+        {
+          "kanji": "程",
+          "significado": "grado, extensión",
+          "on": [
+            "tei"
+          ],
+          "kun": [
+            "hodo"
+          ]
+        },
+        {
+          "kanji": "税",
+          "significado": "impuesto",
+          "on": [
+            "zei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "築",
+          "significado": "construir, edificar",
+          "on": [
+            "chiku"
+          ],
+          "kun": [
+            "kizu.ku"
+          ]
+        },
+        {
+          "kanji": "精",
+          "significado": "refinar",
+          "on": [
+            "sei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "素",
+          "significado": "materia prima",
+          "on": [
+            "su",
+            "so"
+          ],
+          "kun": [
+            "moto"
+          ]
+        },
+        {
+          "kanji": "経",
+          "significado": "pasar, transcurrir",
+          "on": [
+            "kei",
+            "kyō"
+          ],
+          "kun": [
+            "he.ru"
+          ]
+        },
+        {
+          "kanji": "統",
+          "significado": "controlar, supervisar",
+          "on": [
+            "tō"
+          ],
+          "kun": [
+            "su.beru"
+          ]
+        },
+        {
+          "kanji": "絶",
+          "significado": "desaparecer, extinguir",
+          "on": [
+            "zetsu"
+          ],
+          "kun": [
+            "ta.tsu"
+          ]
+        },
+        {
+          "kanji": "綿",
+          "significado": "algodón",
+          "on": [
+            "men"
+          ],
+          "kun": [
+            "wata"
+          ]
+        },
+        {
+          "kanji": "総",
+          "significado": "general, entero",
+          "on": [
+            "sō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "編",
+          "significado": "tejer",
+          "on": [
+            "hen"
+          ],
+          "kun": [
+            "a.mu"
+          ]
+        },
+        {
+          "kanji": "績",
+          "significado": "hilado, hilar",
+          "on": [
+            "seki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "織",
+          "significado": "tramar, tejer",
+          "on": [
+            "shiki"
+          ],
+          "kun": [
+            "o.ru"
+          ]
+        },
+        {
+          "kanji": "罪",
+          "significado": "delito, culpabilidad",
+          "on": [
+            "zai"
+          ],
+          "kun": [
+            "tsumi"
+          ]
+        },
+        {
+          "kanji": "群",
+          "significado": "manada",
+          "on": [
+            "gun"
+          ],
+          "kun": [
+            "mu.reru"
+          ]
+        },
+        {
+          "kanji": "義",
+          "significado": "moralidad, lealtad",
+          "on": [
+            "gi"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "耕",
+          "significado": "labrar, arar",
+          "on": [
+            "kō"
+          ],
+          "kun": [
+            "tagaya.su"
+          ]
+        },
+        {
+          "kanji": "職",
+          "significado": "puesto, empleo",
+          "on": [
+            "shoku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "肥",
+          "significado": "engordar, fertilizar, abonar",
+          "on": [
+            "hi"
+          ],
+          "kun": [
+            "ko.yasu"
+          ]
+        },
+        {
+          "kanji": "能",
+          "significado": "habilidad, talento",
+          "on": [
+            "nō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "興",
+          "significado": "popularizar",
+          "on": [
+            "kyō"
+          ],
+          "kun": [
+            "oko.su"
+          ]
+        },
+        {
+          "kanji": "舌",
+          "significado": "lengua",
+          "on": [
+            "zetsu"
+          ],
+          "kun": [
+            "shita"
+          ]
+        },
+        {
+          "kanji": "舎",
+          "significado": "casa de campo",
+          "on": [
+            "sha"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "術",
+          "significado": "arte, técnica",
+          "on": [
+            "jutsu"
+          ],
+          "kun": [
+            "sube"
+          ]
+        },
+        {
+          "kanji": "衛",
+          "significado": "defensa, protección",
+          "on": [
+            "ei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "製",
+          "significado": "fabricar, construir",
+          "on": [
+            "sei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "複",
+          "significado": "repetir, duplicar",
+          "on": [
+            "fuku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "規",
+          "significado": "compás, regla, medida, norma",
+          "on": [
+            "ki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "解",
+          "significado": "resolver, desatar",
+          "on": [
+            "ge",
+            "kai"
+          ],
+          "kun": [
+            "to.ku"
+          ]
+        },
+        {
+          "kanji": "設",
+          "significado": "crear, establecer",
+          "on": [
+            "setsu"
+          ],
+          "kun": [
+            "mouke.ru"
+          ]
+        },
+        {
+          "kanji": "許",
+          "significado": "permitir",
+          "on": [
+            "kyo"
+          ],
+          "kun": [
+            "yuru.su"
+          ]
+        },
+        {
+          "kanji": "証",
+          "significado": "evidencia",
+          "on": [
+            "shō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "評",
+          "significado": "criticar",
+          "on": [
+            "hyō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "講",
+          "significado": "discurso, conferencia",
+          "on": [
+            "kō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "謝",
+          "significado": "disculparse",
+          "on": [
+            "sha"
+          ],
+          "kun": [
+            "ayama.ru"
+          ]
+        },
+        {
+          "kanji": "識",
+          "significado": "distinguir",
+          "on": [
+            "shiki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "護",
+          "significado": "proteger",
+          "on": [
+            "go"
+          ],
+          "kun": [
+            "mamo.ru"
+          ]
+        },
+        {
+          "kanji": "豊",
+          "significado": "abundancia",
+          "on": [
+            "hō"
+          ],
+          "kun": [
+            "yuta.ka"
+          ]
+        },
+        {
+          "kanji": "財",
+          "significado": "propiedad, dinero, riqueza",
+          "on": [
+            "zai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "貧",
+          "significado": "pobre",
+          "on": [
+            "hin"
+          ],
+          "kun": [
+            "mazushi.i"
+          ]
+        },
+        {
+          "kanji": "責",
+          "significado": "condenar, censurar",
+          "on": [
+            "seki"
+          ],
+          "kun": [
+            "se.meru"
+          ]
+        },
+        {
+          "kanji": "貸",
+          "significado": "prestar, alquilar",
+          "on": [
+            "tai"
+          ],
+          "kun": [
+            "ka.su"
+          ]
+        },
+        {
+          "kanji": "貿",
+          "significado": "comercio, intercambio",
+          "on": [
+            "bō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "賀",
+          "significado": "felicitaciones",
+          "on": [
+            "ga"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "資",
+          "significado": "recursos, capital",
+          "on": [
+            "shi"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "賛",
+          "significado": "admirar, alabar",
+          "on": [
+            "san"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "質",
+          "significado": "contenido",
+          "on": [
+            "shitsu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "輸",
+          "significado": "transportar, trasladar",
+          "on": [
+            "yu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "述",
+          "significado": "mencionar, expresar",
+          "on": [
+            "jutsu"
+          ],
+          "kun": [
+            "no.beru"
+          ]
+        },
+        {
+          "kanji": "迷",
+          "significado": "perderse",
+          "on": [
+            "mei"
+          ],
+          "kun": [
+            "mayo.u"
+          ]
+        },
+        {
+          "kanji": "退",
+          "significado": "retroceder",
+          "on": [
+            "tai"
+          ],
+          "kun": [
+            "shirizo.ku"
+          ]
+        },
+        {
+          "kanji": "逆",
+          "significado": "reverso, inverso,",
+          "on": [
+            "gyaku"
+          ],
+          "kun": [
+            "sakara.u"
+          ]
+        },
+        {
+          "kanji": "造",
+          "significado": "crear, construir",
+          "on": [
+            "zō"
+          ],
+          "kun": [
+            "tsuku.ru"
+          ]
+        },
+        {
+          "kanji": "過",
+          "significado": "pasar, traspasar",
+          "on": [
+            "ka"
+          ],
+          "kun": [
+            "ayama.chi"
+          ]
+        },
+        {
+          "kanji": "適",
+          "significado": "adecuado",
+          "on": [
+            "teki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "酸",
+          "significado": "ácido, agrio",
+          "on": [
+            "san"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "鉱",
+          "significado": "mineral",
+          "on": [
+            "kō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "銅",
+          "significado": "cobre",
+          "on": [
+            "dō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "銭",
+          "significado": "moneda, céntimo de yen",
+          "on": [
+            "sen"
+          ],
+          "kun": [
+            "zeni"
+          ]
+        },
+        {
+          "kanji": "防",
+          "significado": "defender, proteger",
+          "on": [
+            "bō"
+          ],
+          "kun": [
+            "fuse.gu"
+          ]
+        },
+        {
+          "kanji": "限",
+          "significado": "limitar, restringir",
+          "on": [
+            "gen"
+          ],
+          "kun": [
+            "kagi.ru"
+          ]
+        },
+        {
+          "kanji": "険",
+          "significado": "escarpado",
+          "on": [
+            "ken"
+          ],
+          "kun": [
+            "kewa.shii"
+          ]
+        },
+        {
+          "kanji": "際",
+          "significado": "límite, frontera, ocasión",
+          "on": [
+            "sai"
+          ],
+          "kun": [
+            "kiwa"
+          ]
+        },
+        {
+          "kanji": "雑",
+          "significado": "misceláneo, varios",
+          "on": [
+            "zatsu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "非",
+          "significado": "negativo, equivocado",
+          "on": [
+            "hi"
+          ],
+          "kun": [
+            "ara.zu"
+          ]
+        },
+        {
+          "kanji": "預",
+          "significado": "dejar, quedarse al cuidado",
+          "on": [
+            "yo"
+          ],
+          "kun": [
+            "azu.keru"
+          ]
+        },
+        {
+          "kanji": "領",
+          "significado": "control, punto clave",
+          "on": [
+            "ryō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "額",
+          "significado": "frente, cantidad de dinero",
+          "on": [
+            "gaku"
+          ],
+          "kun": [
+            "hitai"
+          ]
+        },
+        {
+          "kanji": "飼",
+          "significado": "criar, mantener, tener animales",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "ka.u"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "nombre": "Sexto grado (181 kanjis)",
+      "cantidad": 181,
+      "esperado": 181,
+      "kanji": [
+        {
+          "kanji": "並",
+          "significado": "alinear",
+          "on": [
+            "ヘイ"
+          ],
+          "kun": [
+            "なみ",
+            "なら.ぶ"
+          ]
+        },
+        {
+          "kanji": "乱",
+          "significado": "confundirse, desorientarse",
+          "on": [
+            "ラン"
+          ],
+          "kun": [
+            "みだ.れる"
+          ]
+        },
+        {
+          "kanji": "乳",
+          "significado": "leche",
+          "on": [
+            "ニュウ"
+          ],
+          "kun": [
+            "ちち"
+          ]
+        },
+        {
+          "kanji": "亡",
+          "significado": "desaparecer, huir",
+          "on": [
+            "ボウ"
+          ],
+          "kun": [
+            "な.くなる"
+          ]
+        },
+        {
+          "kanji": "仁",
+          "significado": "humanidad, caridad",
+          "on": [
+            "ジン",
+            "ニ",
+            "ニン"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "供",
+          "significado": "ofrecer a, acompañante",
+          "on": [
+            "キョウ",
+            "ク"
+          ],
+          "kun": [
+            "とも"
+          ]
+        },
+        {
+          "kanji": "俳",
+          "significado": "haiku, actor",
+          "on": [
+            "ハイ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "値",
+          "significado": "precio, coste, valor",
+          "on": [
+            "チ"
+          ],
+          "kun": [
+            "あたい"
+          ]
+        },
+        {
+          "kanji": "傷",
+          "significado": "herida, daño",
+          "on": [
+            "ショウ"
+          ],
+          "kun": [
+            "きず"
+          ]
+        },
+        {
+          "kanji": "優",
+          "significado": "excelente",
+          "on": [
+            "ユウ"
+          ],
+          "kun": [
+            "やさ.しい"
+          ]
+        },
+        {
+          "kanji": "党",
+          "significado": "partido político",
+          "on": [
+            "トウ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "冊",
+          "significado": "tomo, - nº de libros",
+          "on": [
+            "サツ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "処",
+          "significado": "lugar, ingeniárselas",
+          "on": [
+            "ショ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "刻",
+          "significado": "esculpir, afilar, grabar",
+          "on": [
+            "コク"
+          ],
+          "kun": [
+            "きざ.む"
+          ]
+        },
+        {
+          "kanji": "割",
+          "significado": "dividir, distribuir",
+          "on": [
+            "カツ"
+          ],
+          "kun": [
+            "わ.る"
+          ]
+        },
+        {
+          "kanji": "創",
+          "significado": "fundar, comenzar",
+          "on": [
+            "ソウ"
+          ],
+          "kun": [
+            "つく.る"
+          ]
+        },
+        {
+          "kanji": "劇",
+          "significado": "drama, obra de teatro",
+          "on": [
+            "ゲキ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "勤",
+          "significado": "tarea, servir",
+          "on": [
+            "キン"
+          ],
+          "kun": [
+            "つと.める"
+          ]
+        },
+        {
+          "kanji": "危",
+          "significado": "peligroso",
+          "on": [
+            "キ"
+          ],
+          "kun": [
+            "あぶ.ない",
+            "あや.うい",
+            "あや.ぶむ"
+          ]
+        },
+        {
+          "kanji": "卵",
+          "significado": "huevo",
+          "on": [
+            "ラン"
+          ],
+          "kun": [
+            "たまご"
+          ]
+        },
+        {
+          "kanji": "厳",
+          "significado": "solemne, estricto",
+          "on": [
+            "ゲン"
+          ],
+          "kun": [
+            "きび.しい"
+          ]
+        },
+        {
+          "kanji": "収",
+          "significado": "obtener",
+          "on": [
+            "シュウ"
+          ],
+          "kun": [
+            "おさ.める"
+          ]
+        },
+        {
+          "kanji": "后",
+          "significado": "emperatriz",
+          "on": [
+            "ゴウ"
+          ],
+          "kun": [
+            "きさき"
+          ]
+        },
+        {
+          "kanji": "否",
+          "significado": "negativa",
+          "on": [
+            "ヒ"
+          ],
+          "kun": [
+            "いな",
+            "いや"
+          ]
+        },
+        {
+          "kanji": "吸",
+          "significado": "aspirar, chupar, fumar",
+          "on": [
+            "キュウ"
+          ],
+          "kun": [
+            "す.う"
+          ]
+        },
+        {
+          "kanji": "呼",
+          "significado": "llamar",
+          "on": [
+            "コ"
+          ],
+          "kun": [
+            "よ.ぶ"
+          ]
+        },
+        {
+          "kanji": "善",
+          "significado": "bondad, virtud",
+          "on": [
+            "ゼン"
+          ],
+          "kun": [
+            "よ.い"
+          ]
+        },
+        {
+          "kanji": "困",
+          "significado": "hacer daño, sufrir",
+          "on": [
+            "コン"
+          ],
+          "kun": [
+            "こま.る"
+          ]
+        },
+        {
+          "kanji": "垂",
+          "significado": "colgar",
+          "on": [
+            "スイ"
+          ],
+          "kun": [
+            "た.れる"
+          ]
+        },
+        {
+          "kanji": "城",
+          "significado": "castillo",
+          "on": [
+            "ジョウ"
+          ],
+          "kun": [
+            "しろ"
+          ]
+        },
+        {
+          "kanji": "域",
+          "significado": "rango, región, límite",
+          "on": [
+            "イキ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "奏",
+          "significado": "tocar un instrumento",
+          "on": [
+            "ソウ"
+          ],
+          "kun": [
+            "かな.でる"
+          ]
+        },
+        {
+          "kanji": "奮",
+          "significado": "mostrar habilidad",
+          "on": [
+            "hun"
+          ],
+          "kun": [
+            "huru.u"
+          ]
+        },
+        {
+          "kanji": "姿",
+          "significado": "figura, forma",
+          "on": [
+            "し"
+          ],
+          "kun": [
+            "すがた"
+          ]
+        },
+        {
+          "kanji": "存",
+          "significado": "existir, proteger",
+          "on": [
+            "ソン"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "孝",
+          "significado": "devoción filial",
+          "on": [
+            "kō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "宅",
+          "significado": "hogar",
+          "on": [
+            "taku"
+          ],
+          "kun": [
+            "ie"
+          ]
+        },
+        {
+          "kanji": "宇",
+          "significado": "edificio grande, cielo",
+          "on": [
+            "u"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "宗",
+          "significado": "enseñanza religiosa",
+          "on": [
+            "shū"
+          ],
+          "kun": [
+            "sō"
+          ]
+        },
+        {
+          "kanji": "宙",
+          "significado": "espacio",
+          "on": [
+            "chū"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "宝",
+          "significado": "tesoro",
+          "on": [
+            "hō"
+          ],
+          "kun": [
+            "takara"
+          ]
+        },
+        {
+          "kanji": "宣",
+          "significado": "proclamar, anunciar",
+          "on": [
+            "sen"
+          ],
+          "kun": [
+            "notama.u"
+          ]
+        },
+        {
+          "kanji": "密",
+          "significado": "denso",
+          "on": [
+            "mitsu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "寸",
+          "significado": "longitud, medida",
+          "on": [
+            "sun"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "専",
+          "significado": "totalmente, especialmente",
+          "on": [
+            "sen"
+          ],
+          "kun": [
+            "moppa.ra"
+          ]
+        },
+        {
+          "kanji": "射",
+          "significado": "disparar",
+          "on": [
+            "sha"
+          ],
+          "kun": [
+            "i.ru"
+          ]
+        },
+        {
+          "kanji": "将",
+          "significado": "líder, cargo",
+          "on": [
+            "shō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "尊",
+          "significado": "apreciar, valorar",
+          "on": [
+            "son"
+          ],
+          "kun": [
+            "touto.bu"
+          ]
+        },
+        {
+          "kanji": "就",
+          "significado": "llegar al trabajo, realizar",
+          "on": [
+            "shū"
+          ],
+          "kun": [
+            "tsu.ku"
+          ]
+        },
+        {
+          "kanji": "尺",
+          "significado": "regla, medida",
+          "on": [
+            "shaku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "届",
+          "significado": "alcanzar, llegar",
+          "on": [],
+          "kun": [
+            "todo.ku"
+          ]
+        },
+        {
+          "kanji": "展",
+          "significado": "desplegar, expandir",
+          "on": [
+            "ten"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "層",
+          "significado": "estrato, nivel",
+          "on": [
+            "sō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "己",
+          "significado": "uno mismo",
+          "on": [
+            "ko"
+          ],
+          "kun": [
+            "onore"
+          ]
+        },
+        {
+          "kanji": "巻",
+          "significado": "enrollar, rollo",
+          "on": [
+            "kan"
+          ],
+          "kun": [
+            "ma.ku"
+          ]
+        },
+        {
+          "kanji": "幕",
+          "significado": "cortina",
+          "on": [
+            "maku",
+            "baku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "干",
+          "significado": "airear, secar",
+          "on": [
+            "kan"
+          ],
+          "kun": [
+            "ho.su"
+          ]
+        },
+        {
+          "kanji": "幼",
+          "significado": "infantil",
+          "on": [
+            "yō"
+          ],
+          "kun": [
+            "osana.i"
+          ]
+        },
+        {
+          "kanji": "庁",
+          "significado": "oficina gobierno",
+          "on": [
+            "chō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "座",
+          "significado": "sentarse",
+          "on": [
+            "za"
+          ],
+          "kun": [
+            "suwa.ru"
+          ]
+        },
+        {
+          "kanji": "延",
+          "significado": "prolongar, alargar",
+          "on": [
+            "en"
+          ],
+          "kun": [
+            "no.basu"
+          ]
+        },
+        {
+          "kanji": "律",
+          "significado": "ley, regla, ritmo musical",
+          "on": [
+            "ritsu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "従",
+          "significado": "seguir, obedecer",
+          "on": [
+            "jū"
+          ],
+          "kun": [
+            "shitaga.u"
+          ]
+        },
+        {
+          "kanji": "忘",
+          "significado": "olvidar",
+          "on": [
+            "bō"
+          ],
+          "kun": [
+            "wasu.reru"
+          ]
+        },
+        {
+          "kanji": "忠",
+          "significado": "lealtad",
+          "on": [
+            "chū"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "憲",
+          "significado": "regulación, ley",
+          "on": [
+            "ken"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "我",
+          "significado": "yo, uno mismo, ego",
+          "on": [
+            "ga"
+          ],
+          "kun": [
+            "ware"
+          ]
+        },
+        {
+          "kanji": "批",
+          "significado": "criticar",
+          "on": [
+            "hi"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "担",
+          "significado": "cargar, transportar",
+          "on": [
+            "tan"
+          ],
+          "kun": [
+            "nina.u"
+          ]
+        },
+        {
+          "kanji": "拝",
+          "significado": "culto, adorar",
+          "on": [
+            "hai"
+          ],
+          "kun": [
+            "oga.mu"
+          ]
+        },
+        {
+          "kanji": "拡",
+          "significado": "ensanchar, expandir",
+          "on": [
+            "kaku"
+          ],
+          "kun": [
+            "hiro.geru"
+          ]
+        },
+        {
+          "kanji": "捨",
+          "significado": "tirar, arrojar",
+          "on": [
+            "sha"
+          ],
+          "kun": [
+            "su.teru"
+          ]
+        },
+        {
+          "kanji": "探",
+          "significado": "buscar, explorar",
+          "on": [
+            "tan"
+          ],
+          "kun": [
+            "saga.su"
+          ]
+        },
+        {
+          "kanji": "推",
+          "significado": "presionar",
+          "on": [
+            "sui"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "揮",
+          "significado": "manejar, ejercer",
+          "on": [
+            "ki"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "操",
+          "significado": "manipular, castidad",
+          "on": [
+            "sō"
+          ],
+          "kun": [
+            "ayatsu.ru"
+          ]
+        },
+        {
+          "kanji": "敬",
+          "significado": "respeto, mostrar respero",
+          "on": [
+            "kei"
+          ],
+          "kun": [
+            "uyama.u"
+          ]
+        },
+        {
+          "kanji": "映",
+          "significado": "reflejo, proyección",
+          "on": [
+            "ei"
+          ],
+          "kun": [
+            "utsu.ru"
+          ]
+        },
+        {
+          "kanji": "晩",
+          "significado": "tarde, noche, anochecer",
+          "on": [
+            "ban"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "暖",
+          "significado": "templado, cálido",
+          "on": [
+            "dan"
+          ],
+          "kun": [
+            "atata.kai"
+          ]
+        },
+        {
+          "kanji": "暮",
+          "significado": "anochecer, oscurecer",
+          "on": [
+            "bo"
+          ],
+          "kun": [
+            "ku.rasu"
+          ]
+        },
+        {
+          "kanji": "朗",
+          "significado": "sonoro, melódico",
+          "on": [
+            "rō"
+          ],
+          "kun": [
+            "hoga.raka"
+          ]
+        },
+        {
+          "kanji": "机",
+          "significado": "mesa, escritorio",
+          "on": [
+            "ki"
+          ],
+          "kun": [
+            "tsukue"
+          ]
+        },
+        {
+          "kanji": "枚",
+          "significado": "- n.º de objetos planos",
+          "on": [
+            "mai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "染",
+          "significado": "tinte, teñir",
+          "on": [
+            "sen"
+          ],
+          "kun": [
+            "so.meru"
+          ]
+        },
+        {
+          "kanji": "株",
+          "significado": "tocón, raíz, acciones de bolsa",
+          "on": [
+            "kabu"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "棒",
+          "significado": "barra, vara",
+          "on": [
+            "bō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "模",
+          "significado": "patrón, modelo, molde",
+          "on": [
+            "mo",
+            "bo"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "権",
+          "significado": "derechos",
+          "on": [
+            "ken"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "樹",
+          "significado": "árbol, vegetación",
+          "on": [
+            "ju"
+          ],
+          "kun": [
+            "ki"
+          ]
+        },
+        {
+          "kanji": "欲",
+          "significado": "querer, desear",
+          "on": [
+            "yoku"
+          ],
+          "kun": [
+            "ho.shii"
+          ]
+        },
+        {
+          "kanji": "段",
+          "significado": "escalón, paso",
+          "on": [
+            "dan"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "沿",
+          "significado": "bordear, seguir a lo largo de",
+          "on": [
+            "en"
+          ],
+          "kun": [
+            "so.u"
+          ]
+        },
+        {
+          "kanji": "泉",
+          "significado": "manantial, fuente",
+          "on": [
+            "sen"
+          ],
+          "kun": [
+            "izumi"
+          ]
+        },
+        {
+          "kanji": "洗",
+          "significado": "lavar, limpiar",
+          "on": [
+            "sen"
+          ],
+          "kun": [
+            "ara.u"
+          ]
+        },
+        {
+          "kanji": "派",
+          "significado": "grupo, división",
+          "on": [
+            "ha"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "済",
+          "significado": "terminar, rescatar",
+          "on": [
+            "sai"
+          ],
+          "kun": [
+            "su.mu"
+          ]
+        },
+        {
+          "kanji": "源",
+          "significado": "fuente, origen",
+          "on": [
+            "gen"
+          ],
+          "kun": [
+            "minamoto"
+          ]
+        },
+        {
+          "kanji": "潮",
+          "significado": "agua de mar",
+          "on": [
+            "chō"
+          ],
+          "kun": [
+            "shio"
+          ]
+        },
+        {
+          "kanji": "激",
+          "significado": "violento, furioso",
+          "on": [
+            "geki"
+          ],
+          "kun": [
+            "hage.shii"
+          ]
+        },
+        {
+          "kanji": "灰",
+          "significado": "ceniza",
+          "on": [
+            "kai"
+          ],
+          "kun": [
+            "hai"
+          ]
+        },
+        {
+          "kanji": "熟",
+          "significado": "madurar",
+          "on": [
+            "juku"
+          ],
+          "kun": [
+            "u.reru"
+          ]
+        },
+        {
+          "kanji": "片",
+          "significado": "trozo",
+          "on": [
+            "hen"
+          ],
+          "kun": [
+            "kata"
+          ]
+        },
+        {
+          "kanji": "班",
+          "significado": "grupo",
+          "on": [
+            "han"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "異",
+          "significado": "raro, extraño",
+          "on": [
+            "i"
+          ],
+          "kun": [
+            "koto.naru"
+          ]
+        },
+        {
+          "kanji": "疑",
+          "significado": "dudar, desconfiar",
+          "on": [
+            "gi"
+          ],
+          "kun": [
+            "utaga.u"
+          ]
+        },
+        {
+          "kanji": "痛",
+          "significado": "dolor, daño",
+          "on": [
+            "tsū"
+          ],
+          "kun": [
+            "ita.i"
+          ]
+        },
+        {
+          "kanji": "皇",
+          "significado": "emperador",
+          "on": [
+            "kō"
+          ],
+          "kun": [
+            "ō"
+          ]
+        },
+        {
+          "kanji": "盛",
+          "significado": "auge, prosperidad, prosperar",
+          "on": [
+            "sei"
+          ],
+          "kun": [
+            "mo.ru"
+          ]
+        },
+        {
+          "kanji": "盟",
+          "significado": "juramento, promesa",
+          "on": [
+            "mei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "看",
+          "significado": "ver, vigilar, cuidar",
+          "on": [
+            "kan"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "砂",
+          "significado": "arena, grava",
+          "on": [
+            "sa",
+            "sha"
+          ],
+          "kun": [
+            "suna"
+          ]
+        },
+        {
+          "kanji": "磁",
+          "significado": "imán, porcelana",
+          "on": [
+            "ji"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "私",
+          "significado": "yo",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "watakushi",
+            "watashi"
+          ]
+        },
+        {
+          "kanji": "秘",
+          "significado": "secreto, esconder",
+          "on": [
+            "hi"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "穀",
+          "significado": "cereales",
+          "on": [
+            "koku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "穴",
+          "significado": "agujero",
+          "on": [
+            "ketsu"
+          ],
+          "kun": [
+            "ana"
+          ]
+        },
+        {
+          "kanji": "窓",
+          "significado": "ventana",
+          "on": [
+            "sō"
+          ],
+          "kun": [
+            "mado"
+          ]
+        },
+        {
+          "kanji": "筋",
+          "significado": "músculo, tendón",
+          "on": [
+            "kin"
+          ],
+          "kun": [
+            "suji"
+          ]
+        },
+        {
+          "kanji": "策",
+          "significado": "esquema, plan",
+          "on": [
+            "saku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "簡",
+          "significado": "simple, breve",
+          "on": [
+            "kan"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "糖",
+          "significado": "azúcar",
+          "on": [
+            "tō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "系",
+          "significado": "sistema, conexión",
+          "on": [
+            "kei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "紅",
+          "significado": "carmesí, rojo fuerte",
+          "on": [
+            "kō"
+          ],
+          "kun": [
+            "beni",
+            "kurenai"
+          ]
+        },
+        {
+          "kanji": "納",
+          "significado": "pagar, entregar",
+          "on": [
+            "nō"
+          ],
+          "kun": [
+            "osa.meru"
+          ]
+        },
+        {
+          "kanji": "純",
+          "significado": "puro, genuino",
+          "on": [
+            "jun"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "絹",
+          "significado": "seda",
+          "on": [
+            "ken"
+          ],
+          "kun": [
+            "kinu"
+          ]
+        },
+        {
+          "kanji": "縦",
+          "significado": "vertical",
+          "on": [
+            "ju"
+          ],
+          "kun": [
+            "tate"
+          ]
+        },
+        {
+          "kanji": "縮",
+          "significado": "encoger, reducir",
+          "on": [
+            "shuku"
+          ],
+          "kun": [
+            "chidi.mu"
+          ]
+        },
+        {
+          "kanji": "署",
+          "significado": "cargo, puesto",
+          "on": [
+            "sho"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "翌",
+          "significado": "siguiente, después",
+          "on": [
+            "yoku"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "聖",
+          "significado": "santo, sagrado",
+          "on": [
+            "sei"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "肺",
+          "significado": "pulmones",
+          "on": [
+            "hai"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "背",
+          "significado": "espalda, estatura",
+          "on": [
+            "hai"
+          ],
+          "kun": [
+            "se"
+          ]
+        },
+        {
+          "kanji": "胸",
+          "significado": "pecho",
+          "on": [
+            "kyō"
+          ],
+          "kun": [
+            "mune"
+          ]
+        },
+        {
+          "kanji": "脳",
+          "significado": "cerebro, sesos, intelecto",
+          "on": [
+            "nō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "腹",
+          "significado": "barriga, estómago",
+          "on": [
+            "fuku"
+          ],
+          "kun": [
+            "hara"
+          ]
+        },
+        {
+          "kanji": "臓",
+          "significado": "entrañas, víceras",
+          "on": [
+            "zō"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "臨",
+          "significado": "enfrentarte",
+          "on": [
+            "rin"
+          ],
+          "kun": [
+            "nozo.mu"
+          ]
+        },
+        {
+          "kanji": "至",
+          "significado": "llegar, alcanzar",
+          "on": [
+            "shi"
+          ],
+          "kun": [
+            "ita.ru"
+          ]
+        },
+        {
+          "kanji": "若",
+          "significado": "joven",
+          "on": [
+            "jaku"
+          ],
+          "kun": [
+            "waka.i"
+          ]
+        },
+        {
+          "kanji": "著",
+          "significado": "expresar, publicar",
+          "on": [
+            "cho"
+          ],
+          "kun": [
+            "arawa.su",
+            "ichijiru.shii"
+          ]
+        },
+        {
+          "kanji": "蒸",
+          "significado": "vapor",
+          "on": [
+            "jō"
+          ],
+          "kun": [
+            "mu.su"
+          ]
+        },
+        {
+          "kanji": "蔵",
+          "significado": "almacén",
+          "on": [
+            "zō"
+          ],
+          "kun": [
+            "kura"
+          ]
+        },
+        {
+          "kanji": "蚕",
+          "significado": "gusano de seda",
+          "on": [
+            "san"
+          ],
+          "kun": [
+            "kaiko"
+          ]
+        },
+        {
+          "kanji": "衆",
+          "significado": "multitud, masas",
+          "on": [
+            "shū"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "裁",
+          "significado": "cortar (tela, papel), juzgar",
+          "on": [
+            "sai"
+          ],
+          "kun": [
+            "saba.ku"
+          ]
+        },
+        {
+          "kanji": "装",
+          "significado": "decorar, vestirse",
+          "on": [
+            "sō",
+            "shō"
+          ],
+          "kun": [
+            "yosoo.u"
+          ]
+        },
+        {
+          "kanji": "裏",
+          "significado": "reverso, opuesto",
+          "on": [
+            "ri"
+          ],
+          "kun": [
+            "ura"
+          ]
+        },
+        {
+          "kanji": "補",
+          "significado": "compensar",
+          "on": [
+            "ホ"
+          ],
+          "kun": [
+            "おぎな.う"
+          ]
+        },
+        {
+          "kanji": "視",
+          "significado": "inspeccionar",
+          "on": [
+            "シ"
+          ],
+          "kun": [
+            "み.る"
+          ]
+        },
+        {
+          "kanji": "覧",
+          "significado": "ver, mirar",
+          "on": [
+            "ラン"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "討",
+          "significado": "atacar, vengar",
+          "on": [
+            "トウ"
+          ],
+          "kun": [
+            "う.つ"
+          ]
+        },
+        {
+          "kanji": "訪",
+          "significado": "visitar",
+          "on": [
+            "ホウ"
+          ],
+          "kun": [
+            "おとず.れる"
+          ]
+        },
+        {
+          "kanji": "訳",
+          "significado": "traducir, razón",
+          "on": [
+            "ヤク"
+          ],
+          "kun": [
+            "わけ"
+          ]
+        },
+        {
+          "kanji": "詞",
+          "significado": "poesía, palabra",
+          "on": [
+            "シ"
+          ],
+          "kun": [
+            "ことば"
+          ]
+        },
+        {
+          "kanji": "誌",
+          "significado": "documento escrito",
+          "on": [
+            "シ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "認",
+          "significado": "reconocer",
+          "on": [
+            "ニン"
+          ],
+          "kun": [
+            "もと.める"
+          ]
+        },
+        {
+          "kanji": "誕",
+          "significado": "nacimiento",
+          "on": [
+            "タン"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "誠",
+          "significado": "sinceridad, verdad",
+          "on": [
+            "セイ"
+          ],
+          "kun": [
+            "まこと"
+          ]
+        },
+        {
+          "kanji": "誤",
+          "significado": "error, equivocarse",
+          "on": [
+            "ゴ"
+          ],
+          "kun": [
+            "あやま.る"
+          ]
+        },
+        {
+          "kanji": "論",
+          "significado": "teoría",
+          "on": [
+            "ロン"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "諸",
+          "significado": "diversos, varios",
+          "on": [
+            "ショ"
+          ],
+          "kun": [
+            "もろ"
+          ]
+        },
+        {
+          "kanji": "警",
+          "significado": "amonestar, advertir",
+          "on": [
+            "ケイ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "貴",
+          "significado": "valioso, precioso",
+          "on": [
+            "キ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "賃",
+          "significado": "salario, sueldo",
+          "on": [
+            "チン"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "遺",
+          "significado": "olvidar, dejar en herencia",
+          "on": [
+            "イ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "郵",
+          "significado": "correo",
+          "on": [
+            "ユウ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "郷",
+          "significado": "ciudad natal, pueblo",
+          "on": [
+            "キョウ",
+            "コウ"
+          ],
+          "kun": [
+            "さと"
+          ]
+        },
+        {
+          "kanji": "針",
+          "significado": "aguja, alfiler",
+          "on": [
+            "シン"
+          ],
+          "kun": [
+            "はり"
+          ]
+        },
+        {
+          "kanji": "鋼",
+          "significado": "acero",
+          "on": [
+            "コウ"
+          ],
+          "kun": [
+            "はがね"
+          ]
+        },
+        {
+          "kanji": "閉",
+          "significado": "cerrar",
+          "on": [
+            "ヘイ"
+          ],
+          "kun": [
+            "し.める"
+          ]
+        },
+        {
+          "kanji": "閣",
+          "significado": "torre, edificio alto",
+          "on": [
+            "カク"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "降",
+          "significado": "caer, bajar",
+          "on": [
+            "コウ"
+          ],
+          "kun": [
+            "お.りる"
+          ]
+        },
+        {
+          "kanji": "陛",
+          "significado": "alteza, emperador, emperatriz",
+          "on": [
+            "ヘイ"
+          ],
+          "kun": []
+        },
+        {
+          "kanji": "除",
+          "significado": "eliminar, quitar",
+          "on": [
+            "ジョ",
+            "ジ"
+          ],
+          "kun": [
+            "のぞ.く"
+          ]
+        },
+        {
+          "kanji": "障",
+          "significado": "estorbar",
+          "on": [
+            "ショウ"
+          ],
+          "kun": [
+            "さわ.る"
+          ]
+        },
+        {
+          "kanji": "難",
+          "significado": "difícil, imposible",
+          "on": [
+            "ナン"
+          ],
+          "kun": [
+            "むずか.しい"
+          ]
+        },
+        {
+          "kanji": "革",
+          "significado": "cuero",
+          "on": [
+            "カク"
+          ],
+          "kun": [
+            "かわ"
+          ]
+        },
+        {
+          "kanji": "頂",
+          "significado": "cumbre, comer y beber [humilde]",
+          "on": [
+            "チョウ"
+          ],
+          "kun": [
+            "いただ.く"
+          ]
+        },
+        {
+          "kanji": "骨",
+          "significado": "hueso",
+          "on": [
+            "コツ"
+          ],
+          "kun": [
+            "ほね"
+          ]
+        }
+      ]
+    }
+  ]
+}
