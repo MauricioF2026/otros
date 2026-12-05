@@ -283,6 +283,1186 @@
         "tipo": "triangle"
       }
     ]
+  },
+    {
+    "id": 19,
+    "libro": "Level Up 9",
+    "tema": "Capturing or Saving",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[eq][ar][br][cr][er][bs][ds]AW[do][ep][fp][bq][cq][dq][fq][fr][hr][es])"
+  },
+  {
+    "id": 20,
+    "libro": "Level Up 9",
+    "tema": "Capturing or Saving",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[do][ep][fp][bq][cq][dq][fq][fr][hr]AW[eq][ar][br][cr][er][bs][ds][fs])"
+  },
+  {
+    "id": 21,
+    "libro": "Level Up 9",
+    "tema": "Capturing or Saving",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[dq][ar][br][cr][er][cs][es]AW[co][dp][ep][bq][cq][fq][dr][fr])"
+  },
+  {
+    "id": 22,
+    "libro": "Level Up 9",
+    "tema": "Capturing or Saving",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[co][dp][ep][bq][cq][fq][fr]AW[dq][ar][br][cr][er][cs][ds][es])"
+  },
+  {
+    "id": 23,
+    "libro": "Level Up 9",
+    "tema": "Double tiger mouth connection",
+    "accion": "Connect the triangles and circles",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[eo][fo][dp][bq][cq]AW[cn][ep][gp][dq][eq][iq][br][cr])",
+    "marcas": [
+      {
+        "x": 1,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 14,
+        "tipo": "circle"
+      },
+      {
+        "x": 5,
+        "y": 14,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "libro": "Level Up 9",
+    "tema": "Double tiger mouth connection",
+    "accion": "Connect the triangles and circles",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[eo][fo][dp][bq][cq]AW[dm][en][co][do][cp][fq][hq])",
+    "marcas": [
+      {
+        "x": 1,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 14,
+        "tipo": "circle"
+      },
+      {
+        "x": 5,
+        "y": 14,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "libro": "Level Up 9",
+    "tema": "Double tiger mouth connection",
+    "accion": "Connect the triangles and circles",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[en][fn][do][cp][cq]AW[cm][eo][fo][go][dp][dq][fq])",
+    "marcas": [
+      {
+        "x": 2,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 13,
+        "tipo": "circle"
+      },
+      {
+        "x": 5,
+        "y": 13,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "libro": "Level Up 9",
+    "tema": "Double tiger mouth connection",
+    "accion": "Connect the triangles and circles",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cm][cn][co][dp][eq][fq][gq]AW[bn][bo][cp][cq][dq][er][fr])",
+    "marcas": [
+      {
+        "x": 2,
+        "y": 12,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 14,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 13,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 16,
+        "tipo": "circle"
+      },
+      {
+        "x": 5,
+        "y": 16,
+        "tipo": "circle"
+      },
+      {
+        "x": 6,
+        "y": 16,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "libro": "Level Up 9",
+    "tema": "Double tiger mouth connection",
+    "accion": "Connect the triangles and circles",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cn][cp][gp][bq]AW[en][ep][cq][dq])",
+    "marcas": [
+      {
+        "x": 1,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 13,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "libro": "Level Up 9",
+    "tema": "Double tiger mouth connection",
+    "accion": "Connect the triangles and circles",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[dp][cq][fq][br]AW[cn][go][bp][cp][bq][hq])",
+    "marcas": [
+      {
+        "x": 1,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 15,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "libro": "Level Up 9",
+    "tema": "Bamboo Joint Connection",
+    "accion": "Connect the triangles and circles",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[fo][eq][fq]AW[do][cp][gp][dq][gq])",
+    "marcas": [
+      {
+        "x": 4,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 14,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "libro": "Level Up 9",
+    "tema": "Bamboo Joint Connection",
+    "accion": "Connect the triangles and circles",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[eo][cp][ep]AW[cn][fp][dq][eq])",
+    "marcas": [
+      {
+        "x": 2,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 15,
+        "tipo": "circle"
+      },
+      {
+        "x": 4,
+        "y": 14,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "libro": "Level Up 9",
+    "tema": "Bamboo Joint Connection",
+    "accion": "Connect the triangles and circles",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[do][dp][fp][fq]AW[fn][bo][cq][dq][eq])",
+    "marcas": [
+      {
+        "x": 3,
+        "y": 14,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 15,
+        "tipo": "circle"
+      },
+      {
+        "x": 5,
+        "y": 16,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "libro": "Level Up 9",
+    "tema": "Bamboo Joint Connection",
+    "accion": "Connect the triangles and circles",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[co][cp][ep]AW[cn][dn][cq][dq][fq])",
+    "marcas": [
+      {
+        "x": 2,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 14,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 15,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "libro": "Level Up 9",
+    "tema": "Bamboo Joint Connection",
+    "accion": "Connect the triangles and circles",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[en][ep][fp][bq][cq][dq][cr][er][ds]AW[do][go][bp][dp][gp][eq][fq][jq][fr])",
+    "marcas": [
+      {
+        "x": 4,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 13,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "libro": "Level Up 9",
+    "tema": "Bamboo Joint Connection",
+    "accion": "Connect the triangles and circles",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cm][cn][hn][do][eo][fo][eq]AW[bn][co][bp][dp][ip][dq][gq])",
+    "marcas": [
+      {
+        "x": 4,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 14,
+        "tipo": "circle"
+      },
+      {
+        "x": 4,
+        "y": 14,
+        "tipo": "circle"
+      },
+      {
+        "x": 5,
+        "y": 14,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "libro": "Level Up 9",
+    "tema": "Bamboo Joint Connection",
+    "accion": "Knights Connection",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[bo][co][cp][dp][ep][fq][fr]AW[cn][bp][bq][cq][dq][eq][er])",
+    "marcas": [
+      {
+        "x": 4,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 16,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "libro": "Level Up 9",
+    "tema": "Bamboo Joint Connection",
+    "accion": "Knights Connection",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[dp][ep][fp][gq][gr]AW[bo][cq][dq][fq][fr])",
+    "marcas": [
+      {
+        "x": 5,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 6,
+        "y": 16,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "libro": "Level Up 9",
+    "tema": "Bamboo Joint Connection",
+    "accion": "Knights Connection",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[co][do][eo][dp][fp][fq]AW[cp][ep][cq][dq][eq])",
+    "marcas": [
+      {
+        "x": 4,
+        "y": 14,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 15,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "libro": "Level Up 9",
+    "tema": "Bamboo Joint Connection",
+    "accion": "Knights Connection",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[bo][co][dp][dq][eq][er]AW[bp][cp][cq][fq][ar][cr][dr])",
+    "marcas": [
+      {
+        "x": 2,
+        "y": 14,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 15,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "libro": "Level Up 9",
+    "tema": "Bamboo Joint Connection",
+    "accion": "Knights Connection",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[fp][gp][eq][cr][er]AW[dl][cn][cp][ip][fq][hq][fr])",
+    "marcas": [
+      {
+        "x": 5,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 6,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 16,
+        "tipo": "circle"
+      },
+      {
+        "x": 4,
+        "y": 17,
+        "tipo": "circle"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "libro": "Level Up 9",
+    "tema": "Bamboo Joint Connection",
+    "accion": "Knights Connection",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cm][bn][co][do][ep][eq][dr][er]AW[hn][ao][bo][cp][dp][bq][dq][hq][cr])",
+    "marcas": [
+      {
+        "x": 3,
+        "y": 14,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 15,
+        "tipo": "circle"
+      }
+    ]
+  },
+    {
+    "id": 41,
+    "libro": "Level Up 9",
+    "tema": "Wedge un first",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[dq][fq]AW[dp][fp])"
+  },
+  {
+    "id": 42,
+    "libro": "Level Up 9",
+    "tema": "Wedge un first",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cn][gp][cq][dq][fq]AW[fo][cp][dp][fp])"
+  },
+  {
+    "id": 43,
+    "libro": "Level Up 9",
+    "tema": "Wedge un first",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cn][cp][cq][fq]AW[cm][dn][dp][dq])"
+  },
+  {
+    "id": 44,
+    "libro": "Level Up 9",
+    "tema": "Wedge un first",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[dn][en][dp]AW[dm][cn][cp])"
+  },
+  {
+    "id": 45,
+    "libro": "Level Up 9",
+    "tema": "Wedge un first",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cq][dq][fq][br]AW[bp][cp][dp][fp][bq][gq])"
+  },
+  {
+    "id": 46,
+    "libro": "Level Up 9",
+    "tema": "Wedge un first",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[fq][hq][iq][dr]AW[cn][dp][fp][hp][cq])"
+  },
+  {
+    "id": 47,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[ap][bp][cp][ep][aq][dq][eq][cr][er][es]AW[dm][bo][do][dp][bq][cq][ar][br][dr][ds])",
+    "marcas": [
+      {
+        "x": 1,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 1,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 0,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 16,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[ap][bp][cp][ep][aq][dq][eq][er][bs][es]AW[dm][bo][do][dp][bq][cq][ar][br][dr][cs][ds])",
+    "marcas": [
+      {
+        "x": 0,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 1,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 1,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 16,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[ao][bo][co][cp][bq][dq][dr][er][fr]AW[bm][dn][do][ap][bp][dp][cq][eq][fq][gq][br][cr][gr])",
+    "marcas": [
+      {
+        "x": 2,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 1,
+        "y": 17,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[ao][bo][co][cp][dq][ar][dr][er][fr]AW[bm][dn][do][ap][bp][dp][aq][cq][eq][fq][gq][br][cr][gr])",
+    "marcas": [
+      {
+        "x": 1,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 16,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[fm][en][hn][cp][ep][cq][fq][gq][hq][cr][er][ds]AW[cm][fn][co][eo][bp][fp][gp][hp][bq][dq][eq][br][dr])",
+    "marcas": [
+      {
+        "x": 5,
+        "y": 13,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 14,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 6,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 7,
+        "y": 15,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[fm][en][hn][do][cp][ip][cq][fq][gq][hq][cr][er][ds]AW[cm][fn][co][eo][bp][dp][fp][gp][hp][bq][dq][eq][br][dr])",
+    "marcas": [
+      {
+        "x": 5,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 6,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 7,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 13,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 14,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cq][dq][fq][gq][cr][er][cs]AW[bp][cp][dp][ep][fp][hp][eq][iq][br][dr][fr][ds])",
+    "marcas": [
+      {
+        "x": 5,
+        "y": 17,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cq][dq][fq][gq][cr][er][cs][fs]AW[bp][cp][dp][ep][fp][hp][eq][iq][br][dr][fr][gr][ds])",
+    "marcas": [
+      {
+        "x": 5,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 6,
+        "y": 17,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[bm][dm][dn][eo][bp][dp][ep][cq][ar][br][cr]AW[en][fn][bo][co][do][go][cp][aq][bq][dq][fq][dr][cs])",
+    "marcas": [
+      {
+        "x": 1,
+        "y": 14,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 14,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 14,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 15,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[bm][cm][dm][bn][en][fn][gn][bo][go][ep][gp][dq][hq][dr][er][fr][gr]AW[bl][cl][dl][am][em][fm][cn][dn][ao][fo][bp][dp][fp][cq][eq][fq][gq][cr])",
+    "marcas": [
+      {
+        "x": 2,
+        "y": 13,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 13,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[bm][cm][dm][bn][en][fn][gn][bo][do][go][gp][dq][hq][dr][er][fr][gr]AW[bl][cl][dl][am][em][fm][cn][dn][ao][co][fo][bp][dp][fp][cq][eq][fq][gq][cr])",
+    "marcas": [
+      {
+        "x": 2,
+        "y": 13,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 13,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 14,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[co][do][bp][ep][fp][bq][dq][gq][hq][hr][gs]AW[cp][dp][eq][fq][dr][fr][gr][es])",
+    "marcas": [
+      {
+        "x": 4,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 6,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 18,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 17,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[ao][bo][co][cp][bq][dq][dr][cs]AW[ap][bp][dp][ep][cq][fq][br][cr][er])",
+    "marcas": [
+      {
+        "x": 1,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 16,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[dn][cp][dp][bq][eq][fq][gq][br][dr][gr][bs]AW[ep][fp][gp][hp][jp][cq][dq][cr][er][fr][hr][cs])",
+    "marcas": [
+      {
+        "x": 4,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 17,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[ap][bp][cp][dp][ep][fp][dq][gq][ar][er][gr][gs]AW[gp][hp][aq][bq][cq][eq][fq][iq][cr][dr][fr][hr][bs])",
+    "marcas": [
+      {
+        "x": 2,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 1,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 0,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 1,
+        "y": 18,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[bn][cn][dn][bo][eo][fo][dp][fp][gq][dr][er][fr][as]AW[co][do][bp][cp][ep][aq][eq][fq][br][cr][cs])",
+    "marcas": [
+      {
+        "x": 1,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 18,
+        "tipo": "triangle"
+      },
+      {
+        "x": 0,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 1,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 14,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 14,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "libro": "Level Up 9",
+    "tema": "Capture the white Stone by using a snapback",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[an][bn][cn][do][bp][dp][cq][dq][fq][er][ds]AW[ao][bo][co][cp][bq][br][cr][dr][as][cs])",
+    "marcas": [
+      {
+        "x": 1,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 1,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 18,
+        "tipo": "triangle"
+      },
+      {
+        "x": 0,
+        "y": 18,
+        "tipo": "triangle"
+      }
+    ]
   }
   ]
 }
