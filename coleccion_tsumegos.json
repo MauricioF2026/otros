@@ -1,0 +1,95 @@
+{
+  "formato": "tsumegos-json",
+  "version": 2,
+  "fechaActualizacion": "2026-12-14T05:38:25.421Z",
+  "problemas": [
+    {
+      "id": "TSG-0001",
+      "titulo": "Problema TSG-0001",
+      "tema": "",
+      "accion": "",
+      "colorJuega": "B",
+      "libro": "Tsumegos propios",
+      "pagina": "",
+      "rango": "",
+      "fuente": "",
+      "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]DT[2026/12/14]PL[B]AB[co][bp][cq][dq][eq][gq][fr]AW[aq][bq][cr][dr][er];B[bs];W[br];B[as];W[es];B[cs])",
+      "solucion": [
+        {
+          "x": 1,
+          "y": 0,
+          "c": "B"
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "c": "W"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "c": "B"
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "c": "W"
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "c": "B"
+        }
+      ],
+      "fecha": "2026/12/14",
+      "numeroVariantes": 0,
+      "sgfOriginal": "(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]DT[2026/12/14]PL[B]AB[co][bp][cq][dq][eq][gq][fr]AW[aq][bq][cr][dr][er];B[bs];W[br];B[as];W[es];B[cs])",
+      "fechaRegistro": "2026-12-14T05:30:55.476Z",
+      "advertencias": []
+    },
+    {
+      "id": "TSG-0002",
+      "titulo": "Problema TSG-0002",
+      "tema": "",
+      "accion": "",
+      "colorJuega": "B",
+      "libro": "Tsumegos propios",
+      "pagina": "",
+      "rango": "",
+      "fuente": "",
+      "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]DT[2026/12/14]PL[B]AB[bo][cp][dp][ep][bq][fq][gq][hq][ar][hr][hs]AW[cq][dq][eq][br][cr][fr][gr][ds][es];B[er];W[dr];B[gs];W[bs];B[fs])",
+      "solucion": [
+        {
+          "x": 4,
+          "y": 1,
+          "c": "B"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "c": "W"
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "c": "B"
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "c": "W"
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "c": "B"
+        }
+      ],
+      "fecha": "2026/12/14",
+      "numeroVariantes": 0,
+      "sgfOriginal": "(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]DT[2026/12/14]PL[B]AB[bo][cp][dp][ep][bq][fq][gq][hq][ar][hr][hs]AW[cq][dq][eq][br][cr][fr][gr][ds][es];B[er];W[dr];B[gs];W[bs];B[fs])",
+      "fechaRegistro": "2026-12-14T05:31:09.447Z",
+      "advertencias": []
+    }
+  ]
+}
