@@ -1,0 +1,64 @@
+{
+  "titulo": "Level Up R1",
+  "descripcion": "",
+  "version": "1.0",
+  "totalProblemas": 2,
+  "problemas": [
+    {
+      "id": 1,
+      "libro": "Level Up R1",
+      "tema": "Capturing Race",
+      "accion": "Capture White",
+      "colorJuega": "B",
+      "rango": "",
+      "fuente": "",
+      "pagina": null,
+      "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cn][do][eo][bp][cp][eq][fq][cr][dr]AW[co][dp][ep][hp][cq][dq][er][fr][gr])",
+      "marcas": [
+        {
+          "x": 2,
+          "y": 16,
+          "tipo": "triangle"
+        },
+        {
+          "x": 3,
+          "y": 16,
+          "tipo": "triangle"
+        },
+        {
+          "x": 3,
+          "y": 15,
+          "tipo": "triangle"
+        },
+        {
+          "x": 4,
+          "y": 15,
+          "tipo": "triangle"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "libro": "Level Up R1",
+      "tema": "Capturing Race",
+      "accion": "Capture White",
+      "colorJuega": "B",
+      "rango": "",
+      "fuente": "",
+      "pagina": null,
+      "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[fo][cp][gp][cq][fq][gq][dr][er]AW[co][do][bp][fp][dq][eq][hq][br][cr][fr][gr])",
+      "marcas": [
+        {
+          "x": 3,
+          "y": 16,
+          "tipo": "triangle"
+        },
+        {
+          "x": 4,
+          "y": 16,
+          "tipo": "triangle"
+        }
+      ]
+    }
+  ]
+}
