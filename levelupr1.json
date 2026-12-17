@@ -59,6 +59,293 @@
           "tipo": "triangle"
         }
       ]
-    }
+    },
+    {
+    "id": 3,
+    "libro": "Level Up R1",
+    "tema": "Capturing Race",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[fm][hn][eo][fo][ep][bq][cq][dq][fq]AW[cl][dn][bp][cp][dp][fp][gp][eq][hq][er])",
+    "marcas": [
+      {
+        "x": 4,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 17,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "libro": "Level Up R1",
+    "tema": "Capturing Race",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[fn][ho][ep][fp][cq][dq][fq][br]AW[cm][bp][cp][dp][bq][eq][hq][jq][er])",
+    "marcas": [
+      {
+        "x": 4,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 17,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "libro": "Level Up R1",
+    "tema": "Capturing Race",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[dn][bo][fo][go][bp][gp][bq][dq][eq][fq][cr]AW[dm][cn][fn][hn][cp][dp][ep][fp][hp][cq][gq][iq][gr])",
+    "marcas": [
+      {
+        "x": 2,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 15,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "libro": "Level Up R1",
+    "tema": "Capturing Race",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cn][do][eo][ep][bq][cq][dq][br][dr]AW[bn][bp][cp][dp][fp][eq][gq][er][bs][cs][ds])",
+    "marcas": [
+      {
+        "x": 1,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 15,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "libro": "Level Up R1",
+    "tema": "Capturing Race",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cn][do][eo][cp][cq][dq][gq][er][fr]AW[bo][co][fo][dp][ep][gp][ip][eq][cr][dr][gr][hr])",
+    "marcas": [
+      {
+        "x": 3,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 16,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "libro": "Level Up R1",
+    "tema": "Capturing Race",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[eo][fo][ho][cp][dp][gp][ip][cq][gq][cr][cs]AW[dm][gn][co][do][go][bp][ep][fp][bq][dq][fq][br][er][bs])",
+    "marcas": [
+      {
+        "x": 4,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 16,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "libro": "Level Up R1",
+    "tema": "Capturing Race",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[bn][cn][hn][do][eo][go][ho][bp][cp][hp][cq][hq][dr][er][fr][gr]AW[bm][cm][gm][im][dn][en][gn][fo][gp][ip][bq][dq][eq][fq][gq][iq][br][cr][hr][ir][ds])",
+    "marcas": [
+      {
+        "x": 6,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 6,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 5,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 16,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "libro": "Level Up R1",
+    "tema": "Capturing Race",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[bn][dn][do][ap][bp][cp][ep][aq][eq][er][fr][fs]AW[eo][fo][dp][fp][hp][bq][dq][ar][br][dr][hr][ds][es])",
+    "marcas": [
+      {
+        "x": 3,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 17,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 18,
+        "tipo": "triangle"
+      },
+      {
+        "x": 4,
+        "y": 18,
+        "tipo": "triangle"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "libro": "Level Up R1",
+    "tema": "Capturing Race",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[dm][em][bn][cn][fn][ep][fp][aq][bq][dq][br][cr][dr][ds]AW[dn][en][co][eo][ho][ap][bp][cp][dp][cq][eq][gq][er][hr][as][bs][es])",
+    "marcas": [
+      {
+        "x": 0,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 1,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 15,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 14,
+        "tipo": "triangle"
+      },
+      {
+        "x": 2,
+        "y": 16,
+        "tipo": "triangle"
+      },
+      {
+        "x": 3,
+        "y": 15,
+        "tipo": "triangle"
+      }
+    ]
+  }
   ]
 }
