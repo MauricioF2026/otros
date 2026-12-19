@@ -346,6 +346,204 @@
         "tipo": "triangle"
       }
     ]
+  },
+    {
+    "id": 12,
+    "libro": "Level Up R1",
+    "tema": "Living Move",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[dq][eq][fq][br][cr][gr][ds][fs]AW[co][dp][ep][fp][bq][cq][gq][hq][ar][er][hr][es])"
+  },
+  {
+    "id": 13,
+    "libro": "Level Up R1",
+    "tema": "Living Move",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cp][aq][bq][br][cr][dr][er][ds][fs]AW[fn][bo][co][do][bp][fp][fr][gr][as][bs])"
+  },
+  {
+    "id": 14,
+    "libro": "Level Up R1",
+    "tema": "Living Move",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[eq][fq][br][cr][dr][fr][gr][cs][fs]AW[do][ep][fp][bq][cq][dq][gq][hq][ar][hr][jr][bs][gs])"
+  },
+  {
+    "id": 15,
+    "libro": "Level Up R1",
+    "tema": "Living Move",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[eo][go][ho][dp][hp][dq][eq][fq][gq]AW[dm][en][gn][hn][co][do][io][cp][ip][cq][hq][iq][cr][fr][gr])"
+  },
+  {
+    "id": 16,
+    "libro": "Level Up R1",
+    "tema": "Living Move",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[ep][fp][cq][dq][fq][cr][fr][cs][es]AW[dn][eo][fo][cp][dp][gp][bq][gq][br][dr][gr][ir][fs])"
+  },
+  {
+    "id": 17,
+    "libro": "Level Up R1",
+    "tema": "Living Move",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[ao][bo][co][do][bp][dp][dq][ar][br][cr]AW[an][bn][cn][dn][en][eo][ep][bq][cq][eq][dr][fr][bs][cs])"
+  },
+  {
+    "id": 18,
+    "libro": "Level Up R1",
+    "tema": "Living Move",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cp][ep][dq][eq][fq][gq][br][cr][dr][fr]AW[dn][in][bo][eo][fo][bp][dp][fp][hp][bq][cq][hq][ar][gr][hr])"
+  },
+  {
+    "id": 19,
+    "libro": "Level Up R1",
+    "tema": "Living Move",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[aq][bq][cq][cr][dr][er][es]AW[do][bp][cp][dq][eq][fq][br][fr][bs])"
+  },
+  {
+    "id": 20,
+    "libro": "Level Up R1",
+    "tema": "Living Move",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[eq][fq][cr][dr][gr][fs]AW[do][ep][fp][gp][bq][cq][dq][hq][br][hr][bs][hs])"
+  },
+  {
+    "id": 21,
+    "libro": "Level Up R1",
+    "tema": "Living Move",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[en][fn][gn][do][go][cp][gp][cq][dq][fq][dr][er][cs]AW[dl][em][fm][gm][cn][dn][hn][co][ho][bp][hp][bq][gq][iq][br][cr][fr][gr])"
+  },
+  {
+    "id": 22,
+    "libro": "Level Up R1",
+    "tema": "Living Move",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[an][bn][bo][co][bq][cq][dq][ar][br]AW[cl][am][bm][cn][dn][fn][dp][ep][eq][jq][cr][dr][er][bs])"
+  },
+  {
+    "id": 23,
+    "libro": "Level Up R1",
+    "tema": "Living Move",
+    "accion": "Save Black",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cp][dp][cq][eq][fq][cr][fr][bs][es]AW[en][co][do][bp][ep][fp][bq][gq][br][gr][ir][fs])"
+  },
+  {
+    "id": 24,
+    "libro": "Level Up R1",
+    "tema": "Capturing Move",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[bo][eo][cp][cq][eq][fq][gq][ar][gr][es][fs]AW[aq][bq][cr][dr][er][fr][bs])"
+  },
+  {
+    "id": 25,
+    "libro": "Level Up R1",
+    "tema": "Capturing Move",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[bn][bp][cp][dp][ep][fq][gq][gr][bs][gs]AW[ap][bq][cq][dq][ar][dr][fr][ds][fs])"
+  },
+  {
+    "id": 26,
+    "libro": "Level Up R1",
+    "tema": "Capturing Move",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[cn][dn][en][fn][gn][bo][ho][bp][hp][bq][gq][iq][br][cr][gr][es]AW[co][do][eo][fo][go][cp][gp][cq][dq][eq][fq][dr][fr])"
+  },
+  {
+    "id": 27,
+    "libro": "Level Up R1",
+    "tema": "Capturing Move",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[do][eo][fo][go][ho][bp][dp][ip][cq][gq][iq][br][er][hr][ir][cs]AW[ep][fp][dq][fq][hq][cr][dr][fr][gr][ds][gs])"
+  },
+  {
+    "id": 28,
+    "libro": "Level Up R1",
+    "tema": "Capturing Move",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[bn][cn][ao][do][eo][ep][eq][gq][br][fr][bs][es]AW[bo][co][dp][bq][cq][dq][ar][dr][er][cs])"
+  },
+  {
+    "id": 29,
+    "libro": "Level Up R1",
+    "tema": "Capturing Move",
+    "accion": "Capture White",
+    "colorJuega": "B",
+    "rango": "",
+    "fuente": "",
+    "pagina": null,
+    "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]AB[in][co][fo][go][dp][ep][hp][bq][cq][hq][br][hr][bs]AW[fp][gp][dq][eq][gq][cr][er][fr][cs][fs])"
   }
   ]
 }
