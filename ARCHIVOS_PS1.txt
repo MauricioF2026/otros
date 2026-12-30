@@ -1,0 +1,3969 @@
+﻿
+
+==================================================
+ARCHIVO: niten-alumnos.ps1
+==================================================
+# niten-alumnos.ps1 : alta, edicion, bajas y reactivacion de alumnos.
+# Cargar DESPUES de niten-materiales.ps1 (usa sus funciones Mat-*).
+
+$script:AluCols  = @("ID","Nombre","Dojo","Kyu")
+$script:InfoCols = @("ID","FechaNac","Email","Telefono","ContactoAlt","Salud","ExpPrev","Observaciones","Estado","FechaRetiro","MotivoRetiro")
+$script:KyuCols  = @("ID","AlumnoID","Fecha","Kyu","Dojo","Observaciones")
+
+# Archivos que guardan datos de un alumno: ruta, columna del ID, columna del nombre
+function Alu-Referencias {
+    @(
+        @($DB_PAGOS,"IDAlumno","Alumno"), @($DB_BECAS,"IDAlumno","Alumno"), @($DB_ASIGMATERIAL,"AlumnoID","AlumnoNombre"),
+        @($DB_MANT_PARTICIP,"AlumnoID","Alumno"), @($DB_SEMINARIO_INSCRITOS,"AlumnoID","Alumno"),
+        @($DB_SEMINARIO_INSCRITOS_BASE,"AlumnoID","Alumno"), @($DB_ASISTENCIAS,"ID",""), @($DB_EXAMENES,"AlumnoID",""),
+        @($DB_TORNEOS_PART,"IDAlumno",""), @($DB_EVALUACIONES,"IDAlumno",""), @($DB_EVAL_RESULTADOS,"AlumnoID",""),
+        @($DB_ALUMNOS_GRADOS,"AlumnoID","")
+    )
+}
+
+# Nunca reutiliza el numero de alguien que dejo historial
+function Alu-NuevoID {
+    $ids = @(Mat-Leer $DB_ALUMNOS) + @(Mat-Leer $DB_ALUMNOS_INFO)
+    foreach ($r in Alu-Referencias) {
+        $col = $r[1]
+        $ids += @(Mat-Leer $r[0] | ForEach-Object { [pscustomobject]@{ ID = $_.$col } })
+    }
+    Mat-SiguienteID $ids
+}
+
+function Alu-PedirKyu($Actual) {
+    for ($i = 0; $i -lt $KYU_LISTA.Count; $i++) { Write-Host ("{0}. {1}" -f ($i + 1), $KYU_LISTA[$i]) }
+    $t = "$(Read-Host "Numero de kyu (ENTER = $Actual)")".Trim()
+    if ($t -match '^\d$' -and [int]$t -ge 1 -and [int]$t -le $KYU_LISTA.Count) { return $KYU_LISTA[[int]$t - 1] }
+    if ($t) { Write-Host "Opcion no valida, queda $Actual." -ForegroundColor Yellow }
+    return $Actual
+}
+
+function Alu-RegistrarKyu($Id, $Kyu, $Dojo, $Nota, $Fecha) {
+    $h = @(Mat-Leer $DB_ALUMNOS_KYU_HISTORIAL)
+    $h += [pscustomobject]@{ ID = (Mat-SiguienteID $h); AlumnoID = $Id; Fecha = $Fecha; Kyu = $Kyu; Dojo = $Dojo; Observaciones = $Nota }
+    Mat-Guardar $DB_ALUMNOS_KYU_HISTORIAL $h $script:KyuCols
+}
+
+# Devuelve todas las fichas y la del alumno (la crea en memoria si no existe)
+function Alu-Ficha($Id) {
+    $todas = @(Mat-Leer $DB_ALUMNOS_INFO)
+    $f = $todas | Where-Object { $_.ID -eq $Id } | Select-Object -First 1
+    if (-not $f) {
+        $f = [pscustomobject]@{ ID = $Id }
+        $todas += $f
+    }
+    foreach ($x in $todas) {
+        foreach ($c in $script:InfoCols) {
+            if ($x.PSObject.Properties.Name -notcontains $c) { $x | Add-Member -NotePropertyName $c -NotePropertyValue "" }
+        }
+    }
+    if (-not $f.Estado) { $f.Estado = "Activo" }
+    @{ Todas = $todas; Ficha = $f }
+}
+
+function Alu-PedirFicha($F) {
+    $campos = [ordered]@{ FechaNac = "Fecha nacimiento (yyyy-MM-dd)"; Email = "Email"; Telefono = "Telefono"
+        ContactoAlt = "Contacto alternativo"; Salud = "Salud"; ExpPrev = "Otras artes marciales"; Observaciones = "Observaciones" }
+    foreach ($c in $campos.Keys) {
+        $v = "$(Read-Host "$($campos[$c]) [$($F.$c)]")".Trim()
+        if (-not $v) { continue }
+        if ($c -eq "FechaNac") {
+            $d = [datetime]::MinValue
+            if (-not [datetime]::TryParseExact($v, "yyyy-MM-dd", [System.Globalization.CultureInfo]::InvariantCulture, "None", [ref]$d)) {
+                Write-Host "Fecha no valida, no se cambia." -ForegroundColor Yellow; continue
+            }
+        }
+        $F.$c = $v
+    }
+}
+
+# Fecha en que obtuvo el grado. Devuelve "" si no se sabe
+function Alu-PedirFechaKyu($Kyu, $Defecto) {
+    while ($true) {
+        $ayuda = if ($Defecto) { "ENTER = $Defecto, ? = no la se" } else { "ENTER = no la se" }
+        $t = "$(Read-Host "Fecha en que obtuvo $Kyu (yyyy-MM-dd, $ayuda)")".Trim()
+        if ($t -eq "?") { return "" }
+        if (-not $t) { return "$Defecto" }
+        $d = [datetime]::MinValue
+        if ([datetime]::TryParseExact($t, "yyyy-MM-dd", [System.Globalization.CultureInfo]::InvariantCulture, "None", [ref]$d) -and $d -le (Get-Date)) { return $t }
+        Write-Host "Fecha no valida o futura." -ForegroundColor Yellow
+    }
+}
+
+function Alu-Elegir($Titulo) {
+    Clear-Host
+    Write-Host "=== $Titulo ===" -ForegroundColor Cyan
+    $todos = @(Mat-Leer $DB_ALUMNOS)
+    $texto = "$(Read-Host 'Buscar por nombre o dojo (ENTER = todos)')".Trim()
+    $todos | Where-Object { "$($_.Nombre) $($_.Dojo)" -match [regex]::Escape($texto) } |
+        Sort-Object Dojo, Nombre | Format-Table ID, Nombre, Dojo, Kyu -AutoSize | Out-Host
+    $id = "$(Read-Host 'ID del alumno (ENTER = cancelar)')".Trim()
+    if (-not $id) { return $null }
+    $a = $todos | Where-Object { $_.ID -eq $id } | Select-Object -First 1
+    if (-not $a) { Write-Host "ID no encontrado."; Pause; return $null }
+    return $a
+}
+
+function Alta-Alumno {
+    Clear-Host
+    Write-Host "=== AGREGAR ALUMNO ===" -ForegroundColor Cyan
+    $nombre = "$(Read-Host 'Nombre (ENTER = cancelar)')".Trim()
+    if (-not $nombre) { return }
+    $alumnos = @(Mat-Leer $DB_ALUMNOS)
+    $igual = @($alumnos | Where-Object { "$($_.Nombre)".Trim() -eq $nombre })
+    if ($igual.Count -gt 0) {
+        Write-Host "Ya existe '$nombre' (ID $($igual[0].ID), $($igual[0].Dojo)). Si vuelve tras una baja, use Reactivar." -ForegroundColor Yellow
+        if ((Read-Host "Crear otro con el mismo nombre? (S/N)") -ne "S") { return }
+    }
+    $dojo = Seleccionar-Dojo
+    if (-not $dojo) { return }
+    $kyu = Alu-PedirKyu "0 kyu"
+    $defecto = if ($kyu -eq "0 kyu") { Get-Date -Format "yyyy-MM-dd" } else { "" }
+    $fechaKyu = Alu-PedirFechaKyu $kyu $defecto
+    $id = Alu-NuevoID
+    $info = Alu-Ficha "$id"
+    Write-Host "Datos adicionales (ENTER para omitir):"
+    Alu-PedirFicha $info.Ficha
+
+    $alumnos += [pscustomobject]@{ ID = $id; Nombre = $nombre; Dojo = $dojo; Kyu = $kyu }
+    Mat-Guardar $DB_ALUMNOS $alumnos $script:AluCols
+    Mat-Guardar $DB_ALUMNOS_INFO $info.Todas $script:InfoCols
+    if ($fechaKyu) { Alu-RegistrarKyu $id $kyu $dojo "Alta" $fechaKyu }
+    Write-Host "Alumno agregado con ID $id." -ForegroundColor Green
+    Pause
+}
+
+function Editar-Alumno {
+    $sel = Alu-Elegir "EDITAR ALUMNO"
+    if (-not $sel) { return }
+    $alumnos = @(Mat-Leer $DB_ALUMNOS)
+    $a = $alumnos | Where-Object { $_.ID -eq $sel.ID } | Select-Object -First 1
+    $antes = @{ Nombre = $a.Nombre; Kyu = $a.Kyu }
+    Write-Host "ENTER mantiene el valor actual."
+    $v = "$(Read-Host "Nombre [$($a.Nombre)]")".Trim()
+    if ($v) { $a.Nombre = $v }
+    if ((Read-Host "Cambiar dojo (actual $($a.Dojo))? (S/N)") -eq "S") {
+        $d = Seleccionar-Dojo
+        if ($d) { $a.Dojo = $d }
+    }
+    $a.Kyu = Alu-PedirKyu $a.Kyu
+    $info = Alu-Ficha $a.ID
+    Alu-PedirFicha $info.Ficha
+
+    Mat-Guardar $DB_ALUMNOS $alumnos $script:AluCols
+    Mat-Guardar $DB_ALUMNOS_INFO $info.Todas $script:InfoCols
+    if ($a.Kyu -ne $antes.Kyu) {
+        $fechaKyu = Alu-PedirFechaKyu $a.Kyu (Get-Date -Format "yyyy-MM-dd")
+        if ($fechaKyu) { Alu-RegistrarKyu $a.ID $a.Kyu $a.Dojo "Cambio desde edicion" $fechaKyu }
+    }
+
+    # El nombre nuevo se copia solo a los registros con el mismo ID
+    if ($a.Nombre -cne $antes.Nombre) {
+        foreach ($r in Alu-Referencias) {
+            if (-not $r[2]) { continue }
+            $filas = @(Mat-Leer $r[0]); $colId = $r[1]; $colNom = $r[2]; $hay = $false
+            foreach ($f in $filas) {
+                if ($f.$colId -eq $a.ID -and $f.PSObject.Properties.Name -contains $colNom) { $f.$colNom = $a.Nombre; $hay = $true }
+            }
+            if ($hay) { Mat-Guardar $r[0] $filas @() }
+        }
+    }
+    Write-Host "Alumno actualizado." -ForegroundColor Green
+    Pause
+}
+
+function Baja-Alumno {
+    $a = Alu-Elegir "BAJA O ELIMINACION"
+    if (-not $a) { return }
+    $info = Alu-Ficha $a.ID
+    Write-Host "$($a.Nombre) ($($a.Dojo)) - Estado: $($info.Ficha.Estado)"
+    $prestados = @(Mat-Leer $DB_ASIGMATERIAL | Where-Object { $_.AlumnoID -eq $a.ID -and (Mat-Activa $_) })
+    if ($prestados.Count -gt 0) { Write-Host "OJO: tiene $($prestados.Count) material(es) sin devolver." -ForegroundColor Yellow }
+    $op = Read-Host "1=Dar de baja (conserva historial)  2=Eliminar (solo sin historial)  ENTER=cancelar"
+
+    if ($op -eq "1") {
+        if ($info.Ficha.Estado -eq "Inactivo") { Write-Host "Ya esta de baja."; Pause; return }
+        $fecha = Mat-PedirFecha "Fecha de retiro" (Get-Date -Format "yyyy-MM-dd")
+        if (-not $fecha) { return }
+        $info.Ficha.Estado = "Inactivo"
+        $info.Ficha.FechaRetiro = $fecha
+        $info.Ficha.MotivoRetiro = Read-Host "Motivo"
+        Mat-Guardar $DB_ALUMNOS_INFO $info.Todas $script:InfoCols
+        $becas = @(Mat-Leer $DB_BECAS); $hay = $false
+        foreach ($b in $becas) {
+            if ($b.IDAlumno -eq $a.ID -and $b.Estado -in @("Activo","Vigente")) { $b.Estado = "Finalizado"; if (-not $b.FechaFin) { $b.FechaFin = $fecha }; $hay = $true }
+        }
+        if ($hay) { Mat-Guardar $DB_BECAS $becas @() }
+        Write-Host "Baja registrada." -ForegroundColor Green
+    }
+    elseif ($op -eq "2") {
+        foreach ($r in Alu-Referencias) {
+            $col = $r[1]
+            if (@(Mat-Leer $r[0] | Where-Object { $_.$col -eq $a.ID }).Count -gt 0) {
+                Write-Host "Tiene historial en $(Split-Path $r[0] -Leaf). Use 'Dar de baja'." -ForegroundColor Yellow; Pause; return
+            }
+        }
+        if ((Read-Host "Eliminar definitivamente a $($a.Nombre)? (S/N)") -ne "S") { return }
+        Mat-Guardar $DB_ALUMNOS @(Mat-Leer $DB_ALUMNOS | Where-Object { $_.ID -ne $a.ID }) $script:AluCols
+        Mat-Guardar $DB_ALUMNOS_INFO @(Mat-Leer $DB_ALUMNOS_INFO | Where-Object { $_.ID -ne $a.ID }) $script:InfoCols
+        Mat-Guardar $DB_ALUMNOS_KYU_HISTORIAL @(Mat-Leer $DB_ALUMNOS_KYU_HISTORIAL | Where-Object { $_.AlumnoID -ne $a.ID }) $script:KyuCols
+        Write-Host "Alumno eliminado." -ForegroundColor Green
+    }
+    else { return }
+    Pause
+}
+
+function Reactivar-Alumno {
+    Clear-Host
+    Write-Host "=== REACTIVAR ALUMNO ===" -ForegroundColor Cyan
+    $bajas = @(Mat-Leer $DB_ALUMNOS_INFO | Where-Object { $_.Estado -eq "Inactivo" })
+    if ($bajas.Count -eq 0) { Write-Host "No hay alumnos de baja."; Pause; return }
+    $alumnos = @(Mat-Leer $DB_ALUMNOS)
+    $bajas | ForEach-Object {
+        $b = $_
+        $a = $alumnos | Where-Object { $_.ID -eq $b.ID } | Select-Object -First 1
+        [pscustomobject]@{ ID = $b.ID; Nombre = $a.Nombre; Dojo = $a.Dojo; Retiro = $b.FechaRetiro; Motivo = $b.MotivoRetiro }
+    } | Format-Table -AutoSize | Out-Host
+    $id = "$(Read-Host 'ID a reactivar (ENTER = cancelar)')".Trim()
+    if (@($bajas | Where-Object { $_.ID -eq $id }).Count -eq 0) { return }
+    $info = Alu-Ficha $id
+    $nota = "Baja $($info.Ficha.FechaRetiro) ($($info.Ficha.MotivoRetiro)), regresa $(Get-Date -Format 'yyyy-MM-dd')"
+    $info.Ficha.Observaciones = (@($info.Ficha.Observaciones, $nota) | Where-Object { $_ }) -join " | "
+    $info.Ficha.Estado = "Activo"; $info.Ficha.FechaRetiro = ""; $info.Ficha.MotivoRetiro = ""
+    Mat-Guardar $DB_ALUMNOS_INFO $info.Todas $script:InfoCols
+    Write-Host "Reactivado. Si tenia beca, asignela nuevamente." -ForegroundColor Green
+    Pause
+}
+
+# Menu original (listados sin cambios) con las nuevas opciones
+function Gestionar-Alumnos {
+
+    while ($true) {
+
+        Clear-Host
+        Write-Host "==============================="
+        Write-Host "      GESTION DE ALUMNOS"
+        Write-Host "==============================="
+        Write-Host "1. Listar alumnos"
+        Write-Host "2. Agregar alumno"
+        Write-Host "3. Eliminar / Baja de alumno"
+        Write-Host "4. Revision personal"
+        Write-Host "5. Sistema de Kyu"
+        Write-Host "6. Ver alumnos de baja"
+        Write-Host "7. Editar alumno"
+        Write-Host "8. Reactivar alumno"
+
+        Write-Host "0. Volver"
+        Write-Host ""
+
+        $op = Read-Host "Seleccione opcion"
+
+        switch ($op) {
+
+                   # LISTAR
+        "1" {
+            Clear-Host
+
+            if (-not (Test-Path $DB_ALUMNOS)) {
+                Write-Host "El archivo de alumnos no existe." -ForegroundColor Red
+                Pause
+                break
+            }
+
+            $base = Import-Csv $DB_ALUMNOS
+
+            if (-not $base -or $base.Count -eq 0) {
+                Write-Host "No hay alumnos registrados (coleccion vacia)."
+                Pause
+                break
+            }
+
+            # submenu de vista
+            Clear-Host
+            Write-Host "=== LISTADO DE ALUMNOS ==="
+            Write-Host "1. Lista paginada (actual)"
+            Write-Host "2. Alumnos por dojo (bloques)"
+            Write-Host "3. Arbol Dojo -> Kyu -> Alumnos"
+            Write-Host "0. Volver"
+            Write-Host ""
+            $sub = Read-Host "Opcion"
+
+            switch ($sub) {
+                "1" {
+                    # --- TU LISTA PAGINADA ORIGINAL ---
+                    $pageSize   = 10
+                    $orden      = "DojoNombre"   # Dojo, luego Nombre
+                    $ordenDesc  = $false
+                    $filtroDojo = $null
+                    $page       = 0
+
+                    $salirListado = $false
+                    while (-not $salirListado) {
+
+                        # aplicar filtro
+                        $alumnos = $base
+                        if ($filtroDojo) {
+                            $alumnos = $alumnos | Where-Object { $_.Dojo -eq $filtroDojo }
+                        }
+
+                        # aplicar orden
+                        switch ($orden) {
+                            "ID"         { $alumnos = $alumnos | Sort-Object {[int]$_.ID} -Descending:$ordenDesc }
+                            "Nombre"     { $alumnos = $alumnos | Sort-Object Nombre -Descending:$ordenDesc }
+                            "Dojo"       { $alumnos = $alumnos | Sort-Object Dojo,Nombre -Descending:$ordenDesc }
+                            "DojoNombre" { $alumnos = $alumnos | Sort-Object Dojo,Nombre -Descending:$ordenDesc }
+                            default      { $alumnos = $alumnos | Sort-Object Dojo,Nombre }
+                        }
+
+                        $alumnosArray = @($alumnos)
+                        $total = $alumnosArray.Count
+
+                        if ($total -eq 0) {
+                            Clear-Host
+                            Write-Host "No hay alumnos que coincidan con el filtro actual."
+                            Write-Host ""
+                            Write-Host ("Filtro dojo: {0}" -f $(if ($filtroDojo) { $filtroDojo } else { "Sin filtro" }))
+                            Write-Host ""
+                            Write-Host "[F]iltro  [ENTER] volver"
+                            $cmd = Read-Host "Opcion"
+                            $cmd = $cmd.Trim().ToUpper()
+                            if ($cmd -eq "F") {
+                                $dojos = $base | Select-Object -ExpandProperty Dojo -Unique | Sort-Object
+                                Clear-Host
+                                Write-Host "Seleccione dojo para filtrar:"
+                                $i = 1
+                                foreach ($d in $dojos) {
+                                    Write-Host ("{0}. {1}" -f $i, $d)
+                                    $i++
+                                }
+                                Write-Host "0. Sin filtro"
+                                $opt = Read-Host "Opcion"
+                                $opt = $opt.Trim()
+                                if ($opt -eq "0" -or [string]::IsNullOrWhiteSpace($opt)) {
+                                    $filtroDojo = $null
+                                } elseif ($opt -match '^\d+$') {
+                                    $idx = [int]$opt
+                                    if ($idx -ge 1 -and $idx -le $dojos.Count) {
+                                        $filtroDojo = $dojos[$idx-1]
+                                    }
+                                }
+                                continue
+                            } else {
+                                $salirListado = $true
+                                continue
+                            }
+                        }
+
+                        $totalPages = [math]::Ceiling($total / $pageSize)
+                        if ($totalPages -lt 1) { $totalPages = 1 }
+
+                        if ($page -ge $totalPages) { $page = $totalPages - 1 }
+                        if ($page -lt 0) { $page = 0 }
+
+                        $startIndex = $page * $pageSize
+                        $shown = 0
+
+                        Clear-Host
+                        Write-Host ("===== LISTA DE ALUMNOS (pagina {0}/{1}) =====" -f ($page+1), $totalPages)
+                        Write-Host ("Orden: {0} {1}" -f $orden, $(if ($ordenDesc) { "desc" } else { "asc" }))
+                        Write-Host ("Filtro dojo: {0}" -f $(if ($filtroDojo) { $filtroDojo } else { "Sin filtro" }))
+                        Write-Host ""
+                        "{0,-4} {1,-25} {2,-15}" -f "ID","Nombre","Dojo"
+                        "{0,-4} {1,-25} {2,-15}" -f "--","------","----"
+
+                        for ($i = $startIndex; $i -lt $total -and $shown -lt $pageSize; $i++) {
+                            $a = $alumnosArray[$i]
+                            "{0,-4} {1,-25} {2,-15}" -f $a.ID, $a.Nombre, $a.Dojo
+                            $shown++
+                        }
+
+                        if ($shown -eq 0) {
+                            Write-Host ""
+                            Write-Host "No hay mas alumnos."
+                            Pause
+                            $salirListado = $true
+                            continue
+                        }
+
+                        $from = $startIndex + 1
+                        $to   = [math]::Min($startIndex + $shown, $total)
+
+                        Write-Host ""
+                        Write-Host "Mostrando $from-$to de $total"
+                        Write-Host "[N]ext  [P]rev  [S]ort  [F]iltro  [T]amano pagina"
+                        Write-Host "Escriba ID para ir a Revision Personal o ENTER para volver."
+                        $key = Read-Host "Opcion"
+                        $key = $key.Trim().ToUpper()
+
+                        switch ($key) {
+                            "N" {
+                                if ($to -lt $total) { $page++ } else {
+                                    Write-Host "Ya estas en la ultima pagina."
+                                    Pause
+                                }
+                            }
+                            "P" {
+                                if ($page -gt 0) { $page-- } else {
+                                    Write-Host "Ya estas en la primera pagina."
+                                    Pause
+                                }
+                            }
+                            "S" {
+                                Clear-Host
+                                Write-Host ("Orden actual: {0} ({1})" -f $orden, $(if ($ordenDesc) { 'desc' } else { 'asc' }))
+                                Write-Host ""
+                                Write-Host "1 - ID"
+                                Write-Host "2 - Nombre (A-Z)"
+                                Write-Host "3 - Nombre (Z-A)"
+                                Write-Host "4 - Dojo"
+                                Write-Host ""
+                                $opt = Read-Host "Seleccione opcion"
+                                $opt = $opt.Trim()
+                                switch ($opt) {
+                                    "1" { $orden = "ID";     $ordenDesc = $false }
+                                    "2" { $orden = "Nombre"; $ordenDesc = $false }
+                                    "3" { $orden = "Nombre"; $ordenDesc = $true  }
+                                    "4" { $orden = "Dojo";   $ordenDesc = $false }
+                                }
+                            }
+                            "F" {
+                                $dojos = $base | Select-Object -ExpandProperty Dojo -Unique | Sort-Object
+                                Clear-Host
+                                Write-Host ("Filtro dojo actual: {0}" -f $(if ($filtroDojo) { $filtroDojo } else { "Sin filtro" }))
+                                Write-Host ""
+                                $i = 1
+                                foreach ($d in $dojos) {
+                                    Write-Host ("{0}. {1}" -f $i, $d)
+                                    $i++
+                                }
+                                Write-Host "0. Sin filtro"
+                                $opt = Read-Host "Seleccione dojo (numero)"
+                                $opt = $opt.Trim()
+                                if ($opt -eq "0" -or [string]::IsNullOrWhiteSpace($opt)) {
+                                    $filtroDojo = $null
+                                } elseif ($opt -match '^\d+$') {
+                                    $idx = [int]$opt
+                                    if ($idx -ge 1 -and $idx -le $dojos.Count) {
+                                        $filtroDojo = $dojos[$idx-1]
+                                    }
+                                }
+                                $page = 0
+                            }
+                            "T" {
+                                $nuevo = Read-Host "Nuevo tamano de pagina (actual $pageSize)"
+                                $nuevo = $nuevo.Trim()
+                                if ($nuevo -match '^\d+$' -and [int]$nuevo -gt 0) {
+                                    $pageSize = [int]$nuevo
+                                    $page = 0
+                                } else {
+                                    Write-Host "Tamano invalido."
+                                    Pause
+                                }
+                            }
+                            "" {
+                                $salirListado = $true
+                            }
+                            default {
+                                if ($key -match '^\d+$') {
+                                    $idSel = $key
+                                    $alSel = $base | Where-Object { $_.ID -eq $idSel } | Select-Object -First 1
+                                    if ($alSel) {
+                                        Revision-Personal-ID -Alumno $alSel
+                                    } else {
+                                        Write-Host "ID no encontrado."
+                                        Pause
+                                    }
+                                } else {
+                                    Write-Host "Opcion invalida."
+                                    Pause
+                                }
+                            }
+                        }
+                    } # while
+                }
+                "2" { Mostrar-AlumnosPorDojo }
+                "3" { Mostrar-AlumnosDojoKyu-Horizontal }
+                default { }
+            }
+
+            break
+        }
+
+            "2" { Alta-Alumno }
+
+            "3" { Baja-Alumno }
+
+            # REVISION PERSONAL
+            "4" {
+                Revision-Personal
+            }
+
+            # SISTEMA KYU
+            "5" {
+                Sistema-Kyu
+            }
+
+            "6" { Ver-Alumnos-Baja }
+
+            "7" { Editar-Alumno }
+
+            "8" { Reactivar-Alumno }
+
+            "0" {
+                return
+            }
+
+            default {
+                Write-Host "Opcion invalida." -ForegroundColor Red
+                Pause
+            }
+
+        } # fin switch ($op)
+
+    } # fin while ($true)
+
+}
+
+# Reemplaza las dos versiones del script: lee dojos.csv y no acepta un ID inexistente
+function Seleccionar-Dojo {
+    $dojos = @(Mat-Leer $DB_DOJOS)
+    if ($dojos.Count -eq 0) { Write-Host "No hay dojos definidos."; Pause; return $null }
+    Write-Host "Dojos disponibles:"
+    foreach ($d in $dojos) { Write-Host ("{0} - {1}" -f $d.ID, "$($d.Nombre)".Trim()) }
+    $op = "$(Read-Host 'Ingrese ID de dojo (0/ENTER = volver)')".Trim()
+    if (-not $op -or $op -eq "0") { return $null }
+    $sel = $dojos | Where-Object { $_.ID -eq $op } | Select-Object -First 1
+    if (-not $sel) { Write-Host "Dojo no valido." -ForegroundColor Yellow; Pause; return $null }
+    return "$($sel.Nombre)".Trim()
+}
+
+
+
+==================================================
+ARCHIVO: niten-asistencia.ps1
+==================================================
+# niten-asistencia.ps1 - Reemplaza el registro y el resumen de asistencia (cargar despues de niten-mejoras.ps1)
+
+function Get-Asistencias {
+    foreach ($r in @(Get-Tabla 'asistencias.csv')) {
+        $f = ConvertTo-Fecha $r.Fecha
+        if ($f) { [pscustomobject]@{ ID = "$($r.ID)".Trim(); Dia = $f; Dojo = "$($r.Dojo)".Trim() } }
+    }
+}
+
+function Select-Dojo2 {
+    $d = @(Get-Tabla 'dojos.csv')
+    Write-Host ""
+    foreach ($x in $d) { Write-Host " $($x.ID). $($x.Nombre)" }
+    $id = "$(Read-Host 'ID de dojo (ENTER = volver)')".Trim()
+    $sel = $d | Where-Object { "$($_.ID)" -eq $id } | Select-Object -First 1
+    if ($sel) { $sel.Nombre.Trim() }
+}
+
+function Registrar-Asistencia {
+    Clear-Host
+    Write-Host "=== REGISTRO DE ASISTENCIA ===" -ForegroundColor Cyan
+    $dojo = Select-Dojo2
+    if (-not $dojo) { return }
+
+    $txt = "$(Read-Host 'Fecha de la clase yyyy-MM-dd (ENTER = hoy)')".Trim()
+    $dia = if ($txt) { ConvertTo-Fecha $txt } else { (Get-Date).Date }
+    if (-not $dia -or $dia -gt (Get-Date)) { Write-Host "Fecha invalida o futura." -ForegroundColor Yellow; Pause; return }
+    $fecha = $dia.ToString('yyyy-MM-dd')
+
+    $alumnos = @(Get-AlumnosActivos | Where-Object { "$($_.Dojo)".Trim() -eq $dojo } | Sort-Object Nombre)
+    if (-not $alumnos.Count) { Write-Host "No hay alumnos activos en $dojo."; Pause; return }
+    $ids = @($alumnos | ForEach-Object { "$($_.ID)" })
+
+    # Si ese dia ya existe, se carga para poder corregirlo
+    $todas = @(Get-Tabla 'asistencias.csv')
+    $presentes = @{}
+    foreach ($r in $todas) {
+        if ((ConvertTo-Fecha $r.Fecha) -eq $dia -and "$($r.Dojo)".Trim() -eq $dojo -and "$($r.ID)" -in $ids) { $presentes["$($r.ID)"] = $true }
+    }
+
+    while ($true) {
+        Clear-Host
+        Write-Host "$dojo - $fecha   Presentes: $($presentes.Count) de $($alumnos.Count)`n" -ForegroundColor Cyan
+        foreach ($a in $alumnos) {
+            $m = if ($presentes["$($a.ID)"]) { '[X]' } else { '[ ]' }
+            Write-Host (" {0} {1,4}  {2,-30} {3}" -f $m, $a.ID, $a.Nombre, $a.Kyu)
+        }
+        Write-Host "`nEscribe los ID para marcar o desmarcar (ej: 1 4 7)"
+        $op = "$(Read-Host 'T = todos, N = ninguno, G = guardar, 0 = cancelar')".Trim().ToUpper()
+        if ($op -eq '0') { return }
+        if ($op -eq 'G') { break }
+        if ($op -eq 'T') { foreach ($i in $ids) { $presentes[$i] = $true }; continue }
+        if ($op -eq 'N') { $presentes.Clear(); continue }
+        foreach ($i in ($op -split '[,\s]+' | Where-Object { $_ })) {
+            if ($i -notin $ids) { Write-Host "ID $i no esta en la lista." -ForegroundColor Yellow; Start-Sleep 1 }
+            elseif ($presentes[$i]) { $presentes.Remove($i) }
+            else { $presentes[$i] = $true }
+        }
+    }
+
+    # Conservar todo lo demas, incluidos alumnos hoy inactivos
+    $resto = @($todas | Where-Object { -not ((ConvertTo-Fecha $_.Fecha) -eq $dia -and "$($_.Dojo)".Trim() -eq $dojo -and "$($_.ID)" -in $ids) } |
+        Select-Object ID, Fecha, Dojo)
+    $nuevas = @($ids | Where-Object { $presentes[$_] } | ForEach-Object { [pscustomobject]@{ ID = $_; Fecha = $fecha; Dojo = $dojo } })
+    $final = @($resto) + @($nuevas)
+
+    $ruta = Join-Path $script:NitenDir 'asistencias.csv'
+    if (Test-Path $ruta) { Copy-Item $ruta "$ruta.bak" -Force }
+    if ($final.Count) { $final | Export-Csv $ruta -NoTypeInformation -Encoding UTF8 }
+    else { Set-Content $ruta 'ID,Fecha,Dojo' -Encoding UTF8 }
+    Write-Host "Guardado: $($nuevas.Count) presentes el $fecha." -ForegroundColor Green
+    Pause
+}
+
+# % = clases asistidas / clases dictadas desde la primera asistencia del alumno
+function Get-EstadisticaAsistencia([string]$Dojo, [datetime]$Mes) {
+    $hist = @(Get-Asistencias | Where-Object Dojo -eq $Dojo)
+    $delMes = @($hist | Where-Object { $_.Dia.Year -eq $Mes.Year -and $_.Dia.Month -eq $Mes.Month })
+    $clases = @($delMes.Dia | Sort-Object -Unique)
+
+    foreach ($a in @(Get-AlumnosActivos | Where-Object { "$($_.Dojo)".Trim() -eq $Dojo })) {
+        $mias = @($hist | Where-Object ID -eq "$($a.ID)" | Sort-Object Dia)
+        $desde = if ($mias.Count) { $mias[0].Dia }
+        $posibles = @($clases | Where-Object { $desde -and $_ -ge $desde })
+        $vino = @($delMes | Where-Object ID -eq "$($a.ID)" | ForEach-Object Dia | Sort-Object -Unique)
+        $fila = [ordered]@{ Alumno = $a.Nombre; Kyu = $a.Kyu }
+        foreach ($c in $clases) {
+            $fila[$c.ToString('dd')] = if ($c -in $vino) { 'X' } elseif ($c -in $posibles) { '.' } else { ' ' }
+        }
+        $fila['Total'] = $vino.Count
+        $fila['Pct'] = if ($posibles.Count) { [int][math]::Round(100 * $vino.Count / $posibles.Count) } else { 0 }
+        [pscustomobject]$fila
+    }
+}
+
+function Get-AsistenciaAnual([string]$Dojo, [int]$Anio) {
+    $hist = @(Get-Asistencias | Where-Object { $_.Dojo -eq $Dojo -and $_.Dia.Year -eq $Anio })
+    $nombres = 'Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'
+    foreach ($a in @(Get-AlumnosActivos | Where-Object { "$($_.Dojo)".Trim() -eq $Dojo } | Sort-Object Nombre)) {
+        $mias = @($hist | Where-Object ID -eq "$($a.ID)")
+        $fila = [ordered]@{ Alumno = $a.Nombre }
+        for ($m = 1; $m -le 12; $m++) { $fila[$nombres[$m - 1]] = @($mias | Where-Object { $_.Dia.Month -eq $m }).Count }
+        $fila['Total'] = $mias.Count
+        [pscustomobject]$fila
+    }
+}
+
+function Resumen-Asistencia {
+    $mes = Get-Date
+    $dojo = Select-Dojo2
+    while ($dojo) {
+        Clear-Host
+        Write-Host "=== ASISTENCIA: $dojo  ($($mes.ToString('MM/yyyy'))) ===" -ForegroundColor Cyan
+        Write-Host "1. Planilla del mes`n2. Ranking del mes`n3. Resumen anual`n4. Inactividad`n5. Exportar a HTML`nM. Cambiar mes`nD. Cambiar dojo`n0. Volver"
+        switch ("$(Read-Host 'Opcion')".Trim()) {
+            '1' { $f = @(Get-EstadisticaAsistencia $dojo $mes | Sort-Object Alumno)
+                  if ($f.Count) { $f | Format-Table * -AutoSize | Out-Host; Write-Host "X = asistio, . = falto" } else { Write-Host "Sin alumnos." } }
+            '2' { Get-EstadisticaAsistencia $dojo $mes | Sort-Object @{e='Pct';Descending=$true}, @{e='Total';Descending=$true} |
+                    Select-Object Alumno, Total, @{n='Asistencia';e={ "$($_.Pct)%" }} | Format-Table -AutoSize | Out-Host }
+            '3' { Get-AsistenciaAnual $dojo $mes.Year | Format-Table * -AutoSize | Out-Host }
+            '4' { $l = @(Get-AlumnosPorAtender (Get-Date) | Where-Object { "$($_.Dojo)".Trim() -eq $dojo -and $_.Motivo -match 'asist' })
+                  if ($l.Count) { $l | ForEach-Object { Write-Host " $($_.Nombre): $($_.Motivo -replace '^Mensualidad sin registrar; ', '')" } }
+                  else { Write-Host "Nadie lleva 30 dias o mas sin venir." } }
+            '5' { $dir = Join-Path $script:NitenDir 'Reportes'
+                  if (-not (Test-Path $dir)) { New-Item -ItemType Directory $dir | Out-Null }
+                  $ruta = Join-Path $dir "asistencia_$($dojo -replace '\W','_')_$($mes.ToString('yyyy-MM')).html"
+                  $css = 'body{font-family:sans-serif}table{border-collapse:collapse}th,td{border:1px solid #999;padding:4px 8px}'
+                  "<!doctype html><meta charset=utf-8><style>$css</style><h1>Asistencia $dojo $($mes.ToString('MM/yyyy'))</h1>" +
+                      (ConvertTo-TablaHtml (Get-EstadisticaAsistencia $dojo $mes | Sort-Object Alumno) 'Sin datos.') |
+                      Set-Content $ruta -Encoding UTF8
+                  Write-Host $ruta; Invoke-Item $ruta }
+            'm' { $f = ConvertTo-Fecha "$(Read-Host 'Mes (yyyy-MM)')-01"; if ($f) { $mes = $f }; continue }
+            'd' { $nuevo = Select-Dojo2; if ($nuevo) { $dojo = $nuevo }; continue }
+            '0' { return }
+            default { continue }
+        }
+        Read-Host 'ENTER para continuar' | Out-Null
+    }
+}
+
+
+
+==================================================
+ARCHIVO: niten-becas.ps1
+==================================================
+# niten-becas.ps1 : asignacion y estados de becas/descuentos.
+# Cargar DESPUES de niten-materiales.ps1 (usa sus funciones Mat-*).
+
+$script:BecaCols = @("ID","IDAlumno","Alumno","Dojo","Tipo","Concepto","Porcentaje","MontoFijo","FechaInicio","FechaFin","Estado","Observaciones")
+$script:TipoCols = @("ID","Nombre","Tipo","ValorDefault","Concepto","Activo")
+
+function Beca-Guardar($Filas) { Mat-Guardar $DB_BECAS $Filas $script:BecaCols }
+
+# Crea el archivo y pone al dia estados, dojo y valores (se ejecuta al entrar a Becas)
+function Init-BecasCsv {
+    if (-not (Test-Path -LiteralPath $DB_BECAS)) { Beca-Guardar @(); return }
+    $becas = @(Mat-Leer $DB_BECAS)
+    $dojos = @{}
+    foreach ($a in @(Mat-Leer $DB_ALUMNOS)) { $dojos["$($a.ID)"] = $a.Dojo }
+    $hoy = Get-Date -Format "yyyy-MM-dd"
+    $cambios = $false
+    foreach ($b in $becas) {
+        $antes = "$($b.Estado)|$($b.Dojo)|$($b.Porcentaje)|$($b.MontoFijo)"
+        if ($b.Estado -eq "Vigente") { $b.Estado = "Activo" }
+        if ($b.Estado -eq "Activo" -and $b.FechaFin -match '^\d{4}-\d{2}-\d{2}$' -and $b.FechaFin -lt $hoy) { $b.Estado = "Finalizado" }
+        if ($b.Estado -ne "Finalizado" -and $dojos["$($b.IDAlumno)"]) { $b.Dojo = $dojos["$($b.IDAlumno)"] }
+        foreach ($c in @("Porcentaje","MontoFijo")) {
+            $n = Mat-Numero ("$($b.$c)" -replace '%', '')
+            if ($null -ne $n) { $b.$c = "$n" } elseif (-not $b.$c) { $b.$c = "0" }
+        }
+        if ($antes -ne "$($b.Estado)|$($b.Dojo)|$($b.Porcentaje)|$($b.MontoFijo)") { $cambios = $true }
+    }
+    if ($cambios) { Beca-Guardar $becas }
+}
+
+function Beca-Tabla($Filas) {
+    @($Filas) | Sort-Object Dojo, Alumno |
+        Format-Table ID, Alumno, Dojo, Concepto, Porcentaje, MontoFijo, FechaInicio, FechaFin, Estado -AutoSize | Out-Host
+}
+
+# Pide el valor segun el tipo. ENTER conserva el propuesto
+function Beca-PedirValor($Porc, $Monto) {
+    $esMonto = (Mat-Numero $Monto) -gt 0
+    $def = if ($esMonto) { "2" } else { "1" }
+    $t = "$(Read-Host "Valor: 1=Porcentaje 2=Monto fijo (ENTER = $def)")".Trim()
+    if (-not $t) { $t = $def }
+    if ($t -notin @("1","2")) { Write-Host "Opcion no valida." -ForegroundColor Yellow; return $null }
+    $actual = if ($t -eq "1") { $Porc } else { $Monto }
+    $v = "$(Read-Host "Valor del descuento (ENTER = $actual)")".Trim() -replace '%', ''
+    if (-not $v) { $v = $actual }
+    $n = Mat-Numero $v
+    if ($null -eq $n -or $n -le 0 -or ($t -eq "1" -and $n -gt 100)) {
+        Write-Host "Valor no valido (porcentaje 1 a 100, monto mayor que 0)." -ForegroundColor Yellow
+        return $null
+    }
+    if ($t -eq "1") { return @{ Porcentaje = "$n"; MontoFijo = "0" } }
+    return @{ Porcentaje = "0"; MontoFijo = "$n" }
+}
+
+# Fecha final: ENTER conserva, "-" deja sin fin. Devuelve $null si no es valida
+function Beca-PedirFin($Actual, $Inicio) {
+    $t = "$(Read-Host "Fecha fin (yyyy-MM-dd, ENTER = '$Actual', - = sin fin)")".Trim()
+    if (-not $t) { return "$Actual" }
+    if ($t -eq "-") { return "" }
+    $d = [datetime]::MinValue
+    if (-not [datetime]::TryParseExact($t, "yyyy-MM-dd", [System.Globalization.CultureInfo]::InvariantCulture, "None", [ref]$d) -or $t -lt $Inicio) {
+        Write-Host "Fecha no valida o anterior al inicio." -ForegroundColor Yellow
+        return $null
+    }
+    return $t
+}
+
+function Asignar-BecaDescuento {
+    Clear-Host
+    Write-Host "=== ASIGNAR BECA / DESCUENTO ===" -ForegroundColor Cyan
+    Init-BecasCsv
+    $dojo = Seleccionar-Dojo
+    if (-not $dojo) { return }
+    $bajas = @(Mat-Leer $DB_ALUMNOS_INFO | Where-Object { $_.Estado -eq "Inactivo" } | ForEach-Object { $_.ID })
+    $alumnos = @(Mat-Leer $DB_ALUMNOS | Where-Object { "$($_.Dojo)".Trim() -eq $dojo -and $bajas -notcontains $_.ID })
+    if ($alumnos.Count -eq 0) { Write-Host "No hay alumnos activos en ese dojo."; Pause; return }
+    $alumnos | Sort-Object Nombre | Format-Table ID, Nombre, Kyu -AutoSize | Out-Host
+    $id = "$(Read-Host 'ID de alumno (ENTER = cancelar)')".Trim()
+    $al = $alumnos | Where-Object { $_.ID -eq $id } | Select-Object -First 1
+    if (-not $al) { return }
+
+    $becas = @(Mat-Leer $DB_BECAS)
+    $previas = @($becas | Where-Object { $_.IDAlumno -eq $al.ID -and $_.Estado -in @("Activo","Suspendido") })
+    $reemplazar = $false
+    if ($previas.Count -gt 0) {
+        Write-Host "Este alumno ya tiene una beca vigente:" -ForegroundColor Yellow
+        Beca-Tabla $previas
+        $r = Read-Host "1=Reemplazarla  2=Agregar otra  ENTER=cancelar"
+        if ($r -notin @("1","2")) { return }
+        $reemplazar = ($r -eq "1")
+    }
+
+    $tipo = if ((Read-Host "1=Beca  2=Descuento (ENTER = 1)") -eq "2") { "Descuento" } else { "Beca" }
+    Init-BecasTiposCsv
+    $tipos = @(Mat-Leer $DB_TIPOS_BECA | Where-Object { $_.Activo -eq "1" })
+    for ($i = 0; $i -lt $tipos.Count; $i++) {
+        Write-Host ("{0}. {1} ({2} {3})" -f ($i + 1), $tipos[$i].Nombre, $tipos[$i].Tipo, $tipos[$i].ValorDefault)
+    }
+    $op = "$(Read-Host 'Tipo del catalogo (ENTER = definir a mano)')".Trim()
+    $porc = "0"; $monto = "0"; $concepto = ""
+    if ($op -match '^\d{1,3}$' -and [int]$op -ge 1 -and [int]$op -le $tipos.Count) {
+        $t = $tipos[[int]$op - 1]
+        $concepto = $t.Concepto
+        if ($t.Tipo -eq "Porcentaje") { $porc = $t.ValorDefault } else { $monto = $t.ValorDefault }
+    }
+    $c = "$(Read-Host "Concepto (ENTER = '$concepto')")".Trim()
+    if ($c) { $concepto = $c }
+    $valor = Beca-PedirValor $porc $monto
+    if (-not $valor) { Pause; return }
+    $ini = Mat-PedirFecha "Fecha inicio" (Get-Date -Format "yyyy-MM-dd")
+    if (-not $ini) { return }
+    $fin = Beca-PedirFin "" $ini
+    if ($null -eq $fin) { Pause; return }
+    $obs = Read-Host "Observaciones (opcional)"
+
+    if ($reemplazar) {
+        $ayer = ([datetime]$ini).AddDays(-1).ToString("yyyy-MM-dd")
+        foreach ($b in $becas) {
+            if (@($previas.ID) -contains $b.ID) { $b.Estado = "Finalizado"; $b.FechaFin = $ayer }
+        }
+    }
+    $nuevo = Mat-SiguienteID $becas
+    $becas += [pscustomobject]@{ ID = $nuevo; IDAlumno = $al.ID; Alumno = $al.Nombre; Dojo = $al.Dojo; Tipo = $tipo; Concepto = $concepto
+        Porcentaje = $valor.Porcentaje; MontoFijo = $valor.MontoFijo; FechaInicio = $ini; FechaFin = $fin; Estado = "Activo"; Observaciones = $obs }
+    Beca-Guardar $becas
+    Write-Host "$tipo $nuevo asignada a $($al.Nombre)." -ForegroundColor Green
+    Pause
+}
+
+# Edita una beca en memoria. Devuelve $true si hubo cambios
+function Beca-Modificar($B) {
+    $cambio = $false
+    if ((Read-Host "Cambiar el valor (actual $($B.Porcentaje)% / $($B.MontoFijo))? (S/N)") -eq "S") {
+        $v = Beca-PedirValor $B.Porcentaje $B.MontoFijo
+        if ($v) { $B.Porcentaje = $v.Porcentaje; $B.MontoFijo = $v.MontoFijo; $cambio = $true }
+    }
+    $fin = Beca-PedirFin $B.FechaFin $B.FechaInicio
+    if ($null -ne $fin -and $fin -ne $B.FechaFin) { $B.FechaFin = $fin; $cambio = $true }
+    $e = Read-Host "Estado [$($B.Estado)] 1=Activo 2=Suspendido 3=Finalizado (ENTER = mantener)"
+    $nuevo = switch ($e) { "1" { "Activo" } "2" { "Suspendido" } "3" { "Finalizado" } default { $null } }
+    if ($nuevo -and $nuevo -ne $B.Estado) {
+        $B.Estado = $nuevo
+        $hoy = Get-Date -Format "yyyy-MM-dd"
+        if ($nuevo -eq "Finalizado" -and (-not $B.FechaFin -or $B.FechaFin -gt $hoy)) { $B.FechaFin = $hoy }
+        if ($nuevo -eq "Activo" -and $B.FechaFin -and $B.FechaFin -lt $hoy) { $B.FechaFin = "" }
+        $cambio = $true
+    }
+    $o = "$(Read-Host "Observaciones [$($B.Observaciones)]")".Trim()
+    if ($o) { $B.Observaciones = $o; $cambio = $true }
+    return $cambio
+}
+
+# Guarda una sola beca, identificada por su ID
+function Beca-Aplicar($B) {
+    $filas = @(Mat-Leer $DB_BECAS)
+    for ($i = 0; $i -lt $filas.Count; $i++) { if ($filas[$i].ID -eq $B.ID) { $filas[$i] = $B } }
+    Beca-Guardar $filas
+}
+
+function Beca-Elegir($Titulo) {
+    Clear-Host
+    Write-Host "=== $Titulo ===" -ForegroundColor Cyan
+    Init-BecasCsv
+    $becas = @(Mat-Leer $DB_BECAS)
+    if ($becas.Count -eq 0) { Write-Host "No hay becas registradas."; Pause; return $null }
+    Beca-Tabla $becas
+    $id = "$(Read-Host 'ID de beca (ENTER = cancelar)')".Trim()
+    return ($becas | Where-Object { $_.ID -eq $id } | Select-Object -First 1)
+}
+
+function Editar-Beca {
+    $b = Beca-Elegir "EDITAR BECA"
+    if (-not $b) { return }
+    if (Beca-Modificar $b) { Beca-Aplicar $b; Write-Host "Beca actualizada." -ForegroundColor Green }
+    Pause
+}
+
+function Finalizar-Beca {
+    $b = Beca-Elegir "FINALIZAR BECA"
+    if (-not $b) { return }
+    if ($b.Estado -eq "Finalizado") { Write-Host "Ya esta finalizada."; Pause; return }
+    $f = Mat-PedirFecha "Fecha de termino" (Get-Date -Format "yyyy-MM-dd")
+    if (-not $f) { return }
+    $b.Estado = "Finalizado"; $b.FechaFin = $f
+    Beca-Aplicar $b
+    Write-Host "Beca finalizada." -ForegroundColor Green
+    Pause
+}
+
+function Eliminar-Beca {
+    $b = Beca-Elegir "ELIMINAR BECA (SOLO ERRORES DE INGRESO)"
+    if (-not $b) { return }
+    if ((Read-Host "Eliminar la beca $($b.ID) de $($b.Alumno)? (S/N)") -ne "S") { return }
+    Beca-Guardar @(Mat-Leer $DB_BECAS | Where-Object { $_.ID -ne $b.ID })
+    Write-Host "Eliminada." -ForegroundColor Green
+    Pause
+}
+
+# Revision una por una; cada cambio se guarda de inmediato
+function Revisar-EstadoBecas-Lista {
+    param($ListaFiltrada = @(), [string]$Titulo = "REVISION DE BECAS")
+    $lista = @($ListaFiltrada | Where-Object { $_ -and $_.Estado -ne "Finalizado" })
+    if ($lista.Count -eq 0) { Write-Host "No hay becas activas o suspendidas en este filtro."; Pause; return }
+    $n = 0
+    foreach ($b in $lista) {
+        $n++
+        Clear-Host
+        Write-Host "=== $Titulo ($n de $($lista.Count)) ===" -ForegroundColor Cyan
+        Beca-Tabla @($b)
+        $op = Read-Host "ENTER=Mantener  E=Editar  X=Salir"
+        if ($op -eq "X") { break }
+        if ($op -eq "E" -and (Beca-Modificar $b)) { Beca-Aplicar $b }
+    }
+    Pause
+}
+
+function Revisar-EstadoBecas {
+    Init-BecasCsv
+    Revisar-EstadoBecas-Lista -ListaFiltrada @(Mat-Leer $DB_BECAS)
+}
+
+# Beca aplicable en una fecha (0 si no hay). Las finalizadas valen para su periodo
+function Obtener-DescuentoAlumno($idAlumno, $fechaPago) {
+    Init-BecasCsv
+    $f = ([datetime]$fechaPago).ToString("yyyy-MM-dd")
+    $validas = @(Mat-Leer $DB_BECAS | Where-Object {
+        $_.IDAlumno -eq "$idAlumno" -and $_.FechaInicio -and $_.FechaInicio -le $f -and
+        (($_.Estado -eq "Activo" -and (-not $_.FechaFin -or $_.FechaFin -ge $f)) -or
+         ($_.Estado -eq "Finalizado" -and $_.FechaFin -ge $f))
+    })
+    if ($validas.Count -eq 0) { return 0 }
+    return ($validas | Sort-Object @{E={ Mat-Numero $_.Porcentaje }}, @{E={ Mat-Numero $_.MontoFijo }} -Descending | Select-Object -First 1)
+}
+
+# ---------- catalogo de tipos ----------
+function Crear-TipoBeca {
+    Init-BecasTiposCsv
+    $tipos = @(Mat-Leer $DB_TIPOS_BECA)
+    $nombre = "$(Read-Host 'Nombre del tipo (ENTER = cancelar)')".Trim()
+    if (-not $nombre) { return }
+    $valor = Beca-PedirValor "0" "0"
+    if (-not $valor) { return }
+    $concepto = "$(Read-Host "Concepto (ENTER = '$nombre')")".Trim()
+    if (-not $concepto) { $concepto = $nombre }
+    $esMonto = $valor.MontoFijo -ne "0"
+    $tipos += [pscustomobject]@{ ID = (Mat-SiguienteID $tipos); Nombre = $nombre; Concepto = $concepto; Activo = 1
+        Tipo = $(if ($esMonto) { "Monto" } else { "Porcentaje" })
+        ValorDefault = $(if ($esMonto) { $valor.MontoFijo } else { $valor.Porcentaje }) }
+    Mat-Guardar $DB_TIPOS_BECA $tipos $script:TipoCols
+    Write-Host "Tipo creado." -ForegroundColor Green
+}
+
+# La opcion 3 del menu llamaba a esta funcion, que no existia
+function Eliminar-TipoBeca {
+    $tipos = @(Mat-Leer $DB_TIPOS_BECA)
+    $tipos | Format-Table ID, Nombre, Tipo, ValorDefault, Activo -AutoSize | Out-Host
+    $id = "$(Read-Host 'ID del tipo a eliminar o desactivar (ENTER = cancelar)')".Trim()
+    $t = $tipos | Where-Object { $_.ID -eq $id } | Select-Object -First 1
+    if (-not $t) { return }
+    if ((Read-Host "Continuar con '$($t.Nombre)'? (S/N)") -ne "S") { return }
+    if (@(Mat-Leer $DB_BECAS | Where-Object { $_.Concepto -eq $t.Concepto }).Count -gt 0) {
+        $t.Activo = 0
+        Write-Host "Esta en uso: queda desactivado." -ForegroundColor Yellow
+    } else {
+        $tipos = @($tipos | Where-Object { $_.ID -ne $id })
+        Write-Host "Tipo eliminado." -ForegroundColor Green
+    }
+    Mat-Guardar $DB_TIPOS_BECA $tipos $script:TipoCols
+}
+
+
+
+==================================================
+ARCHIVO: niten-cumpleanos.ps1
+==================================================
+# niten-cumpleanos.ps1
+# Cumpleanos de los proximos 30 dias, segun alumnos_info.csv
+
+function Ver-Cumpleanos {
+    param([int]$Dias = 30)
+
+    Clear-Host
+    Write-Host "=== CUMPLEANOS (proximos $Dias dias) ===" -ForegroundColor Cyan
+    Write-Host ""
+
+    if (-not (Test-Path $DB_ALUMNOS) -or -not (Test-Path $DB_ALUMNOS_INFO)) {
+        Write-Host "Faltan alumnos.csv o alumnos_info.csv."
+        Pause
+        return
+    }
+
+    $alumnos = @(Import-Csv $DB_ALUMNOS)
+    $hoy = (Get-Date).Date
+    $cultura = [System.Globalization.CultureInfo]::InvariantCulture
+
+    $lista = foreach ($i in Import-Csv $DB_ALUMNOS_INFO) {
+        if ($i.Estado -eq "Inactivo") { continue }
+
+        $nac = [datetime]::MinValue
+        if (-not [datetime]::TryParseExact("$($i.FechaNac)".Trim(), "yyyy-MM-dd", $cultura, "None", [ref]$nac)) { continue }
+
+        $a = $alumnos | Where-Object { $_.ID -eq $i.ID } | Select-Object -First 1
+        if (-not $a) { continue }
+
+        # AddYears resuelve el 29 de febrero
+        $prox = $nac.AddYears($hoy.Year - $nac.Year)
+        if ($prox -lt $hoy) { $prox = $nac.AddYears($hoy.Year + 1 - $nac.Year) }
+
+        $faltan = ($prox - $hoy).Days
+        if ($faltan -le $Dias) {
+            [pscustomobject]@{
+                Fecha  = $prox.ToString("dd-MM-yyyy")
+                Faltan = $faltan
+                Nombre = $a.Nombre
+                Dojo   = $a.Dojo
+                Cumple = $prox.Year - $nac.Year
+            }
+        }
+    }
+
+    if ($lista) { $lista | Sort-Object Faltan | Format-Table -AutoSize | Out-Host }
+    else { Write-Host "No hay cumpleanos en ese periodo." }
+    Pause
+}
+
+
+
+==================================================
+ARCHIVO: niten-diagnostico.ps1
+==================================================
+# niten-diagnostico.ps1
+# Revisa los CSV del sistema. Solo lee, no modifica datos.
+
+Add-Type -AssemblyName Microsoft.VisualBasic
+
+function Buscar-FilasDescuadradas {
+    param([string]$Path)
+
+    $parser = New-Object Microsoft.VisualBasic.FileIO.TextFieldParser($Path, [System.Text.Encoding]::UTF8)
+    try {
+        $parser.SetDelimiters(",")
+        $parser.HasFieldsEnclosedInQuotes = $true
+        if ($parser.EndOfData) { return }
+        $columnas = $parser.ReadFields().Count
+        $registro = 1
+        while (-not $parser.EndOfData) {
+            $registro++
+            try {
+                $n = $parser.ReadFields().Count
+                if ($n -ne $columnas) { "registro $registro tiene $n campos (esperados $columnas)" }
+            }
+            catch { "registro $registro no se puede leer (revisar comillas)" }
+        }
+    }
+    finally { $parser.Close() }
+}
+
+function Diagnosticar-Niten {
+    Clear-Host
+    Write-Host "=== DIAGNOSTICO DE DATOS ===" -ForegroundColor Cyan
+    $problemas = New-Object System.Collections.Generic.List[string]
+
+    # 1) Estructura de cada archivo
+    foreach ($f in Get-ChildItem -LiteralPath $BASE -Filter *.csv -File) {
+        foreach ($m in @(Buscar-FilasDescuadradas $f.FullName)) {
+            $problemas.Add("$($f.Name): $m")
+        }
+    }
+
+    $alumnos = @(if (Test-Path $DB_ALUMNOS) { Import-Csv $DB_ALUMNOS })
+    $dojos   = @(if (Test-Path $DB_DOJOS)   { Import-Csv $DB_DOJOS })
+
+    # 2) ID de alumno repetidos
+    $alumnos | Group-Object ID | Where-Object Count -gt 1 | ForEach-Object {
+        $problemas.Add("alumnos.csv: ID $($_.Name) repetido $($_.Count) veces")
+    }
+
+    # 3) Alumnos con dojo inexistente
+    $nombres = @($dojos | ForEach-Object { "$($_.Nombre)".Trim() })
+    foreach ($a in $alumnos) {
+        if ($nombres -notcontains "$($a.Dojo)".Trim()) {
+            $problemas.Add("alumnos.csv: $($a.Nombre) (ID $($a.ID)) tiene dojo desconocido '$($a.Dojo)'")
+        }
+    }
+
+    # 4) Registros de alumnos que no existen
+    $ids = @($alumnos | ForEach-Object { "$($_.ID)".Trim() })
+    $referencias = @(
+        @{ Ruta = $DB_ASISTENCIAS; Campo = "ID" },
+        @{ Ruta = $DB_PAGOS;       Campo = "IDAlumno" },
+        @{ Ruta = $DB_BECAS;       Campo = "IDAlumno" },
+        @{ Ruta = $DB_TORNEOS_PART; Campo = "IDAlumno" }
+    )
+    foreach ($r in $referencias) {
+        if (-not (Test-Path $r.Ruta)) { continue }
+        $campo = $r.Campo
+        @(Import-Csv $r.Ruta) |
+            Where-Object { $_.$campo -and $ids -notcontains "$($_.$campo)".Trim() } |
+            Group-Object $campo |
+            ForEach-Object {
+                $problemas.Add("$(Split-Path $r.Ruta -Leaf): $($_.Count) registro(s) del alumno ID $($_.Name), que no existe")
+            }
+    }
+
+    Write-Host ""
+    if ($problemas.Count -eq 0) {
+        Write-Host "Sin problemas en lo revisado." -ForegroundColor Green
+    }
+    else {
+        $problemas | ForEach-Object { Write-Host "- $_" -ForegroundColor Yellow }
+        $salida = Join-Path $BASE "DIAGNOSTICO.txt"
+        $problemas | Set-Content -LiteralPath $salida -Encoding UTF8
+        Write-Host ""
+        Write-Host "$($problemas.Count) problema(s). Guardado en $salida"
+    }
+    Pause
+}
+
+
+
+==================================================
+ARCHIVO: niten-dojos.ps1
+==================================================
+# niten-dojos.ps1 : gestion de dojos (opcion 6).
+# Cargar DESPUES de niten-materiales.ps1.
+
+$script:DojoCols = @("ID","Nombre","Direccion","Contacto","Telefono","Email")
+
+# Lee UTF-8 o, si el archivo es antiguo (ANSI), la codificacion de Windows
+function Dojo-Leer($Ruta) {
+    if (-not (Test-Path -LiteralPath $Ruta)) { return }
+    $bytes = [System.IO.File]::ReadAllBytes($Ruta)
+    try { $null = (New-Object System.Text.UTF8Encoding($false, $true)).GetString($bytes); $enc = "UTF8" } catch { $enc = "Default" }
+    Import-Csv -LiteralPath $Ruta -Encoding $enc
+}
+
+# Archivos (ruta y columna) que mencionan un dojo por su nombre
+function Dojo-Usos($Nombre) {
+    foreach ($csv in Get-ChildItem -LiteralPath $BASE -Filter *.csv) {
+        if ($csv.Name -eq "dojos.csv") { continue }
+        $filas = @(Dojo-Leer $csv.FullName)
+        foreach ($col in "Dojo","DojoOrganizador") {
+            $n = @($filas | Where-Object { "$($_.$col)".Trim() -eq $Nombre }).Count
+            if ($n) { [pscustomobject]@{ Archivo = $csv.Name; Ruta = $csv.FullName; Columna = $col; Registros = $n } }
+        }
+    }
+}
+
+function Dojo-Listar {
+    $anio = "$((Get-Date).Year)"
+    $inactivos = @(Dojo-Leer $DB_ALUMNOS_INFO | Where-Object { $_.Estado -eq "Inactivo" } | ForEach-Object { $_.ID })
+    $alumnos = @(Dojo-Leer $DB_ALUMNOS | Where-Object { $inactivos -notcontains $_.ID })
+    $inst = @(Dojo-Leer $DB_INSTRUCTOR_DOJO)
+    $asis = @(Dojo-Leer $DB_ASISTENCIAS | Where-Object { "$($_.Fecha)".StartsWith($anio) })
+    $mat = @(Dojo-Leer $DB_ASIGMATERIAL | Where-Object { Mat-Activa $_ })
+    $gastos = @(Dojo-Leer $DB_GASTOS)
+    $torneos = @(Dojo-Leer $DB_TORNEOS)
+    @(Dojo-Leer $DB_DOJOS) | ForEach-Object {
+        $n = "$($_.Nombre)".Trim()
+        $total = [decimal]0
+        foreach ($g in @($gastos | Where-Object { "$($_.Dojo)".Trim() -eq $n })) { $v = Mat-Numero $g.Monto; if ($null -ne $v) { $total += $v } }
+        [pscustomobject]@{
+            ID = $_.ID; Dojo = $n
+            Alumnos = @($alumnos | Where-Object { "$($_.Dojo)".Trim() -eq $n }).Count
+            Instructores = @($inst | Where-Object { "$($_.Dojo)".Trim() -eq $n } | ForEach-Object { $_.InstructorID } | Select-Object -Unique).Count
+            "Asist.$anio" = @($asis | Where-Object { "$($_.Dojo)".Trim() -eq $n }).Count
+            Prestamos = @($mat | Where-Object { "$($_.Dojo)".Trim() -eq $n }).Count
+            Gastos = Fmt-Num -Valor ([double]$total)
+            Torneos = @($torneos | Where-Object { "$($_.DojoOrganizador)".Trim() -eq $n }).Count
+        }
+    } | Format-Table -AutoSize | Out-Host
+}
+
+# Versiones anteriores podian repetir el ID al agregar el segundo dojo
+function Dojo-RevisarIDs {
+    $dojos = @(Dojo-Leer $DB_DOJOS)
+    $vistos = @{}
+    $repetidos = @(foreach ($d in $dojos) { if ($vistos["$($d.ID)"]) { $d } else { $vistos["$($d.ID)"] = $true } })
+    if ($repetidos.Count -eq 0) { return }
+    Write-Host "Hay dojos con el ID repetido: $(($repetidos | ForEach-Object { $_.Nombre }) -join ', ')" -ForegroundColor Yellow
+    if ((Read-Host "Asignarles un ID nuevo? (S/N)") -ne "S") { return }
+    foreach ($d in $repetidos) { $d.ID = Mat-SiguienteID $dojos }
+    Mat-Guardar $DB_DOJOS $dojos $script:DojoCols
+}
+
+# Devuelve $null si el nombre esta vacio o ya existe
+function Dojo-PedirNombre($Dojos, $IdPropio) {
+    $n = "$(Read-Host 'Nombre del dojo (ENTER = cancelar)')".Trim()
+    if (-not $n) { return $null }
+    if (@($Dojos | Where-Object { "$($_.Nombre)".Trim() -eq $n -and $_.ID -ne $IdPropio }).Count) {
+        Write-Host "Ese dojo ya existe." -ForegroundColor Yellow; Pause; return $null
+    }
+    return $n
+}
+
+function Dojo-Elegir($Dojos) {
+    $Dojos | Format-Table ID, Nombre -AutoSize | Out-Host
+    $id = "$(Read-Host 'ID del dojo (ENTER = cancelar)')".Trim()
+    $Dojos | Where-Object { $_.ID -eq $id } | Select-Object -First 1
+}
+
+function Dojo-Agregar {
+    $dojos = @(Dojo-Leer $DB_DOJOS)
+    $nombre = Dojo-PedirNombre $dojos ""
+    if (-not $nombre) { return }
+    $d = [ordered]@{ ID = (Mat-SiguienteID $dojos); Nombre = $nombre }
+    foreach ($c in "Direccion","Contacto","Telefono","Email") { $d[$c] = "$(Read-Host "$c (opcional)")".Trim() }
+    Mat-Guardar $DB_DOJOS (@($dojos) + [pscustomobject]$d) $script:DojoCols
+    Write-Host "Dojo agregado con ID $($d.ID)." -ForegroundColor Green
+    Pause
+}
+
+function Dojo-Editar {
+    $dojos = @(Dojo-Leer $DB_DOJOS)
+    $d = Dojo-Elegir $dojos
+    if (-not $d) { return }
+    foreach ($c in $script:DojoCols) { if ($d.PSObject.Properties.Name -notcontains $c) { $d | Add-Member -NotePropertyName $c -NotePropertyValue "" } }
+    $antes = "$($d.Nombre)".Trim()
+    Write-Host "ENTER mantiene el valor actual."
+    foreach ($c in "Direccion","Contacto","Telefono","Email") { $v = "$(Read-Host "$c [$($d.$c)]")".Trim(); if ($v) { $d.$c = $v } }
+    Write-Host "Nombre actual: $antes"
+    $nuevo = Dojo-PedirNombre $dojos $d.ID
+    if ($nuevo -and $nuevo -cne $antes) {
+        $usos = @(Dojo-Usos $antes)
+        if ($usos.Count) { $usos | Format-Table Archivo, Columna, Registros -AutoSize | Out-Host }
+        if ((Read-Host "Cambiar '$antes' por '$nuevo' en todos esos archivos? (S/N)") -eq "S") {
+            foreach ($u in $usos) {
+                $filas = @(Dojo-Leer $u.Ruta); $col = $u.Columna
+                foreach ($f in $filas) { if ("$($f.$col)".Trim() -eq $antes) { $f.$col = $nuevo } }
+                Mat-Guardar $u.Ruta $filas @()
+            }
+            $d.Nombre = $nuevo
+        }
+    }
+    Mat-Guardar $DB_DOJOS $dojos $script:DojoCols
+    Write-Host "Listo." -ForegroundColor Green
+    Pause
+}
+
+function Dojo-Eliminar {
+    $dojos = @(Dojo-Leer $DB_DOJOS)
+    $d = Dojo-Elegir $dojos
+    if (-not $d) { return }
+    $usos = @(Dojo-Usos "$($d.Nombre)".Trim())
+    if ($usos.Count) {
+        Write-Host "No se puede eliminar: tiene datos asociados." -ForegroundColor Yellow
+        $usos | Format-Table Archivo, Registros -AutoSize | Out-Host
+        Pause; return
+    }
+    if ((Read-Host "Eliminar '$($d.Nombre)'? (S/N)") -ne "S") { return }
+    Mat-Guardar $DB_DOJOS @($dojos | Where-Object { -not [object]::ReferenceEquals($_, $d) }) $script:DojoCols
+    Write-Host "Eliminado." -ForegroundColor Green
+    Pause
+}
+
+function Gestionar-Dojos {
+    Dojo-RevisarIDs
+    while ($true) {
+        Clear-Host
+        Write-Host "=== GESTION DE DOJOS ===" -ForegroundColor Cyan
+        Write-Host "Dojos registrados: $(@(Dojo-Leer $DB_DOJOS).Count)`n"
+        Write-Host "1. Listar dojos`n2. Agregar dojo`n3. Eliminar dojo`n4. Evaluar dojo`n5. Editar dojo`n0. Volver"
+        switch (Read-Host "Seleccione opcion") {
+            "1" { Dojo-Listar; Pause }
+            "2" { Dojo-Agregar }
+            "3" { Dojo-Eliminar }
+            "4" { Evaluar-Dojo }
+            "5" { Dojo-Editar }
+            "0" { return }
+        }
+    }
+}
+
+
+
+==================================================
+ARCHIVO: niten-evaluaciones.ps1
+==================================================
+# niten-evaluaciones.ps1 : evaluaciones de Kenjutsu, registro y reportes.
+# Cargar DESPUES de niten-materiales.ps1 y niten-alumnos.ps1.
+
+$script:EvalCols = @("IDAlumno","Fecha","Nivel","Asistencia","Tecnica","Comentario")
+
+# Lee todo sin descartar filas; los comentarios antiguos (Resumen) pasan a Comentario
+function Eval-Leer {
+    foreach ($e in @(Mat-Leer $DB_EVALUACIONES)) {
+        foreach ($c in $script:EvalCols) {
+            if ($e.PSObject.Properties.Name -notcontains $c) { $e | Add-Member -NotePropertyName $c -NotePropertyValue "" }
+        }
+        if (-not $e.Comentario -and $e.Resumen) { $e.Comentario = $e.Resumen }
+        $e
+    }
+}
+
+function Eval-Codigos($Texto) {
+    "$Texto" -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ -match '^\d{1,4}$' -and [int]$_ -gt 0 } | ForEach-Object { [int]$_ } | Select-Object -Unique
+}
+
+function Eval-Nombre([int]$Codigo) {
+    if ($CatalogoTecnicas.ContainsKey($Codigo)) { return ("$($CatalogoTecnicas[$Codigo])" -split ":", 2)[0].Trim() }
+    return "Tecnica $Codigo"
+}
+
+function Eval-Nombres($Texto) {
+    $n = @(Eval-Codigos $Texto | ForEach-Object { Eval-Nombre $_ })
+    if ($n.Count -eq 0) { return "Sin tecnica" }
+    return $n -join " | "
+}
+
+# Devuelve "" si se omite, el codigo validado, o $null si hay algo no valido
+function Eval-PedirTecnicas($Actual) {
+    while ($true) {
+        $t = "$(Read-Host "Codigos de tecnica, ej: 26,46 (C = ver catalogo, ENTER = '$Actual')")".Trim()
+        if ($t -eq "C") { Mostrar-CatalogoTecnicas3Columnas -TablaTecnicas $CatalogoTecnicas; continue }
+        if (-not $t) { return "$Actual" }
+        $partes = @($t -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+        $malos = @($partes | Where-Object { $_ -notmatch '^\d{1,4}$' -or -not $CatalogoTecnicas.ContainsKey([int]$_) })
+        if ($malos.Count -eq 0) { return ($partes -join ",") }
+        Write-Host "Codigos que no estan en el catalogo: $($malos -join ', ')" -ForegroundColor Yellow
+    }
+}
+
+function Eval-PedirAsistencia($Actual) {
+    $t = "$(Read-Host "Asistencia en % (0 a 100, ENTER = '$Actual')")".Trim() -replace '%', ''
+    if (-not $t) { return "$Actual" }
+    if ($t -match '^\d{1,3}$' -and [int]$t -le 100) { return $t }
+    Write-Host "Valor no valido, queda '$Actual'." -ForegroundColor Yellow
+    return "$Actual"
+}
+
+# Tecnicas del grado que aun no aparecen en ninguna evaluacion del alumno
+function Eval-Pendientes($Alumno, $Evals) {
+    $kyu = "$($Alumno.Kyu)".Trim().ToLower()
+    if (-not $TecnicasEsperadasPorKyu.ContainsKey($kyu)) { return }
+    $vistas = @(@($Evals) | ForEach-Object { Eval-Codigos $_.Tecnica })
+    $TecnicasEsperadasPorKyu[$kyu] | Where-Object { $vistas -notcontains $_ }
+}
+
+function Eval-Registrar {
+    Clear-Host
+    Write-Host "=== NUEVA EVALUACION KENJUTSU ===" -ForegroundColor Cyan
+    $dojo = Seleccionar-Dojo
+    if (-not $dojo) { return }
+    $bajas = @(Mat-Leer $DB_ALUMNOS_INFO | Where-Object { $_.Estado -eq "Inactivo" } | ForEach-Object { $_.ID })
+    $alumnos = @(Mat-Leer $DB_ALUMNOS | Where-Object { "$($_.Dojo)".Trim() -eq $dojo -and $bajas -notcontains $_.ID })
+    if ($alumnos.Count -eq 0) { Write-Host "No hay alumnos activos en ese dojo."; Pause; return }
+
+    while ($true) {
+        $alumnos | Sort-Object Nombre | Format-Table ID, Nombre, Kyu -AutoSize | Out-Host
+        $id = "$(Read-Host 'ID del alumno (ENTER = volver)')".Trim()
+        if (-not $id) { return }
+        $a = $alumnos | Where-Object { $_.ID -eq $id } | Select-Object -First 1
+        if (-not $a) { Write-Host "Ese ID no es de este dojo." -ForegroundColor Yellow; continue }
+
+        $todas = @(Eval-Leer)
+        $hist = @($todas | Where-Object { "$($_.IDAlumno)".Trim() -eq $a.ID })
+        Write-Host "`n$($a.Nombre) - $($a.Kyu)" -ForegroundColor Cyan
+        if ($hist.Count -gt 0) {
+            Write-Host "Ultimas evaluaciones:"
+            $hist | Sort-Object Fecha -Descending | Select-Object -First 3 Fecha, Nivel, @{N="Tecnicas";E={ Eval-Nombres $_.Tecnica }} | Format-Table -Wrap | Out-Host
+        }
+        $pend = @(Eval-Pendientes $a $hist)
+        if ($pend.Count -gt 0) {
+            Write-Host "Tecnicas de su grado sin evaluar:"
+            foreach ($p in $pend) { Write-Host ("  {0} - {1}" -f $p, (Eval-Nombre $p)) }
+        }
+
+        $fecha = Mat-PedirFecha "Fecha" (Get-Date -Format "yyyy-MM-dd")
+        if (-not $fecha) { continue }
+        $tec = Eval-PedirTecnicas ""
+        $asis = Eval-PedirAsistencia ""
+        $com = Read-Host "Comentario / observaciones"
+        if (-not $tec -and -not $com) { Write-Host "Sin tecnica ni comentario: no se guarda." -ForegroundColor Yellow; continue }
+        if ((Read-Host "Guardar? (S/N)") -ne "S") { continue }
+        $todas += [pscustomobject]@{ IDAlumno = $a.ID; Fecha = $fecha; Nivel = $a.Kyu; Asistencia = $asis; Tecnica = $tec; Comentario = $com }
+        Mat-Guardar $DB_EVALUACIONES $todas $script:EvalCols
+        Write-Host "Evaluacion registrada." -ForegroundColor Green
+    }
+}
+
+# Cantidad de evaluaciones por mes y anio de un alumno
+function Eval-Matriz($Evals) {
+    $fechas = @(foreach ($e in @($Evals)) {
+        $d = [datetime]::MinValue
+        if ([datetime]::TryParseExact("$($e.Fecha)".Trim(), "yyyy-MM-dd", [System.Globalization.CultureInfo]::InvariantCulture, "None", [ref]$d)) { $d }
+    })
+    if ($fechas.Count -eq 0) { return }
+    $formato = "{0,-5}" + ((1..12 | ForEach-Object { "{$_,4}" }) -join "") + "{13,7}"
+    Write-Host "`nEVALUACIONES POR ANIO Y MES"
+    Write-Host ($formato -f "Anio","Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic","TOTAL")
+    foreach ($anio in @($fechas | ForEach-Object { $_.Year } | Sort-Object -Unique)) {
+        $delAnio = @($fechas | Where-Object { $_.Year -eq $anio })
+        $valores = @($anio) + @(1..12 | ForEach-Object { $mes = $_; @($delAnio | Where-Object { $_.Month -eq $mes }).Count }) + @($delAnio.Count)
+        Write-Host ($formato -f $valores)
+    }
+    Write-Host ""
+}
+
+# Elige alumno y evaluacion. Trabaja sobre la lista completa para no perder filas
+function Eval-Elegir($Titulo, $Todas, [switch]$ConMatriz) {
+    Clear-Host
+    Write-Host "=== $Titulo ===" -ForegroundColor Cyan
+    if (@($Todas).Count -eq 0) { Write-Host "No hay evaluaciones."; Pause; return $null }
+    $alumnos = @(Mat-Leer $DB_ALUMNOS)
+    @($Todas) | Group-Object IDAlumno | ForEach-Object {
+        $g = $_
+        $a = $alumnos | Where-Object { $_.ID -eq $g.Name.Trim() } | Select-Object -First 1
+        [pscustomobject]@{ ID = $g.Name; Alumno = $a.Nombre; Dojo = $a.Dojo; Evaluaciones = $g.Count }
+    } | Sort-Object Dojo, Alumno | Format-Table -AutoSize | Out-Host
+    $id = "$(Read-Host 'ID del alumno (ENTER = volver)')".Trim()
+    if (-not $id) { return $null }
+    $suyas = @($Todas | Where-Object { "$($_.IDAlumno)".Trim() -eq $id } | Sort-Object Fecha -Descending)
+    if ($suyas.Count -eq 0) { return $null }
+    if ($ConMatriz) { Eval-Matriz $suyas }
+    for ($i = 0; $i -lt $suyas.Count; $i++) {
+        Write-Host ("{0,3}. {1}  {2}  {3}" -f ($i + 1), $suyas[$i].Fecha, $suyas[$i].Nivel, (Eval-Nombres $suyas[$i].Tecnica))
+    }
+    $n = "$(Read-Host 'Numero de evaluacion (ENTER = volver)')".Trim()
+    if ($n -notmatch '^\d{1,4}$' -or [int]$n -lt 1 -or [int]$n -gt $suyas.Count) { return $null }
+    return $suyas[[int]$n - 1]
+}
+
+function Eval-Detalle($E) {
+    Write-Host "`nFecha      : $($E.Fecha)"
+    Write-Host "Nivel      : $($E.Nivel)"
+    Write-Host "Asistencia : $($E.Asistencia)"
+    Write-Host "Tecnicas   : $(Eval-Nombres $E.Tecnica)"
+    Write-Host "Comentario : $($E.Comentario)"
+}
+
+function Editar-EvaluacionKenjutsu {
+    $todas = @(Eval-Leer)
+    $e = Eval-Elegir "EDITAR EVALUACION" $todas
+    if (-not $e) { return }
+    Eval-Detalle $e
+    $f = Mat-PedirFecha "Fecha" $e.Fecha
+    if ($null -eq $f) { return }
+    $e.Fecha = $f
+    $e.Tecnica = Eval-PedirTecnicas $e.Tecnica
+    $e.Asistencia = Eval-PedirAsistencia $e.Asistencia
+    $c = "$(Read-Host 'Comentario (ENTER = mantener)')".Trim()
+    if ($c) { $e.Comentario = $c; if ($e.PSObject.Properties.Name -contains "Resumen") { $e.Resumen = $c } }
+    Mat-Guardar $DB_EVALUACIONES $todas $script:EvalCols
+    Write-Host "Evaluacion actualizada." -ForegroundColor Green
+    Pause
+}
+
+function Eliminar-EvaluacionKenjutsu {
+    $todas = @(Eval-Leer)
+    $e = Eval-Elegir "ELIMINAR EVALUACION" $todas
+    if (-not $e) { return }
+    Eval-Detalle $e
+    if ((Read-Host "Eliminar esta evaluacion? (S/N)") -ne "S") { return }
+    # Solo esta fila, aunque exista otra identica
+    Mat-Guardar $DB_EVALUACIONES @($todas | Where-Object { -not [object]::ReferenceEquals($_, $e) }) $script:EvalCols
+    Write-Host "Eliminada." -ForegroundColor Green
+    Pause
+}
+
+# ---------- reportes ----------
+function Exportar-ReporteEvaluacionesPdf {
+    Clear-Host
+    Write-Host "=== REPORTE DE EVALUACIONES ===" -ForegroundColor Cyan
+    $alumnos = @(Mat-Leer $DB_ALUMNOS)
+    $dojo = ""
+    if ((Read-Host "Filtrar por un dojo? (S/N, ENTER = todos)") -eq "S") {
+        $dojo = Seleccionar-Dojo
+        if (-not $dojo) { return }
+        $alumnos = @($alumnos | Where-Object { "$($_.Dojo)".Trim() -eq $dojo })
+    }
+    $anio = "$(Read-Host 'Anio (ENTER = todos)')".Trim()
+    $todas = @(Eval-Leer)
+    $bajas = @(Mat-Leer $DB_ALUMNOS_INFO | Where-Object { $_.Estado -eq "Inactivo" } | ForEach-Object { $_.ID })
+
+    $resumen = @(); $detalle = @(); $sin = @()
+    foreach ($a in @($alumnos | Sort-Object Dojo, Nombre)) {
+        $hist = @($todas | Where-Object { "$($_.IDAlumno)".Trim() -eq $a.ID })
+        $periodo = @($hist | Where-Object { -not $anio -or "$($_.Fecha)".StartsWith($anio) } | Sort-Object Fecha)
+        if ($periodo.Count -eq 0) {
+            if ($bajas -notcontains $a.ID) { $sin += [pscustomobject]@{ Alumno = $a.Nombre; Dojo = $a.Dojo; Kyu = $a.Kyu } }
+            continue
+        }
+        $resumen += [pscustomobject]@{ Alumno = $a.Nombre; Dojo = $a.Dojo; Kyu = $a.Kyu; Evaluaciones = $periodo.Count
+            Ultima = $periodo[-1].Fecha; SinEvaluarDeSuGrado = @(Eval-Pendientes $a $hist).Count }
+        foreach ($e in $periodo) {
+            $detalle += [pscustomobject]@{ Alumno = $a.Nombre; Fecha = $e.Fecha; Nivel = $e.Nivel; Asistencia = $e.Asistencia
+                Tecnicas = Eval-Nombres $e.Tecnica; Comentario = $e.Comentario }
+        }
+    }
+
+    Write-Host "Alumnos evaluados: $($resumen.Count)   Sin evaluacion: $($sin.Count)   Evaluaciones: $($detalle.Count)"
+    $resumen | Format-Table -AutoSize | Out-Host
+
+    $titulo = "Evaluaciones de Kenjutsu"
+    if ($dojo) { $titulo += " - $dojo" }
+    if ($anio) { $titulo += " - $anio" }
+    $html = "<html><head><meta charset='UTF-8'><style>body{font-family:Arial;font-size:10pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:4px}</style></head><body>"
+    $html += "<h2>HYOHO NITEN ICHI RYU CHILE</h2><h3>$([System.Net.WebUtility]::HtmlEncode($titulo))</h3>"
+    foreach ($bloque in @(@("Resumen por alumno", $resumen), @("Alumnos sin evaluacion", $sin), @("Detalle", $detalle))) {
+        $html += "<h3>$($bloque[0])</h3>"
+        if (@($bloque[1]).Count -eq 0) { $html += "<p>Sin registros.</p>" }
+        else { $html += (@($bloque[1]) | ConvertTo-Html -Fragment) -join "`n" }
+    }
+    $html += "</body></html>"
+
+    $dir = Join-Path $BASE "reportes-evaluaciones"
+    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
+    $ruta = Join-Path $dir ("evaluaciones_{0}" -f (Get-Date -Format "yyyy-MM-dd_HHmmss"))
+    Set-Content -LiteralPath "$ruta.html" -Value $html -Encoding UTF8
+    $final = "$ruta.html"
+    $word = $null
+    try {
+        $word = New-Object -ComObject Word.Application
+        $doc = $word.Documents.Open("$ruta.html")
+        $doc.SaveAs([ref][string]"$ruta.pdf", [ref]17)
+        $doc.Close()
+        $final = "$ruta.pdf"
+    } catch {
+        Write-Host "No se pudo usar Word: queda en HTML." -ForegroundColor Yellow
+    } finally {
+        if ($word) { $word.Quit() }
+    }
+    Write-Host "Reporte: $final" -ForegroundColor Green
+    Pause
+}
+
+function Ver-EvaluacionesKenjutsu {
+    while ($true) {
+        Clear-Host
+        Write-Host "=== PANEL DE EVALUACIONES - KENJUTSU ===" -ForegroundColor Cyan
+        Write-Host " 1. Ver evaluaciones"
+        Write-Host " 2. Registrar nueva evaluacion"
+        Write-Host " 3. Reporte general en PDF (por dojo / anio)"
+        Write-Host " 4. Editar evaluacion"
+        Write-Host " 5. Eliminar evaluacion"
+        Write-Host " 6. Reporte de un alumno en PDF"
+        Write-Host " 7. Ficha administrativa de un alumno en PDF"
+        Write-Host " 0. Volver"
+        switch (Read-Host "Seleccione opcion") {
+            "0" { return }
+            "1" { $e = Eval-Elegir "VER EVALUACIONES" @(Eval-Leer) -ConMatriz; if ($e) { Eval-Detalle $e; Pause } }
+            "2" { Eval-Registrar }
+            "3" { Exportar-ReporteEvaluacionesPdf }
+            "4" { Editar-EvaluacionKenjutsu }
+            "5" { Eliminar-EvaluacionKenjutsu }
+            "6" {
+                $id = "$(Read-Host 'ID del alumno')".Trim()
+                if ($id) { Niten_Dojo_ReporteAlumnoPdf -IDAlumno $id -CarpetaAlumno (Join-Path $BASE "reportes-evaluaciones"); Pause }
+            }
+            "7" {
+                $id = "$(Read-Host 'ID del alumno')".Trim()
+                if ($id) { Niten_Dojo_ReporteAlumnoAdminPdf -IDAlumno $id -CarpetaAlumno (Join-Path $BASE "reportes-evaluaciones"); Pause }
+            }
+        }
+    }
+}
+
+function Registrar-EvaluacionKenjutsu { Eval-Registrar }
+
+
+
+==================================================
+ARCHIVO: niten-examenes.ps1
+==================================================
+# niten-examenes.ps1 - Habilitacion para examen (cargar despues de niten-mejoras.ps1)
+
+# Los grados dan no tienen regla de kyu
+function Get-KyuNum($Texto) { if ("$Texto" -notmatch 'dan' -and "$Texto" -match '\d+') { [int]$Matches[0] } }
+
+# Reglas editables. Se crea una sola vez con los meses que ya traia el script.
+function Get-Requisitos {
+    $ruta = Join-Path $script:NitenDir 'requisitos_examen.csv'
+    if (-not (Test-Path $ruta)) {
+        $meses = [ordered]@{ 0 = 3; 7 = 4; 6 = 6; 5 = 6; 4 = 8; 3 = 8; 2 = 10; 1 = 12 }
+        $meses.GetEnumerator() | ForEach-Object {
+            [pscustomobject]@{ Kyu = $_.Key; MesesMinimos = $_.Value; AsistenciasMinimas = 4; DiasVentana = 30 }
+        } | Export-Csv $ruta -NoTypeInformation -Encoding UTF8
+    }
+    Import-Csv $ruta -Encoding UTF8
+}
+
+function Test-AlumnoHabilitadoExamen {
+    param([pscustomobject]$Alumno, [datetime]$FechaExamen = (Get-Date))
+    $id = "$($Alumno.ID)"
+    $dia = $FechaExamen.Date
+    $kyu = Get-KyuNum $Alumno.Kyu
+    $regla = Get-Requisitos | Where-Object { $null -ne $kyu -and [int]$_.Kyu -eq $kyu } | Select-Object -First 1
+    $faltan = @(); $revisar = @(); $desde = $null; $asis = 0
+
+    if (-not $regla) { $revisar += 'sin kyu o sin regla' }
+    else {
+        $desde = Get-Tabla 'alumnos_kyu_historial.csv' |
+            Where-Object { "$($_.AlumnoID)" -eq $id -and (Get-KyuNum $_.Kyu) -eq $kyu } |
+            ForEach-Object { ConvertTo-Fecha $_.Fecha } | Sort-Object | Select-Object -First 1
+        if (-not $desde) { $revisar += 'falta la fecha del kyu actual' }
+        elseif ($desde.AddMonths([int]$regla.MesesMinimos) -gt $dia) {
+            $faltan += "tiempo: puede desde $($desde.AddMonths([int]$regla.MesesMinimos).ToString('yyyy-MM-dd'))"
+        }
+        $ini = $dia.AddDays(-[int]$regla.DiasVentana)
+        $asis = @(Get-Tabla 'asistencias.csv' | Where-Object { "$($_.ID)" -eq $id } |
+            ForEach-Object { ConvertTo-Fecha $_.Fecha } | Where-Object { $_ -gt $ini -and $_ -le $dia } | Sort-Object -Unique).Count
+        if ($asis -lt [int]$regla.AsistenciasMinimas) { $faltan += "clases: $asis de $($regla.AsistenciasMinimas)" }
+    }
+    $pago = @(Get-Tabla 'pagos.csv' | Where-Object { "$($_.IDAlumno)" -eq $id -and $_.Tipo -eq 'Mensualidad' -and (Test-EnMes $_.Fecha (Get-Date)) }).Count
+    # Con beca de 100% no hay mensualidad que registrar
+    $libre = @(Get-Tabla 'becas_descuentos.csv' | Where-Object {
+        $fin = ConvertTo-Fecha $_.FechaFin
+        "$($_.IDAlumno)" -eq $id -and $_.Estado -in 'Activo','Vigente' -and
+        (ConvertTo-Monto $_.Porcentaje) -ge 100 -and (-not $fin -or $fin -ge (Get-Date).Date) }).Count
+    if (-not $pago -and -not $libre) { $faltan += 'mensualidad del mes' }
+    if (@(Get-Tabla 'examenes.csv' | Where-Object { "$($_.AlumnoID)" -eq $id -and $_.Estado -eq 'Pendiente' }).Count) { $faltan += 'tiene examen pendiente' }
+
+    $estado = if ($faltan.Count) { 'NO' } elseif ($revisar.Count) { 'REVISAR' } else { 'SI' }
+    [pscustomobject]@{
+        AlumnoID = $id; Nombre = $Alumno.Nombre; Kyu = $Alumno.Kyu; Desde = $(if ($desde) { $desde.ToString('yyyy-MM-dd') })
+        Clases = $asis; Estado = $estado; Detalle = (@($faltan) + @($revisar)) -join '; '; Habilitado = ($estado -eq 'SI')
+    }
+}
+
+function Set-FechaKyu($Alumno) {
+    $f = ConvertTo-Fecha (Read-Host "Fecha en que obtuvo '$($Alumno.Kyu)' (yyyy-MM-dd)")
+    if (-not $f -or $f -gt (Get-Date) -or $null -eq (Get-KyuNum $Alumno.Kyu)) { Write-Host "Fecha o kyu invalido." -ForegroundColor Yellow; Pause; return }
+    $ruta = Join-Path $script:NitenDir 'alumnos_kyu_historial.csv'
+    $hist = @(Get-Tabla 'alumnos_kyu_historial.csv')
+    $max = 0
+    foreach ($h in $hist) { if ([int]$h.ID -gt $max) { $max = [int]$h.ID } }
+    # Reemplaza la fecha anterior de ese mismo kyu
+    $resto = @($hist | Where-Object { -not ("$($_.AlumnoID)" -eq "$($Alumno.ID)" -and (Get-KyuNum $_.Kyu) -eq (Get-KyuNum $Alumno.Kyu)) })
+    $nuevo = [pscustomobject]@{ ID = $max + 1; AlumnoID = $Alumno.ID; Fecha = $f.ToString('yyyy-MM-dd'); Kyu = $Alumno.Kyu; Dojo = $Alumno.Dojo; Observaciones = 'Fecha ingresada en habilitacion' }
+    if (Test-Path $ruta) { Copy-Item $ruta "$ruta.bak" -Force }
+    @($resto) + $nuevo | Export-Csv $ruta -NoTypeInformation -Encoding UTF8
+}
+
+function Mostrar-AlumnosHabilitados {
+    Clear-Host
+    $d = @(Get-Tabla 'dojos.csv')
+    foreach ($x in $d) { Write-Host " $($x.ID). $($x.Nombre)" }
+    $sel = "$(Read-Host 'ID de dojo (ENTER = volver)')".Trim()
+    $dojo = ($d | Where-Object { "$($_.ID)" -eq $sel } | Select-Object -First 1).Nombre
+    if (-not $dojo) { return }
+
+    while ($true) {
+        Clear-Host
+        Write-Host "=== HABILITACION PARA EXAMEN: $dojo ===" -ForegroundColor Cyan
+        $al = @(Get-AlumnosActivos | Where-Object { "$($_.Dojo)".Trim() -eq $dojo.Trim() } | Sort-Object Nombre)
+        if (-not $al.Count) { Write-Host "No hay alumnos activos."; Pause; return }
+        $res = @($al | ForEach-Object { Test-AlumnoHabilitadoExamen -Alumno $_ })
+        $res | Format-Table AlumnoID, Nombre, Kyu, Desde, Clases, Estado, Detalle -Wrap | Out-Host
+        Write-Host "Habilitados: $(@($res | Where-Object Habilitado).Count) de $($res.Count). Reglas en requisitos_examen.csv"
+        $id = "$(Read-Host 'ID para fijar la fecha de su kyu (ENTER = volver)')".Trim()
+        if (-not $id) { return }
+        $a = $al | Where-Object { "$($_.ID)" -eq $id } | Select-Object -First 1
+        if ($a) { Set-FechaKyu $a }
+    }
+}
+
+
+
+==================================================
+ARCHIVO: niten-finanzas.ps1
+==================================================
+# niten-finanzas.ps1 - Registro de gastos y balance (cargar despues de niten-mejoras.ps1)
+
+function Registrar-Gasto {
+    Clear-Host
+    Write-Host "=== REGISTRAR GASTO ===" -ForegroundColor Cyan
+    $dojo = Seleccionar-Dojo
+    if (-not $dojo) { return }
+    $txt = "$(Read-Host 'Fecha yyyy-MM-dd (ENTER = hoy)')".Trim()
+    $dia = if ($txt) { ConvertTo-Fecha $txt } else { Get-Date }
+    if (-not $dia) { Write-Host "Fecha invalida." -ForegroundColor Yellow; Pause; return }
+    $monto = ConvertTo-Monto (Read-Host 'Monto')
+    if ($monto -le 0) { Write-Host "Monto invalido." -ForegroundColor Yellow; Pause; return }
+    $concepto = "$(Read-Host 'Concepto (Arriendo, Luz, Materiales...)')".Trim()
+    if (-not $concepto) { Write-Host "Concepto obligatorio."; Pause; return }
+    $detalle = "$(Read-Host 'Detalle (opcional)')".Trim()
+    if ((Read-Host "$(Format-Pesos $monto) en $concepto, $dojo. Guardar? (S/N)") -ne 'S') { return }
+
+    if (Test-Path $DB_GASTOS) { Copy-Item $DB_GASTOS "$DB_GASTOS.bak" -Force }
+    # Export-Csv pone comillas: las comas del detalle ya no rompen el archivo
+    [pscustomobject]@{ Fecha = $dia.ToString('yyyy-MM-dd'); Monto = $monto; Concepto = $concepto; Dojo = $dojo; Detalle = $detalle } |
+        Export-Csv $DB_GASTOS -NoTypeInformation -Encoding UTF8 -Append
+    Write-Host "Gasto registrado." -ForegroundColor Green
+    Pause
+}
+
+function Get-BalanceAnual([int]$Anio) {
+    $nombres = 'Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'
+    for ($m = 1; $m -le 12; $m++) {
+        $r = @(Get-ResumenDojos (Get-Date -Year $Anio -Month $m -Day 1))
+        $ing = [decimal]0; $gas = [decimal]0; $ins = [decimal]0
+        foreach ($d in $r) { $ing += $d.Ingresos; $gas += $d.Gastos; $ins += $d.Instructores }
+        [pscustomobject]@{ Mes = $nombres[$m - 1]; Ingresos = $ing; Gastos = $gas; Instructores = $ins; Saldo = $ing - $gas - $ins }
+    }
+}
+
+function Get-Desglose([datetime]$Mes) {
+    $filas = @()
+    foreach ($p in @(Get-Tabla 'pagos.csv' | Where-Object { Test-EnMes $_.Fecha $Mes })) {
+        $filas += [pscustomobject]@{ Clase = 'Ingreso'; Concepto = $p.Tipo; Valor = ConvertTo-Monto $p.Monto }
+    }
+    foreach ($s in @(Get-Tabla 'seminario_inscritos.csv' | Where-Object { $_.EstadoPago -eq 'Pagado' -and (Test-EnMes $_.FechaPago $Mes) })) {
+        $filas += [pscustomobject]@{ Clase = 'Ingreso'; Concepto = 'Seminario (inscripcion)'; Valor = ConvertTo-Monto $s.MontoPagado }
+    }
+    foreach ($g in @(Get-Tabla 'gastos.csv' | Where-Object { Test-EnMes $_.Fecha $Mes })) {
+        $filas += [pscustomobject]@{ Clase = 'Gasto'; Concepto = $g.Concepto; Valor = ConvertTo-Monto $g.Monto }
+    }
+    foreach ($i in @(Get-Tabla 'pagos_instructor.csv' | Where-Object { Test-EnMes $_.FechaPago $Mes })) {
+        $filas += [pscustomobject]@{ Clase = 'Gasto'; Concepto = 'Instructores'; Valor = ConvertTo-Monto $i.Monto }
+    }
+    $filas | Group-Object Clase, Concepto | ForEach-Object {
+        $t = [decimal]0
+        foreach ($f in $_.Group) { $t += $f.Valor }
+        [pscustomobject]@{ Clase = $_.Group[0].Clase; Concepto = $_.Group[0].Concepto; Cantidad = $_.Count; Total = $t }
+    } | Sort-Object Clase, @{e='Total';Descending=$true}
+}
+
+function Show-Pesos($Filas, [string[]]$Columnas) {
+    $Filas | ForEach-Object { $o = $_ | Select-Object *; foreach ($c in $Columnas) { $o.$c = Format-Pesos $o.$c }; $o } |
+        Format-Table -AutoSize | Out-Host
+}
+
+function Menu-Balance {
+    $mes = Get-Date
+    while ($true) {
+        Clear-Host
+        Write-Host "=== BALANCE ($($mes.ToString('MM/yyyy'))) ===" -ForegroundColor Cyan
+        Write-Host "1. Mes por dojo`n2. Mes por concepto`n3. Ano completo`n4. Exportar a HTML`n5. Vistas anteriores (sin seminarios ni instructores)`nM. Cambiar mes`n0. Volver"
+        switch ("$(Read-Host 'Opcion')".Trim()) {
+            '1' { Show-Pesos (Get-ResumenDojos $mes | Select-Object Dojo, Ingresos, Gastos, Instructores, Balance) 'Ingresos','Gastos','Instructores','Balance' }
+            '2' { $d = @(Get-Desglose $mes); if ($d.Count) { Show-Pesos $d 'Total' } else { Write-Host "Sin movimientos." } }
+            '3' { Show-Pesos (Get-BalanceAnual $mes.Year) 'Ingresos','Gastos','Instructores','Saldo' }
+            '4' { $dir = Join-Path $script:NitenDir 'Reportes'
+                  if (-not (Test-Path $dir)) { New-Item -ItemType Directory $dir | Out-Null }
+                  $ruta = Join-Path $dir "balance_$($mes.ToString('yyyy-MM')).html"
+                  $css = 'body{font-family:sans-serif}table{border-collapse:collapse}th,td{border:1px solid #999;padding:4px 8px}td.n{text-align:right}'
+                  "<!doctype html><meta charset=utf-8><style>$css</style><h1>Balance $($mes.ToString('MM/yyyy'))</h1><h2>Por concepto</h2>" +
+                      (ConvertTo-TablaHtml (Get-Desglose $mes) 'Sin movimientos.') + "<h2>Ano $($mes.Year)</h2>" +
+                      (ConvertTo-TablaHtml (Get-BalanceAnual $mes.Year) 'Sin datos.') | Set-Content $ruta -Encoding UTF8
+                  Write-Host $ruta; Invoke-Item $ruta }
+            '5' { Balance-Dojo; continue }
+            'm' { $f = ConvertTo-Fecha "$(Read-Host 'Mes (yyyy-MM)')-01"; if ($f) { $mes = $f }; continue }
+            '0' { return }
+            default { continue }
+        }
+        Read-Host 'ENTER para continuar' | Out-Null
+    }
+}
+
+
+
+==================================================
+ARCHIVO: niten-instructores.ps1
+==================================================
+# niten-instructores.ps1 - Horarios y pagos (cargar despues de niten-mejoras.ps1)
+
+# Devuelve 0 (domingo) a 6 (sabado); acepta tildes y mayusculas
+function Get-NumeroDia($Texto) {
+    $t = ("$Texto".Trim().ToLower().Normalize('FormD')) -replace '\p{Mn}', ''
+    $i = [array]::IndexOf([string[]]@('domingo','lunes','martes','miercoles','jueves','viernes','sabado'), $t)
+    if ($i -ge 0) { $i }
+}
+
+function Get-Horas($Inicio, $Fin) {
+    $a = [timespan]::Zero; $b = [timespan]::Zero
+    if ([timespan]::TryParse("$Inicio", [ref]$a) -and [timespan]::TryParse("$Fin", [ref]$b) -and $b -gt $a) {
+        [decimal]($b - $a).TotalHours
+    } else { [decimal]0 }
+}
+
+# Estimado = horas del turno x valor hora x veces que cae ese dia en el mes
+function Get-EstimadoTurno($Turno, $Instructor, [datetime]$Mes) {
+    $dia = Get-NumeroDia $Turno.Dia
+    if ($null -eq $dia) { return [decimal]0 }
+    $veces = 0
+    for ($d = 1; $d -le [datetime]::DaysInMonth($Mes.Year, $Mes.Month); $d++) {
+        if ([int](Get-Date -Year $Mes.Year -Month $Mes.Month -Day $d).DayOfWeek -eq $dia) { $veces++ }
+    }
+    [math]::Round((Get-Horas $Turno.HoraInicio $Turno.HoraFin) * (ConvertTo-Monto $Instructor.ValorHora) * $veces)
+}
+
+function Test-PagoDelPeriodo($Pago, $Turno, [datetime]$Mes) {
+    if ("$($Pago.InstructorID)" -ne "$($Turno.InstructorID)" -or $Pago.Dojo -ne $Turno.Dojo -or
+        $Pago.Dia -ne $Turno.Dia -or $Pago.HoraInicio -ne $Turno.HoraInicio) { return $false }
+    if ("$($Pago.Observaciones)" -match 'Periodo (\d{4}-\d{2})') { return $Matches[1] -eq $Mes.ToString('yyyy-MM') }
+    Test-EnMes $Pago.FechaPago $Mes
+}
+
+function Select-Mes {
+    $t = "$(Read-Host 'Mes que se paga yyyy-MM (ENTER = actual)')".Trim()
+    if (-not $t) { return Get-Date }
+    ConvertTo-Fecha "$t-01"
+}
+
+function Registrar-PagoInstructor {
+    Clear-Host
+    Write-Host "=== PAGO A INSTRUCTOR ===" -ForegroundColor Cyan
+    $inst = @(Get-Tabla 'instructores.csv')
+    $dojo = Seleccionar-Dojo
+    if (-not $dojo) { return }
+    $turnos = @(Get-Tabla 'instructor_dojo.csv' | Where-Object { $_.Dojo -eq $dojo })
+    if (-not $turnos.Count) { Write-Host "No hay horarios en $dojo."; Pause; return }
+    foreach ($t in $turnos) {
+        $n = ($inst | Where-Object { "$($_.ID)" -eq "$($t.InstructorID)" } | Select-Object -First 1).Nombre
+        Write-Host (" {0,3}. {1,-25} {2} {3}-{4}" -f $t.ID, $n, $t.Dia, $t.HoraInicio, $t.HoraFin)
+    }
+    $sel = "$(Read-Host 'ID del horario (ENTER = cancelar)')".Trim()
+    $turno = $turnos | Where-Object { "$($_.ID)" -eq $sel } | Select-Object -First 1
+    if (-not $turno) { return }
+    $i = $inst | Where-Object { "$($_.ID)" -eq "$($turno.InstructorID)" } | Select-Object -First 1
+    if (-not $i -or $i.Estado -ne 'Activo') { Write-Host "El instructor no existe o no esta Activo." -ForegroundColor Yellow; Pause; return }
+    $mes = Select-Mes
+    if (-not $mes) { Write-Host "Mes invalido."; Pause; return }
+
+    $pagos = @(Get-Tabla 'pagos_instructor.csv')
+    if (@($pagos | Where-Object { Test-PagoDelPeriodo $_ $turno $mes }).Count -and
+        (Read-Host "Este horario YA tiene un pago para $($mes.ToString('MM/yyyy')). Registrar otro? (S/N)") -ne 'S') { return }
+
+    $estimado = Get-EstimadoTurno $turno $i $mes
+    Write-Host "Estimado segun horario y valor hora: $(Format-Pesos $estimado)"
+    $txt = "$(Read-Host 'Monto a pagar (ENTER = usar el estimado)')".Trim()
+    $monto = if ($txt) { ConvertTo-Monto $txt } else { $estimado }
+    if ($monto -le 0) { Write-Host "Monto invalido." -ForegroundColor Yellow; Pause; return }
+    $obs = "$(Read-Host 'Observaciones (opcional)')".Trim()
+    if ((Read-Host "Pagar $(Format-Pesos $monto) a $($i.Nombre)? (S/N)") -ne 'S') { return }
+
+    $max = 0
+    foreach ($p in $pagos) { if ([int]$p.ID -gt $max) { $max = [int]$p.ID } }
+    $hoy = (Get-Date).ToString('yyyy-MM-dd')
+    if (Test-Path $DB_PAGOS_INSTRUCTOR) { Copy-Item $DB_PAGOS_INSTRUCTOR "$DB_PAGOS_INSTRUCTOR.bak" -Force }
+    $nuevo = [pscustomobject]@{
+        ID = $max + 1; FechaPago = $hoy; InstructorID = $i.ID; Instructor = $i.Nombre; Dojo = $dojo
+        Dia = $turno.Dia; HoraInicio = $turno.HoraInicio; HoraFin = $turno.HoraFin; Monto = $monto
+        Observaciones = "$obs [Periodo $($mes.ToString('yyyy-MM'))]".Trim()
+    }
+    if ($pagos.Count) { $nuevo | Export-Csv $DB_PAGOS_INSTRUCTOR -NoTypeInformation -Encoding UTF8 -Append }
+    else { $nuevo | Export-Csv $DB_PAGOS_INSTRUCTOR -NoTypeInformation -Encoding UTF8 }
+    Write-Host "Pago guardado." -ForegroundColor Green
+
+    if ((Read-Host 'Generar comprobante PDF? (S/N)') -eq 'S') {
+        try {
+            $r = Generar-ComprobantePDF -Nombre $i.Nombre -ID $i.ID -Dojo $dojo -MontoBase $monto -Descuento 0 `
+                -Concepto "Honorarios $($mes.ToString('yyyy-MM'))" -Rol 'Instructor' -Tipo 'Honorarios'
+            Write-Host "Comprobante: $($r.Ruta)"
+        } catch { Write-Host "El pago quedo guardado, pero fallo el PDF: $($_.Exception.Message)" -ForegroundColor Yellow }
+    }
+    Pause
+}
+
+function Asignar-InstructorDojo {
+    Clear-Host
+    Write-Host "=== ASIGNAR HORARIO ===" -ForegroundColor Cyan
+    $inst = @(Get-Tabla 'instructores.csv' | Where-Object Estado -eq 'Activo')
+    if (-not $inst.Count) { Write-Host "No hay instructores activos."; Pause; return }
+    foreach ($x in $inst) { Write-Host " $($x.ID). $($x.Nombre)" }
+    $sel = "$(Read-Host 'ID de instructor (ENTER = cancelar)')".Trim()
+    $i = $inst | Where-Object { "$($_.ID)" -eq $sel } | Select-Object -First 1
+    if (-not $i) { return }
+    $dojo = Seleccionar-Dojo
+    if (-not $dojo) { return }
+    $dia = Get-NumeroDia (Read-Host 'Dia (Lunes, Martes...)')
+    $ini = "$(Read-Host 'Hora inicio (19:00)')".Trim()
+    $fin = "$(Read-Host 'Hora fin (20:30)')".Trim()
+    if ($null -eq $dia -or (Get-Horas $ini $fin) -le 0) { Write-Host "Dia u horario invalido." -ForegroundColor Yellow; Pause; return }
+    $nombreDia = ('Domingo','Lunes','Martes','Miercoles','Jueves','Viernes','Sabado')[$dia]
+
+    $turnos = @(Get-Tabla 'instructor_dojo.csv')
+    $choque = $turnos | Where-Object {
+        "$($_.InstructorID)" -eq "$($i.ID)" -and (Get-NumeroDia $_.Dia) -eq $dia -and
+        [timespan]$ini -lt [timespan]$_.HoraFin -and [timespan]$fin -gt [timespan]$_.HoraInicio
+    } | Select-Object -First 1
+    if ($choque) { Write-Host "Choca con $($choque.Dojo) $($choque.HoraInicio)-$($choque.HoraFin)." -ForegroundColor Yellow; Pause; return }
+
+    $max = 0
+    foreach ($t in $turnos) { if ([int]$t.ID -gt $max) { $max = [int]$t.ID } }
+    $nuevo = [pscustomobject]@{ ID = $max + 1; InstructorID = $i.ID; Dojo = $dojo; Dia = $nombreDia; HoraInicio = $ini; HoraFin = $fin }
+    if ($turnos.Count) { $nuevo | Export-Csv $DB_INST_DOJO -NoTypeInformation -Encoding UTF8 -Append }
+    else { $nuevo | Export-Csv $DB_INST_DOJO -NoTypeInformation -Encoding UTF8 }
+    Write-Host "Horario asignado." -ForegroundColor Green
+    Pause
+}
+
+function Get-CuadroInstructores([datetime]$Mes) {
+    $turnos = @(Get-Tabla 'instructor_dojo.csv')
+    $pagos = @(Get-Tabla 'pagos_instructor.csv')
+    foreach ($i in @(Get-Tabla 'instructores.csv' | Where-Object Estado -eq 'Activo')) {
+        $est = [decimal]0; $pag = [decimal]0
+        foreach ($t in @($turnos | Where-Object { "$($_.InstructorID)" -eq "$($i.ID)" })) {
+            $est += Get-EstimadoTurno $t $i $Mes
+            foreach ($p in @($pagos | Where-Object { Test-PagoDelPeriodo $_ $t $Mes })) { $pag += ConvertTo-Monto $p.Monto }
+        }
+        [pscustomobject]@{ Instructor = $i.Nombre; Estimado = $est; Pagado = $pag; Diferencia = $est - $pag }
+    }
+}
+
+function Show-CuadroInstructores {
+    $mes = Select-Mes
+    if (-not $mes) { return }
+    Clear-Host
+    Write-Host "=== INSTRUCTORES $($mes.ToString('MM/yyyy')) ===" -ForegroundColor Cyan
+    Get-CuadroInstructores $mes | ForEach-Object { foreach ($c in 'Estimado','Pagado','Diferencia') { $_.$c = Format-Pesos $_.$c }; $_ } |
+        Format-Table -AutoSize | Out-Host
+    Pause
+}
+
+
+
+==================================================
+ARCHIVO: niten-materiales.ps1
+==================================================
+# niten-materiales.ps1 : inventario, prestamos, devoluciones y mantenimiento.
+# Cargar despues de los demas niten-*.ps1 (reemplaza las funciones originales).
+
+$script:MatCols   = @("ID","Nombre","Detalle","Precio","FechaCompra","Estado")
+$script:AsigCols  = @("ID","MaterialID","TipoAsignacion","Dojo","AlumnoID","AlumnoNombre","FechaEntrega","Estado","FechaDevolucion")
+$script:ClaseCols = @("ID","Fecha","Dojo","Responsable","Duracion","Contenido","Observaciones")
+$script:UsoCols   = @("ID","ClaseMantenimientoID","MaterialID","MaterialExterno","Cantidad","DetalleUso")
+$script:PartCols  = @("ID","ClaseMantenimientoID","AlumnoID","Alumno","Participo")
+
+# ---------- utilidades ----------
+# Corrige Pause: el ENTER no debe salir como resultado de la funcion que la llama
+function Pause { Write-Host ""; $null = Read-Host "Presione ENTER para continuar" }
+
+function Mat-Leer($Ruta) {
+    if (-not (Test-Path -LiteralPath $Ruta)) { return }
+    Import-Csv -LiteralPath $Ruta -Encoding UTF8
+}
+
+# Guarda con respaldo .bak, conserva columnas extra y nunca deja el archivo sin encabezado
+function Mat-Guardar($Ruta, $Filas, $Columnas) {
+    $filas = @($Filas | Where-Object { $_ })
+    if (Test-Path -LiteralPath $Ruta) { Copy-Item -LiteralPath $Ruta -Destination "$Ruta.bak" -Force }
+    $cols = @($Columnas)
+    foreach ($f in $filas) {
+        foreach ($p in $f.PSObject.Properties.Name) { if ($cols -notcontains $p) { $cols += $p } }
+    }
+    if ($filas.Count -eq 0) {
+        Set-Content -LiteralPath $Ruta -Value ($cols -join ",") -Encoding UTF8
+    } else {
+        $filas | Select-Object -Property $cols | Export-Csv -LiteralPath $Ruta -NoTypeInformation -Encoding UTF8
+    }
+}
+
+function Mat-SiguienteID($Filas) {
+    $max = 0
+    foreach ($f in @($Filas)) {
+        $n = 0
+        if ([int]::TryParse("$($f.ID)", [ref]$n) -and $n -gt $max) { $max = $n }
+    }
+    return $max + 1
+}
+
+# "15000", "15.000" y "$ 15.000" valen 15000. Devuelve $null si no es un numero.
+function Mat-Numero($Texto) {
+    $t = "$Texto" -replace '[\$\s]', ''
+    if ($t -match '^\d{1,3}(\.\d{3})+(,\d+)?$') { $t = $t -replace '\.', '' }
+    $t = $t -replace ',', '.'
+    if ($t -notmatch '^\d+(\.\d+)?$') { return $null }
+    return [decimal]::Parse($t, [System.Globalization.CultureInfo]::InvariantCulture)
+}
+
+# Devuelve la fecha valida, o $null si se escribe 0
+function Mat-PedirFecha($Mensaje, $Defecto) {
+    while ($true) {
+        $t = "$(Read-Host "$Mensaje (yyyy-MM-dd, ENTER = $Defecto, 0 = cancelar)")".Trim()
+        if ($t -eq "0") { return $null }
+        if (-not $t) { return $Defecto }
+        $f = [datetime]::MinValue
+        if ([datetime]::TryParseExact($t, "yyyy-MM-dd", [System.Globalization.CultureInfo]::InvariantCulture, "None", [ref]$f)) { return $t }
+        Write-Host "Fecha no valida." -ForegroundColor Yellow
+    }
+}
+
+function Mat-Activa($A) { return ("$($A.Estado)".Trim() -in @("Prestado","Activo")) }
+
+function Mat-Tipo($A) {
+    if ("$($A.TipoAsignacion)".Trim()) { return "$($A.TipoAsignacion)".Trim() }
+    if ("$($A.AlumnoID)".Trim()) { return "Alumno" }
+    return "Dojo"
+}
+
+# Inventario con el estado real segun los prestamos abiertos
+function Mat-Inventario {
+    $activas = @{}
+    foreach ($a in @(Mat-Leer $DB_ASIGMATERIAL)) { if (Mat-Activa $a) { $activas["$($a.MaterialID)"] = $a } }
+    foreach ($m in @(Mat-Leer $DB_MATERIALES)) {
+        $a = $activas["$($m.ID)"]
+        $estado = "$($m.Estado)".Trim()
+        if ($a) { $estado = "Asignado" }
+        elseif ($estado -eq "Asignado") { $estado = "Revisar" }
+        elseif (-not $estado) { $estado = "Disponible" }
+        $precio = Mat-Numero $m.Precio
+        if ($null -eq $precio) { $precio = 0 }
+        $en = ""
+        if ($a) { if ((Mat-Tipo $a) -eq "Alumno") { $en = "$($a.AlumnoNombre) ($($a.Dojo))" } else { $en = "Dojo $($a.Dojo)" } }
+        [pscustomobject]@{
+            ID = $m.ID; Nombre = $m.Nombre; Detalle = $m.Detalle; Precio = $precio
+            FechaCompra = $m.FechaCompra; Estado = $estado; EnPoderDe = $en
+        }
+    }
+}
+
+function Mat-Tabla($Filas) {
+    @($Filas) | Sort-Object Nombre, ID |
+        Format-Table ID, Nombre, Detalle, @{N="Precio";E={ Fmt-Num -Valor ([double]$_.Precio) }}, FechaCompra, Estado, EnPoderDe -AutoSize |
+        Out-Host
+}
+
+function Init-MaterialesCsv {
+    if (-not (Test-Path -LiteralPath $DB_MATERIALES)) { Mat-Guardar $DB_MATERIALES @() $script:MatCols }
+}
+function Init-AsignacionesCsv {
+    if (-not (Test-Path -LiteralPath $DB_ASIGMATERIAL)) { Mat-Guardar $DB_ASIGMATERIAL @() $script:AsigCols }
+}
+
+# ---------- inventario ----------
+function Listar-Materiales {
+    Clear-Host
+    Write-Host "=== INVENTARIO ===" -ForegroundColor Cyan
+    $inv = @(Mat-Inventario)
+    if ($inv.Count -eq 0) { Write-Host "No hay materiales."; Pause; return }
+    $texto = "$(Read-Host 'Buscar (nombre, detalle, dojo o alumno; ENTER = todo)')".Trim()
+    if ($texto) {
+        $patron = [regex]::Escape($texto)
+        $inv = @($inv | Where-Object { "$($_.Nombre) $($_.Detalle) $($_.EnPoderDe)" -match $patron })
+    }
+    if ($inv.Count -eq 0) { Write-Host "Sin resultados." } else { Mat-Tabla $inv }
+    Pause
+}
+
+function Agregar-Material {
+    Clear-Host
+    Write-Host "=== AGREGAR MATERIAL ===" -ForegroundColor Cyan
+    $nombre = "$(Read-Host 'Nombre (bokuto, hakama, etc.; ENTER = cancelar)')".Trim()
+    if (-not $nombre) { return }
+    $detalle = Read-Host "Detalle (talla, material, largo)"
+    $precio = Mat-Numero (Read-Host "Precio de compra por unidad")
+    if ($null -eq $precio) { Write-Host "Precio no valido." -ForegroundColor Yellow; Pause; return }
+    $cant = "$(Read-Host 'Cantidad de unidades iguales (ENTER = 1)')".Trim()
+    if (-not $cant) { $cant = "1" }
+    if ($cant -notmatch '^\d{1,2}$' -or [int]$cant -lt 1) { Write-Host "Cantidad no valida (1 a 99)." -ForegroundColor Yellow; Pause; return }
+    $fecha = Mat-PedirFecha "Fecha de compra" (Get-Date -Format "yyyy-MM-dd")
+    if (-not $fecha) { return }
+
+    $filas = @(Mat-Leer $DB_MATERIALES)
+    $id = Mat-SiguienteID (@($filas) + @(Mat-Leer $DB_ASIGMATERIAL | ForEach-Object { [pscustomobject]@{ ID = $_.MaterialID } }))
+    for ($i = 0; $i -lt [int]$cant; $i++) {
+        $filas += [pscustomobject]@{ ID = $id + $i; Nombre = $nombre; Detalle = $detalle; Precio = $precio; FechaCompra = $fecha; Estado = "Disponible" }
+    }
+    Mat-Guardar $DB_MATERIALES $filas $script:MatCols
+    Write-Host "$cant unidad(es) agregada(s) desde el ID $id." -ForegroundColor Green
+    Pause
+}
+
+function Editar-Material {
+    Clear-Host
+    Write-Host "=== EDITAR MATERIAL ===" -ForegroundColor Cyan
+    Mat-Tabla (Mat-Inventario)
+    $id = "$(Read-Host 'ID a editar (ENTER = cancelar)')".Trim()
+    if (-not $id) { return }
+    $filas = @(Mat-Leer $DB_MATERIALES)
+    $m = $filas | Where-Object { $_.ID -eq $id } | Select-Object -First 1
+    if (-not $m) { Write-Host "ID no valido."; Pause; return }
+
+    foreach ($campo in @("Nombre","Detalle")) {
+        $v = "$(Read-Host "$campo [$($m.$campo)]")".Trim()
+        if ($v) { $m.$campo = $v }
+    }
+    $v = "$(Read-Host "Precio [$($m.Precio)]")".Trim()
+    if ($v) {
+        $n = Mat-Numero $v
+        if ($null -eq $n) { Write-Host "Precio no valido, se mantiene." -ForegroundColor Yellow } else { $m.Precio = $n }
+    }
+    $f = Mat-PedirFecha "Fecha de compra" "$($m.FechaCompra)"
+    if ($null -ne $f) { $m.FechaCompra = $f }
+
+    $prestado = @(Mat-Leer $DB_ASIGMATERIAL | Where-Object { $_.MaterialID -eq $id -and (Mat-Activa $_) })
+    if ($prestado.Count -gt 0) {
+        Write-Host "Esta prestado: el estado cambia al registrar la devolucion."
+    } else {
+        $op = Read-Host "Estado [$($m.Estado)]  1=Disponible 2=En reparacion 3=De baja (ENTER = mantener)"
+        switch ($op) { "1" { $m.Estado = "Disponible" } "2" { $m.Estado = "En reparacion" } "3" { $m.Estado = "De baja" } }
+    }
+    Mat-Guardar $DB_MATERIALES $filas $script:MatCols
+    Write-Host "Material actualizado." -ForegroundColor Green
+    Pause
+}
+
+function Eliminar-Material {
+    Clear-Host
+    Write-Host "=== ELIMINAR MATERIAL ===" -ForegroundColor Cyan
+    Mat-Tabla (Mat-Inventario)
+    $id = "$(Read-Host 'ID a eliminar (ENTER = cancelar)')".Trim()
+    if (-not $id) { return }
+    $filas = @(Mat-Leer $DB_MATERIALES)
+    $m = $filas | Where-Object { $_.ID -eq $id } | Select-Object -First 1
+    if (-not $m) { Write-Host "ID no valido."; Pause; return }
+
+    $hist = @(Mat-Leer $DB_ASIGMATERIAL | Where-Object { $_.MaterialID -eq $id })
+    if (@($hist | Where-Object { Mat-Activa $_ }).Count -gt 0) {
+        Write-Host "Esta prestado. Registre primero la devolucion." -ForegroundColor Yellow; Pause; return
+    }
+    $usos = @(Mat-Leer $DB_MAT_MANT_USADOS | Where-Object { $_.MaterialID -eq $id })
+    if ($hist.Count -gt 0 -or $usos.Count -gt 0) {
+        Write-Host "Tiene historial: se marcara 'De baja' en vez de borrarlo."
+        if ((Read-Host "Confirmar? (S/N)") -ne "S") { return }
+        $m.Estado = "De baja"
+    } else {
+        if ((Read-Host "Eliminar $($m.Nombre) (ID $id)? (S/N)") -ne "S") { return }
+        $filas = @($filas | Where-Object { $_.ID -ne $id })
+    }
+    Mat-Guardar $DB_MATERIALES $filas $script:MatCols
+    Write-Host "Listo." -ForegroundColor Green
+    Pause
+}
+
+# ---------- prestamos y devoluciones ----------
+function Asignar-Material {
+    param([ValidateSet("Dojo","Alumno")][string]$Tipo)
+
+    Clear-Host
+    Write-Host "=== PRESTAR A $($Tipo.ToUpper()) ===" -ForegroundColor Cyan
+    $disp = @(Mat-Inventario | Where-Object { $_.Estado -eq "Disponible" })
+    if ($disp.Count -eq 0) { Write-Host "No hay materiales disponibles."; Pause; return }
+    Mat-Tabla $disp
+    $ids = @("$(Read-Host 'ID(s) a prestar, separados por coma (ENTER = cancelar)')" -split ',' |
+        ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
+    if ($ids.Count -eq 0) { return }
+    $malos = @($ids | Where-Object { @($disp.ID) -notcontains $_ })
+    if ($malos.Count -gt 0) { Write-Host "No disponibles: $($malos -join ', ')" -ForegroundColor Yellow; Pause; return }
+
+    $alumnoID = ""; $alumnoNombre = ""
+    if ($Tipo -eq "Dojo") {
+        $dojo = Seleccionar-Dojo
+        if (-not $dojo) { return }
+    } else {
+        $al = Seleccionar-AlumnoPorDojo
+        if (-not $al) { return }
+        $alumnoID = $al.ID; $alumnoNombre = $al.Nombre; $dojo = $al.Dojo
+    }
+    $fecha = Mat-PedirFecha "Fecha de entrega" (Get-Date -Format "yyyy-MM-dd")
+    if (-not $fecha) { return }
+
+    $asig = @(Mat-Leer $DB_ASIGMATERIAL)
+    $mat  = @(Mat-Leer $DB_MATERIALES)
+    foreach ($id in $ids) {
+        $asig += [pscustomobject]@{
+            ID = (Mat-SiguienteID $asig); MaterialID = $id; TipoAsignacion = $Tipo; Dojo = $dojo
+            AlumnoID = $alumnoID; AlumnoNombre = $alumnoNombre; FechaEntrega = $fecha; Estado = "Prestado"; FechaDevolucion = ""
+        }
+        foreach ($m in $mat) { if ($m.ID -eq $id) { $m.Estado = "Asignado" } }
+    }
+    Mat-Guardar $DB_ASIGMATERIAL $asig $script:AsigCols
+    Mat-Guardar $DB_MATERIALES $mat $script:MatCols
+    Write-Host "Prestamo registrado ($($ids.Count))." -ForegroundColor Green
+    Pause
+}
+
+function Devolver-Material {
+    param([ValidateSet("Dojo","Alumno")][string]$Tipo)
+
+    Clear-Host
+    Write-Host "=== DEVOLUCION DE $($Tipo.ToUpper()) ===" -ForegroundColor Cyan
+    $asig = @(Mat-Leer $DB_ASIGMATERIAL)
+    $mat  = @(Mat-Leer $DB_MATERIALES)
+    $activas = @($asig | Where-Object { (Mat-Activa $_) -and (Mat-Tipo $_) -eq $Tipo })
+    if ($activas.Count -eq 0) { Write-Host "No hay prestamos abiertos."; Pause; return }
+
+    $activas | ForEach-Object {
+        $a = $_
+        $m = $mat | Where-Object { $_.ID -eq $a.MaterialID } | Select-Object -First 1
+        [pscustomobject]@{ Prestamo = $a.ID; Material = $m.Nombre; Detalle = $m.Detalle; Dojo = $a.Dojo; Alumno = $a.AlumnoNombre; Entrega = $a.FechaEntrega }
+    } | Format-Table -AutoSize | Out-Host
+
+    $ids = @("$(Read-Host 'Numero(s) de Prestamo que se devuelven, separados por coma (ENTER = cancelar)')" -split ',' |
+        ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
+    if ($ids.Count -eq 0) { return }
+    $malos = @($ids | Where-Object { @($activas.ID) -notcontains $_ })
+    if ($malos.Count -gt 0) { Write-Host "No validos: $($malos -join ', ')" -ForegroundColor Yellow; Pause; return }
+
+    $fecha = Mat-PedirFecha "Fecha de devolucion" (Get-Date -Format "yyyy-MM-dd")
+    if (-not $fecha) { return }
+    $estado = "Disponible"
+    if ((Read-Host "Vuelve danado y va a reparacion? (S/N, ENTER = N)") -eq "S") { $estado = "En reparacion" }
+
+    foreach ($a in $activas) {
+        if ($ids -notcontains $a.ID) { continue }
+        if (-not ($a.PSObject.Properties.Name -contains "FechaDevolucion")) { $a | Add-Member -NotePropertyName FechaDevolucion -NotePropertyValue "" }
+        $a.Estado = "Devuelto"
+        $a.FechaDevolucion = $fecha
+        foreach ($m in $mat) { if ($m.ID -eq $a.MaterialID) { $m.Estado = $estado } }
+    }
+    Mat-Guardar $DB_ASIGMATERIAL $asig $script:AsigCols
+    Mat-Guardar $DB_MATERIALES $mat $script:MatCols
+    Write-Host "Devolucion registrada ($($ids.Count))." -ForegroundColor Green
+    Pause
+}
+
+# ---------- reportes ----------
+function Reportes-Materiales {
+    Clear-Host
+    Write-Host "=== REPORTES DE MATERIALES ===" -ForegroundColor Cyan
+    $inv = @(Mat-Inventario)
+    if ($inv.Count -eq 0) { Write-Host "No hay materiales."; Pause; return }
+    $vigentes = @($inv | Where-Object { $_.Estado -ne "De baja" })
+    $valor = ($vigentes | Measure-Object Precio -Sum).Sum
+    if (-not $valor) { $valor = 0 }
+
+    Write-Host ("Vigentes: {0}   Valor de compra: {1}" -f $vigentes.Count, (Fmt-Num -Valor ([double]$valor)))
+    $inv | Group-Object Estado | Sort-Object Name | Format-Table @{N="Estado";E={$_.Name}}, Count -AutoSize | Out-Host
+
+    Write-Host "Por tipo:"
+    $vigentes | Group-Object Nombre | Sort-Object Name | ForEach-Object {
+        [pscustomobject]@{
+            Material = $_.Name; Total = $_.Count
+            Disponibles = @($_.Group | Where-Object { $_.Estado -eq "Disponible" }).Count
+            Valor = Fmt-Num -Valor ([double]($_.Group | Measure-Object Precio -Sum).Sum)
+        }
+    } | Format-Table -AutoSize | Out-Host
+
+    Write-Host "Prestamos abiertos:"
+    $hoy = (Get-Date).Date
+    $abiertos = @(Mat-Leer $DB_ASIGMATERIAL | Where-Object { Mat-Activa $_ } | ForEach-Object {
+        $a = $_
+        $m = $inv | Where-Object { $_.ID -eq $a.MaterialID } | Select-Object -First 1
+        $dias = ""
+        try { $dias = ($hoy - [datetime]$a.FechaEntrega).Days } catch { }
+        [pscustomobject]@{ Dojo = $a.Dojo; Alumno = $a.AlumnoNombre; MaterialID = $a.MaterialID; Material = $m.Nombre; Entrega = $a.FechaEntrega; Dias = $dias }
+    } | Sort-Object Dojo, Alumno)
+    if ($abiertos.Count -eq 0) { Write-Host "Ninguno." } else { $abiertos | Format-Table -AutoSize | Out-Host }
+
+    if ((Read-Host "Exportar inventario a CSV? (S/N, ENTER = N)") -eq "S") {
+        if (-not (Test-Path -LiteralPath $DIR_REPORTES)) { New-Item -ItemType Directory -Path $DIR_REPORTES | Out-Null }
+        $ruta = Join-Path $DIR_REPORTES ("inventario_{0}.csv" -f (Get-Date -Format "yyyy-MM-dd_HHmm"))
+        $inv | Export-Csv -LiteralPath $ruta -NoTypeInformation -Encoding UTF8 -UseCulture
+        Write-Host "Guardado en $ruta" -ForegroundColor Green
+    }
+    Pause
+}
+
+# ---------- mantenimiento ----------
+function Registrar-ClaseMantenimiento {
+    Clear-Host
+    Write-Host "=== CLASE DE MANTENIMIENTO ===" -ForegroundColor Cyan
+    $dojo = Seleccionar-Dojo
+    if (-not $dojo) { return }
+
+    $inst = @(Mat-Leer $DB_INSTRUCTORES)
+    if ($inst.Count -gt 0) { $inst | Format-Table ID, Nombre -AutoSize | Out-Host }
+    $r = "$(Read-Host 'Responsable: ID de instructor o nombre escrito (ENTER = cancelar)')".Trim()
+    if (-not $r) { return }
+    if ($r -match '^\d+$') {
+        $i = $inst | Where-Object { $_.ID -eq $r } | Select-Object -First 1
+        if (-not $i) { Write-Host "Instructor no encontrado."; Pause; return }
+        $r = "Instructor: $($i.Nombre)"
+    }
+    $fecha = Mat-PedirFecha "Fecha de la clase" (Get-Date -Format "yyyy-MM-dd")
+    if (-not $fecha) { return }
+    $duracion = "$(Read-Host 'Duracion (ej: 2h, 90min)')".Trim()
+    if (-not $duracion) { $duracion = "N/D" }
+    $contenido = Read-Host "Trabajo realizado"
+    $obs = Read-Host "Observaciones (opcional)"
+
+    $mat = @(Mat-Leer $DB_MATERIALES)
+    Mat-Tabla (Mat-Inventario)
+    $usados = @()
+    while ($true) {
+        $t = "$(Read-Host 'Material usado: ID del inventario o nombre externo (ENTER = terminar)')".Trim()
+        if (-not $t) { break }
+        $mid = ""; $ext = $t
+        if ($t -match '^\d+$') {
+            if (@($mat.ID) -notcontains $t) { Write-Host "Ese ID no existe." -ForegroundColor Yellow; continue }
+            $mid = $t; $ext = ""
+        }
+        $c = "$(Read-Host 'Cantidad (ENTER = 1)')".Trim()
+        if (-not $c) { $c = "1" }
+        $usados += [pscustomobject]@{ MaterialID = $mid; MaterialExterno = $ext; Cantidad = $c; DetalleUso = (Read-Host "Detalle de uso") }
+    }
+
+    $alumnos = @(Mat-Leer $DB_ALUMNOS)
+    $delDojo = @($alumnos | Where-Object { "$($_.Dojo)".Trim() -eq $dojo })
+    $delDojo | Sort-Object Nombre | Format-Table ID, Nombre, Kyu -AutoSize | Out-Host
+    $participantes = @()
+    $ids = @("$(Read-Host 'IDs participantes separados por coma (T = todo el dojo; valen IDs de otros dojos)')" -split ',' |
+        ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    if ($ids.Count -eq 1 -and $ids[0] -eq "T") { $ids = @($delDojo | ForEach-Object { $_.ID }) }
+    foreach ($id in ($ids | Select-Object -Unique)) {
+        $al = $alumnos | Where-Object { $_.ID -eq $id } | Select-Object -First 1
+        if ($al) { $participantes += [pscustomobject]@{ AlumnoID = $al.ID; Alumno = $al.Nombre } }
+        else { Write-Host "ID $id no existe, se omite." -ForegroundColor Yellow }
+    }
+    foreach ($n in ("$(Read-Host 'Participantes externos, nombres separados por coma (ENTER = ninguno)')" -split ',')) {
+        if ($n.Trim()) { $participantes += [pscustomobject]@{ AlumnoID = ""; Alumno = $n.Trim() } }
+    }
+
+    Write-Host ("`n{0} | {1} | {2} | materiales: {3} | participantes: {4}" -f $fecha, $dojo, $r, $usados.Count, $participantes.Count)
+    if ((Read-Host "Guardar? (S/N)") -ne "S") { return }
+
+    $clases = @(Mat-Leer $DB_CLASES_MANT)
+    $claseId = Mat-SiguienteID $clases
+    $clases += [pscustomobject]@{ ID = $claseId; Fecha = $fecha; Dojo = $dojo; Responsable = $r; Duracion = $duracion; Contenido = $contenido; Observaciones = $obs }
+    Mat-Guardar $DB_CLASES_MANT $clases $script:ClaseCols
+
+    $filas = @(Mat-Leer $DB_MAT_MANT_USADOS)
+    foreach ($u in $usados) {
+        $filas += [pscustomobject]@{ ID = (Mat-SiguienteID $filas); ClaseMantenimientoID = $claseId; MaterialID = $u.MaterialID
+            MaterialExterno = $u.MaterialExterno; Cantidad = $u.Cantidad; DetalleUso = $u.DetalleUso }
+    }
+    Mat-Guardar $DB_MAT_MANT_USADOS $filas $script:UsoCols
+
+    $filas = @(Mat-Leer $DB_MANT_PARTICIP)
+    foreach ($p in $participantes) {
+        $filas += [pscustomobject]@{ ID = (Mat-SiguienteID $filas); ClaseMantenimientoID = $claseId; AlumnoID = $p.AlumnoID; Alumno = $p.Alumno; Participo = "S" }
+    }
+    Mat-Guardar $DB_MANT_PARTICIP $filas $script:PartCols
+    Write-Host "Clase $claseId registrada." -ForegroundColor Green
+    Pause
+}
+
+function Mostrar-Panel-Materiales {
+    $inv = @(Mat-Inventario)
+    Write-Host "Seccion: Materiales"
+    foreach ($e in @("Disponible","Asignado","En reparacion","Revisar")) {
+        Write-Host ("{0,-14}: {1}" -f $e, @($inv | Where-Object { $_.Estado -eq $e }).Count)
+    }
+}
+
+# ---------- historial (corrige el error al agregar o quitar participantes) ----------
+function Historial-Mantenimiento {
+
+    Clear-Host
+    Write-Host "========================================"
+    Write-Host "HISTORIAL DE MANTENIMIENTO"
+    Write-Host "========================================"
+    Write-Host ""
+
+    if (-not (Test-Path $DB_CLASES_MANT) ) {
+        Write-Host "No hay registro de clases de mantenimiento." -ForegroundColor Yellow
+        Pause
+        return
+    }
+
+    $clases = @(Import-Csv $DB_CLASES_MANT)
+
+    $part = @()
+    if ($DB_MANT_PARTICIP -and (Test-Path $DB_MANT_PARTICIP)) {
+        $part = @(Import-Csv $DB_MANT_PARTICIP)
+    }
+
+    $matUso = @()
+    if ($DB_MAT_MANT_USADOS -and (Test-Path $DB_MAT_MANT_USADOS)) {
+        $matUso = @(Import-Csv $DB_MAT_MANT_USADOS)
+    }
+
+    $mats = @()
+    if ($DB_MATERIALES -and (Test-Path $DB_MATERIALES)) {
+        $mats = @(Import-Csv $DB_MATERIALES)
+    }
+
+    if (-not $clases -or $clases.Count -eq 0) {
+        Write-Host "No hay clases de mantenimiento registradas." -ForegroundColor Yellow
+        Pause
+        return
+    }
+
+    # Normalizar fechas
+    $clases = $clases | ForEach-Object {
+        $f = $null
+        try { $f = [datetime]$_.Fecha } catch { $f = $null }
+        $_ | Add-Member -NotePropertyName FechaObj -NotePropertyValue $f -Force -PassThru
+    }
+
+    # ===== RESUMEN ARRIBA =====
+
+    $totalClases = ($clases | Select-Object -ExpandProperty ID -Unique).Count
+
+    $totalParticipantes = 0
+    if ($part -and $part.Count -gt 0) {
+        $totalParticipantes = ($part | Where-Object { $_.Participo -eq "S" }).Count
+    }
+
+    $totalMaterialesUsados = 0
+    if ($matUso -and $matUso.Count -gt 0) {
+        $totalMaterialesUsados = $matUso.Count
+    }
+
+    $ultimaClase = $clases |
+        Where-Object { $_.FechaObj } |
+        Sort-Object FechaObj -Descending |
+        Select-Object -First 1
+
+    Write-Host ("Total clases registradas : {0}" -f $totalClases)
+    Write-Host ("Total participantes      : {0}" -f $totalParticipantes)
+    Write-Host ("Materiales utilizados    : {0}" -f $totalMaterialesUsados)
+    if ($ultimaClase) {
+        Write-Host ("Ultima clase             : {0}" -f $ultimaClase.FechaObj.ToString("yyyy-MM-dd"))
+    }
+    Write-Host ""
+    Write-Host "----------------------------------------"
+    Write-Host ""
+
+    # ===== TABLA PRINCIPAL =====
+
+    $resumenClases = $clases |
+        Group-Object ID,Fecha,Dojo,Responsable,Duracion |
+        ForEach-Object {
+            $g = $_
+            $id   = $g.Group[0].ID
+            $dojo = $g.Group[0].Dojo
+            $resp = $g.Group[0].Responsable
+            $dur  = $g.Group[0].Duracion
+            $f    = $null
+            try { $f = [datetime]$g.Group[0].Fecha } catch { $f = $null }
+
+            $contenidos = ($g.Group | Select-Object -ExpandProperty Contenido -Unique) -join " / "
+            if ([string]::IsNullOrWhiteSpace($contenidos)) { $contenidos = "(sin detalle)" }
+
+            $countPart = 0
+            if ($part -and $part.Count -gt 0) {
+                $countPart = ($part | Where-Object {
+                    [int]$_.ClaseMantenimientoID -eq [int]$id -and $_.Participo -eq "S"
+                }).Count
+            }
+
+          $countMat = 0
+if ($matUso -and $matUso.Count -gt 0) {
+
+    $matClase = @()
+    foreach ($mu in $matUso) {
+        if ( ([string]$mu.ClaseMantenimientoID).Trim() -eq ([string]$id).Trim() ) {
+            $matClase += $mu
+        }
+    }
+
+    $countMat = $matClase.Count
+}
+
+
+            [pscustomobject]@{
+                ID          = $id
+                Fecha       = $f
+                Dojo        = $dojo
+                Responsable = $resp
+                Duracion    = $dur
+                Part        = $countPart
+                Mat         = $countMat
+                Contenido   = $contenidos
+            }
+        } |
+        Sort-Object Fecha, ID -Descending
+
+    Write-Host "ID  Fecha       Dojo       Responsable                    Dur  Part Mat  Contenido"
+    Write-Host "--  -----       ----       -----------                    ---  ---- ---  ---------"
+
+    foreach ($c in $resumenClases) {
+        $fechaStr = if ($c.Fecha) { $c.Fecha.ToString("yyyy-MM-dd") } else { "" }
+        $respFmt  = $c.Responsable
+        if ($respFmt.Length -gt 28) { $respFmt = $respFmt.Substring(0,28) + "..." }
+
+        Write-Host ("{0,-3} {1,-11} {2,-10} {3,-28} {4,-4} {5,4} {6,4} {7}" -f `
+            $c.ID, $fechaStr, $c.Dojo, $respFmt, $c.Duracion, $c.Part, $c.Mat, $c.Contenido)
+    }
+
+    Write-Host ""
+    $idSel = Read-Host "Ingrese ID para ver detalle (ENTER para volver)"
+    if ([string]::IsNullOrWhiteSpace($idSel)) {
+        return
+    }
+
+    # ===== DETALLE POR ID =====
+
+    $claseDet = $clases | Where-Object { [int]$_.ID -eq [int]$idSel }
+
+    if (-not $claseDet -or $claseDet.Count -eq 0) {
+        Write-Host "ID no encontrado."
+        Pause
+        return
+    }
+
+    $c0 = $claseDet | Select-Object -First 1
+
+    Clear-Host
+    Write-Host "========================================"
+    Write-Host "DETALLE CLASE DE MANTENIMIENTO"
+    Write-Host "========================================"
+    Write-Host ""
+    Write-Host ("ID         : {0}" -f $c0.ID)
+    if ($c0.FechaObj) {
+        Write-Host ("Fecha      : {0}" -f $c0.FechaObj.ToString("yyyy-MM-dd"))
+    } else {
+        Write-Host ("Fecha      : {0}" -f $c0.Fecha)
+    }
+    Write-Host ("Dojo       : {0}" -f $c0.Dojo)
+    Write-Host ("Responsable: {0}" -f $c0.Responsable)
+    Write-Host ("Duracion   : {0}" -f $c0.Duracion)
+    Write-Host ""
+
+    Write-Host "--- ACTIVIDADES / CONTENIDO ---"
+    $contenidosDet = $claseDet | Select-Object -ExpandProperty Contenido -Unique
+    foreach ($ct in $contenidosDet) {
+        if (-not [string]::IsNullOrWhiteSpace($ct)) {
+            Write-Host (" - {0}" -f $ct)
+        }
+    }
+    Write-Host ""
+
+    Write-Host "--- PARTICIPANTES ---"
+    $partClase = @()
+    if ($part -and $part.Count -gt 0) {
+        $partClase = @($part | Where-Object {
+            [int]$_.ClaseMantenimientoID -eq [int]$c0.ID -and $_.Participo -eq "S"
+        })
+        if ($partClase -and $partClase.Count -gt 0) {
+            $i = 1
+            foreach ($p in $partClase) {
+                Write-Host (" {0,2}) {1}" -f $i, $p.Alumno)
+                $i++
+            }
+        } else {
+            Write-Host "(sin participantes registrados)"
+        }
+    } else {
+        Write-Host "(no hay archivo de participantes)"
+    }
+    Write-Host ""
+
+    # Antes de Write-Host "--- MATERIALES UTILIZADOS ---"
+$matClase = @()
+foreach ($mu in $matUso) {
+    if ( ([string]$mu.ClaseMantenimientoID).Trim() -eq ([string]$c0.ID).Trim() ) {
+        $matClase += $mu
+    }
+}
+
+Write-Host "--- MATERIALES UTILIZADOS ---"
+
+$matClase = @()
+foreach ($mu in $matUso) {
+    if ( ([string]$mu.ClaseMantenimientoID).Trim() -eq ([string]$c0.ID).Trim() ) {
+        $matClase += $mu
+    }
+}
+
+if ($matClase -and $matClase.Count -gt 0) {
+    foreach ($mu in $matClase) {
+        $nombreMat = ""
+
+        if ($mu.MaterialID -and $mats -and $mats.Count -gt 0) {
+            $matRow = $mats | Where-Object {
+                ([string]$_.ID).Trim() -eq ([string]$mu.MaterialID).Trim()
+            } | Select-Object -First 1
+
+            if ($matRow) {
+                $nombreMat = "$($matRow.Nombre) $($matRow.Detalle)"
+            }
+        }
+
+        if (-not $nombreMat -and $mu.MaterialExterno) {
+            $nombreMat = $mu.MaterialExterno
+        }
+
+        if (-not $nombreMat) {
+            $nombreMat = "(Material ID $($mu.MaterialID))"
+        }
+
+        $cant = if ($mu.Cantidad) { $mu.Cantidad } else { "1" }
+
+        Write-Host (" - {0} (x{1}) - {2}" -f $nombreMat, $cant, $mu.DetalleUso)
+    }
+}
+else {
+    Write-Host "(sin materiales registrados)"
+}
+
+
+
+
+    Write-Host ""
+    Write-Host "Opciones:"
+    Write-Host "1) Editar contenido"
+    Write-Host "2) Editar duracion"
+    Write-Host "3) Quitar participante"
+    Write-Host "4) Agregar participante"
+    Write-Host "ENTER) Volver"
+    $op = Read-Host "Seleccione opcion"
+
+    switch ($op) {
+        "1" {
+            $nuevoCont = Read-Host "Nuevo contenido (texto libre)"
+            if (-not [string]::IsNullOrWhiteSpace($nuevoCont)) {
+                $clasesAll = @(Import-Csv $DB_CLASES_MANT)
+                foreach ($r in $clasesAll) {
+                    if ($r.ID -eq $c0.ID) {
+                        $r.Contenido = $nuevoCont
+                    }
+                }
+                $clasesAll | Export-Csv $DB_CLASES_MANT -NoTypeInformation -Encoding UTF8
+                Write-Host "Contenido actualizado."
+            }
+            Read-Host "ENTER para continuar" | Out-Null
+        }
+        "2" {
+            $nuevaDur = Read-Host "Nueva duracion (ej: 2, 2h, 3 hr)"
+            if (-not [string]::IsNullOrWhiteSpace($nuevaDur)) {
+                $clasesAll = @(Import-Csv $DB_CLASES_MANT)
+                foreach ($r in $clasesAll) {
+                    if ($r.ID -eq $c0.ID) {
+                        $r.Duracion = $nuevaDur
+                    }
+                }
+                $clasesAll | Export-Csv $DB_CLASES_MANT -NoTypeInformation -Encoding UTF8
+                Write-Host "Duracion actualizada."
+            }
+            Read-Host "ENTER para continuar" | Out-Null
+        }
+        "3" {
+            if (-not (Test-Path $DB_MANT_PARTICIP)) {
+                Write-Host "No hay archivo de participantes." -ForegroundColor Yellow
+                Read-Host "ENTER para continuar" | Out-Null
+            }
+            else {
+                $todosPart = @(Import-Csv $DB_MANT_PARTICIP)
+                $partClase = @($todosPart | Where-Object {
+                    [int]$_.ClaseMantenimientoID -eq [int]$c0.ID -and $_.Participo -eq "S"
+                })
+
+                if (-not $partClase -or $partClase.Count -eq 0) {
+                    Write-Host "No hay participantes para esta clase."
+                    Read-Host "ENTER para continuar" | Out-Null
+                }
+                else {
+                    Write-Host "Seleccione numero de participante a quitar:"
+                    $i = 1
+                    foreach ($p in $partClase) {
+                        Write-Host (" {0,2}) {1}" -f $i, $p.Alumno)
+                        $i++
+                    }
+                    $sel = Read-Host "Numero (ENTER = cancelar)"
+                    if (-not [string]::IsNullOrWhiteSpace($sel)) {
+                        $idx = 0
+                        [int]::TryParse($sel, [ref]$idx) | Out-Null
+                        if ($idx -ge 1 -and $idx -le $partClase.Count) {
+                            $pSel = $partClase[$idx-1]
+                            $confirm = Read-Host ("Quitar a '{0}'? (S/N)" -f $pSel.Alumno)
+                            if ($confirm -eq "S") {
+                                foreach ($r in $todosPart) {
+                                    if ($r.ID -eq $pSel.ID) {
+                                        $r.Participo = "N"
+                                    }
+                                }
+                                $todosPart | Export-Csv $DB_MANT_PARTICIP -NoTypeInformation -Encoding UTF8
+                                Write-Host "Participante marcado como no asistente."
+                            }
+                        }
+                    }
+                    Read-Host "ENTER para continuar" | Out-Null
+                }
+            }
+        }
+        "4" {
+            if (-not (Test-Path $DB_MANT_PARTICIP)) {
+                "ID,ClaseMantenimientoID,AlumnoID,Alumno,Participo" |
+                    Out-File -FilePath $DB_MANT_PARTICIP -Encoding UTF8
+            }
+
+            $todosPart = @(Import-Csv $DB_MANT_PARTICIP)
+
+            $nombreNuevo = Read-Host "Nombre del participante a agregar"
+            if (-not [string]::IsNullOrWhiteSpace($nombreNuevo)) {
+                $nextID = 1
+                if ($todosPart -and $todosPart.Count -gt 0) {
+                    $idsNum = $todosPart | ForEach-Object { [int]($_.ID) } | Sort-Object
+                    $nextID = ($idsNum[-1] + 1)
+                }
+
+                $nuevo = [pscustomobject]@{
+                    ID                  = $nextID
+                    ClaseMantenimientoID= $c0.ID
+                    AlumnoID            = ""
+                    Alumno              = $nombreNuevo
+                    Participo           = "S"
+                }
+
+                $todosPart + $nuevo | Export-Csv $DB_MANT_PARTICIP -NoTypeInformation -Encoding UTF8
+                Write-Host "Participante agregado."
+            }
+            Read-Host "ENTER para continuar" | Out-Null
+        }
+        default {
+        }
+    }
+
+    Pause
+}
+
+
+
+
+
+
+==================================================
+ARCHIVO: niten-mejoras.ps1
+==================================================
+# niten-mejoras.ps1 - Reportes, control de datos y sincronizacion con Google Sheets
+# Se carga desde el script principal. Solo LEE tus CSV; nunca los modifica.
+
+$script:NitenDir = $PSScriptRoot
+
+function Get-Tabla([string]$Archivo) {
+    $ruta = Join-Path $script:NitenDir $Archivo
+    if (-not (Test-Path -LiteralPath $ruta)) { return }
+    if ((Get-Item -LiteralPath $ruta).Length -eq 0) { return }
+    Import-Csv -LiteralPath $ruta -Encoding UTF8
+}
+
+function ConvertTo-Fecha($Texto) {
+    $f = [datetime]::MinValue
+    $formatos = [string[]]@('yyyy-MM-dd','dd-MM-yyyy','dd/MM/yyyy','yyyy-MM-dd HH:mm:ss')
+    if ([datetime]::TryParseExact("$Texto".Trim(), $formatos,
+        [Globalization.CultureInfo]::InvariantCulture, 'None', [ref]$f)) { return $f }
+}
+
+# Pesos chilenos: "45000", "45.000" y "$45.000" valen lo mismo
+function ConvertTo-Monto($Texto) {
+    $t = "$Texto" -replace '[\$\s]', ''
+    if ($t -match '^-?\d{1,3}(\.\d{3})+$') { $t = $t -replace '\.', '' }
+    $n = [decimal]0
+    if ([decimal]::TryParse($t.Replace(',', '.'), 'Number',
+        [Globalization.CultureInfo]::InvariantCulture, [ref]$n)) { return $n }
+    return [decimal]0
+}
+
+function Format-Pesos($n) {
+    $s = ([math]::Abs([decimal]$n)).ToString('N0', [Globalization.CultureInfo]::InvariantCulture).Replace(',', '.')
+    if ($n -lt 0) { "-`$$s" } else { "`$$s" }
+}
+
+function Measure-Monto($Filas, [string]$Campo = 'Monto') {
+    $t = [decimal]0
+    foreach ($f in $Filas) { $t += ConvertTo-Monto $f.$Campo }
+    $t
+}
+
+function Test-EnMes($Texto, [datetime]$Mes) {
+    $f = ConvertTo-Fecha $Texto
+    return ($null -ne $f -and $f.Year -eq $Mes.Year -and $f.Month -eq $Mes.Month)
+}
+
+function Get-AlumnosActivos {
+    $inactivos = @(Get-Tabla 'alumnos_info.csv' | Where-Object { "$($_.Estado)".Trim() -in 'Inactivo','Baja','Retiro' } | ForEach-Object { "$($_.ID)" })
+    Get-Tabla 'alumnos.csv' | Where-Object { "$($_.ID)" -notin $inactivos }
+}
+
+# ---------- Indicadores por dojo ----------
+function Get-ResumenDojos([datetime]$Mes) {
+    $anterior = $Mes.AddMonths(-1)
+    $activos  = @(Get-AlumnosActivos)
+    $asis     = @(Get-Tabla 'asistencias.csv')
+    $pagos    = @(Get-Tabla 'pagos.csv')
+    $gastos   = @(Get-Tabla 'gastos.csv')
+    $instr    = @(Get-Tabla 'pagos_instructor.csv')
+
+    foreach ($d in @(Get-Tabla 'dojos.csv')) {
+        $n = "$($d.Nombre)".Trim()
+        $al = @($activos | Where-Object { "$($_.Dojo)".Trim() -eq $n })
+        $as = @($asis | Where-Object { "$($_.Dojo)".Trim() -eq $n -and (Test-EnMes $_.Fecha $Mes) })
+        $clases = @($as | ForEach-Object { $_.Fecha } | Sort-Object -Unique).Count
+        $pct = 0
+        if ($clases -gt 0 -and $al.Count -gt 0) {
+            $idsAl = @($al | ForEach-Object { "$($_.ID)" })
+            $pres = @($as | Where-Object { "$($_.ID)" -in $idsAl }).Count
+            $pct = [math]::Round(100 * $pres / ($clases * $al.Count))
+        }
+        $pg = @($pagos | Where-Object { "$($_.Dojo)".Trim() -eq $n })
+        $ing    = Measure-Monto @($pg | Where-Object { Test-EnMes $_.Fecha $Mes })
+        $ingAnt = Measure-Monto @($pg | Where-Object { Test-EnMes $_.Fecha $anterior })
+        $gas = Measure-Monto @($gastos | Where-Object { "$($_.Dojo)".Trim() -eq $n -and (Test-EnMes $_.Fecha $Mes) })
+        $ins = Measure-Monto @($instr | Where-Object { "$($_.Dojo)".Trim() -eq $n -and (Test-EnMes $_.FechaPago $Mes) })
+
+        [pscustomobject]@{
+            Dojo = $n; Activos = $al.Count; Clases = $clases; AsistPct = $pct
+            Ingresos = $ing; MesAnterior = $ingAnt; Gastos = $gas
+            Instructores = $ins; Balance = $ing - $gas - $ins
+        }
+    }
+}
+
+# Activos sin mensualidad en el mes, o sin asistir hace 30 dias o mas
+function Get-AlumnosPorAtender([datetime]$Mes) {
+    $asis  = @(Get-Tabla 'asistencias.csv')
+    $pagos = @(Get-Tabla 'pagos.csv')
+    $hoy = (Get-Date).Date
+
+    foreach ($a in @(Get-AlumnosActivos)) {
+        $id = "$($a.ID)"
+        $pago = @($pagos | Where-Object { "$($_.IDAlumno)" -eq $id -and $_.Tipo -eq 'Mensualidad' -and (Test-EnMes $_.Fecha $Mes) }).Count -gt 0
+        $ultima = $asis | Where-Object { "$($_.ID)" -eq $id } | ForEach-Object { ConvertTo-Fecha $_.Fecha } |
+            Sort-Object -Descending | Select-Object -First 1
+        $dias = if ($ultima) { ($hoy - $ultima).Days } else { $null }
+
+        $motivos = @()
+        if (-not $pago) { $motivos += 'Mensualidad sin registrar' }
+        if ($null -eq $dias) { $motivos += 'Sin asistencias' }
+        elseif ($dias -ge 30) { $motivos += "$dias dias sin asistir" }
+        if ($motivos.Count) {
+            [pscustomobject]@{ ID = $id; Nombre = $a.Nombre; Dojo = $a.Dojo; Kyu = $a.Kyu; Motivo = $motivos -join '; ' }
+        }
+    }
+}
+
+# ---------- Control de calidad de datos ----------
+function Get-ProblemasDatos {
+    $alumnos = @(Get-Tabla 'alumnos.csv')
+    $ids = @($alumnos | ForEach-Object { "$($_.ID)" })
+
+    $alumnos | Group-Object ID | Where-Object Count -gt 1 | ForEach-Object { "alumnos.csv: ID $($_.Name) repetido" }
+
+    foreach ($rel in @(@('pagos.csv','IDAlumno'), @('asistencias.csv','ID'), @('becas_descuentos.csv','IDAlumno'),
+                       @('evaluaciones.csv','IDAlumno'), @('torneos_participantes.csv','IDAlumno'))) {
+        $campo = $rel[1]
+        Get-Tabla $rel[0] | Where-Object { "$($_.$campo)" -notin $ids } |
+            ForEach-Object { "$($rel[0]): alumno ID '$($_.$campo)' no existe" }
+    }
+    $hoy = (Get-Date).Date
+    foreach ($b in @(Get-Tabla 'becas_descuentos.csv')) {
+        $fin = ConvertTo-Fecha $b.FechaFin
+        if ($fin -and $b.Estado -eq 'Finalizado' -and $fin -gt $hoy) { "Beca $($b.ID) ($($b.Alumno)): Finalizado, pero vence el $($b.FechaFin)" }
+        if ($fin -and $b.Estado -in 'Activo','Vigente' -and $fin -lt $hoy) { "Beca $($b.ID) ($($b.Alumno)): $($b.Estado), pero vencio el $($b.FechaFin)" }
+    }
+    Get-ChildItem -LiteralPath $script:NitenDir -Filter *.csv | Where-Object Length -eq 0 |
+        ForEach-Object { "$($_.Name): archivo vacio, sin encabezados" }
+}
+
+# ---------- Reporte HTML ----------
+function ConvertTo-TablaHtml($Filas, [string]$Vacio) {
+    $Filas = @($Filas)
+    if (-not $Filas.Count) { return "<p>$Vacio</p>" }
+    $cols = @($Filas[0].PSObject.Properties.Name)
+    $h = '<div class="t"><table><tr>' + (($cols | ForEach-Object { "<th>$_</th>" }) -join '') + '</tr>'
+    foreach ($f in $Filas) {
+        $h += '<tr>' + (($cols | ForEach-Object {
+            $v = $f.$_
+            if ($v -is [decimal]) { "<td class=n>$(Format-Pesos $v)</td>" }
+            else { "<td>$([Net.WebUtility]::HtmlEncode("$v"))</td>" }
+        }) -join '') + '</tr>'
+    }
+    $h + '</table></div>'
+}
+
+function Export-ReporteHtml([datetime]$Mes) {
+    $res = @(Get-ResumenDojos $Mes)
+    $max = [decimal]1
+    foreach ($r in $res) { if ($r.Ingresos -gt $max) { $max = $r.Ingresos } }
+    $barras = ($res | ForEach-Object {
+        $w = [int](100 * $_.Ingresos / $max)
+        "<div class=b><span>$([Net.WebUtility]::HtmlEncode($_.Dojo))</span><i style='width:$($w * 0.6)%'></i>$(Format-Pesos $_.Ingresos)</div>"
+    }) -join "`n"
+    $probl = @(Get-ProblemasDatos | ForEach-Object { [pscustomobject]@{ Detalle = $_ } })
+
+    $html = @"
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dojo Niten $($Mes.ToString('yyyy-MM'))</title>
+<style>
+body{font-family:Georgia,serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#1c2430;background:#fff}
+h1{border-bottom:6px solid #1f3a5f;padding-bottom:.4rem} h2{color:#1f3a5f;margin-top:2rem}
+.t{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid #d5dbe3;padding:.4rem;text-align:left} td.n{text-align:right}
+.b{display:flex;align-items:center;gap:.6rem;margin:.3rem 0}.b span{width:8rem}
+.b i{height:1rem;background:#1f3a5f;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
+<h1>Dojo Niten: informe de $($Mes.ToString('MM/yyyy'))</h1>
+<p>Generado el $(Get-Date -Format 'dd-MM-yyyy HH:mm')</p>
+<h2>Ingresos por dojo</h2>$barras
+<h2>Indicadores</h2>$(ConvertTo-TablaHtml $res 'No hay dojos.')
+<h2>Alumnos por atender</h2>$(ConvertTo-TablaHtml (Get-AlumnosPorAtender $Mes) 'Todos al dia.')
+<h2>Datos por revisar</h2>$(ConvertTo-TablaHtml $probl 'Sin problemas detectados.')
+</html>
+"@
+    $dir = Join-Path $script:NitenDir 'Reportes'
+    if (-not (Test-Path $dir)) { New-Item -ItemType Directory $dir | Out-Null }
+    $ruta = Join-Path $dir "informe_$($Mes.ToString('yyyy-MM')).html"
+    Set-Content -LiteralPath $ruta -Value $html -Encoding UTF8
+    $ruta
+}
+
+# ---------- Google Sheets ----------
+function Sync-GoogleSheets {
+    $cfgRuta = Join-Path $script:NitenDir 'sheets_config.json'
+    if (-not (Test-Path $cfgRuta)) {
+        Write-Host "Falta sheets_config.json (ver LEEME)." -ForegroundColor Yellow
+        return
+    }
+    $cfg = Get-Content $cfgRuta -Raw -Encoding UTF8 | ConvertFrom-Json
+
+    # Columnas sensibles que NO se suben
+    $omitir = @('Salud','Observaciones','ContactoAlt')
+    $hojas = @{}
+    foreach ($csv in Get-ChildItem -LiteralPath $script:NitenDir -Filter *.csv) {
+        $filas = @(Get-Tabla $csv.Name)
+        if ($filas.Count) {
+            $cols = @($filas[0].PSObject.Properties.Name | Where-Object { $_ -notin $omitir })
+        } else {
+            $primera = Get-Content -LiteralPath $csv.FullName -TotalCount 1
+            if (-not $primera) { continue }
+            $cols = @($primera.Replace('"','').Split(',') | Where-Object { $_ -notin $omitir })
+        }
+        $valores = @(, $cols)
+        foreach ($f in $filas) { $valores += , @($cols | ForEach-Object { "$($f.$_)" }) }
+        $hojas[$csv.BaseName] = $valores
+    }
+
+    $res = @(Get-ResumenDojos (Get-Date))
+    if ($res.Count) {
+        $cols = @($res[0].PSObject.Properties.Name)
+        $valores = @(, $cols)
+        foreach ($r in $res) { $valores += , @($cols | ForEach-Object { if ($r.$_ -is [decimal]) { "$([long]$r.$_)" } else { "$($r.$_)" } }) }
+        $hojas['RESUMEN_MES'] = $valores
+    }
+
+    $json = @{ token = $cfg.token; hojas = $hojas } | ConvertTo-Json -Depth 6 -Compress
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        $resp = Invoke-RestMethod -Uri $cfg.url -Method Post -ContentType 'text/plain; charset=utf-8' `
+            -Body ([Text.Encoding]::UTF8.GetBytes($json))
+        if ($resp.ok) { Write-Host "Sheets actualizado: $($resp.hojas) hojas." -ForegroundColor Green }
+        else { Write-Host "Google respondio con error: $($resp.error)$resp" -ForegroundColor Red }
+    } catch {
+        Write-Host "No se pudo sincronizar (los datos locales estan intactos): $($_.Exception.Message)" -ForegroundColor Red
+    }
+}
+
+# ---------- Menu ----------
+function Menu-Informes {
+    $mes = Get-Date
+    while ($true) {
+        Clear-Host
+        Write-Host "=== INFORMES Y NUBE  ($($mes.ToString('MM/yyyy'))) ===" -ForegroundColor Cyan
+        Write-Host "1. Indicadores por dojo`n2. Alumnos por atender`n3. Revisar calidad de datos"
+        Write-Host "4. Informe HTML (imprimible a PDF)`n5. Sincronizar con Google Sheets`nM. Cambiar mes`n0. Volver"
+        switch (Read-Host "Opcion") {
+            '1' { Get-ResumenDojos $mes | ForEach-Object {
+                    foreach ($c in 'Ingresos','MesAnterior','Gastos','Instructores','Balance') { $_.$c = Format-Pesos $_.$c }; $_
+                  } | Format-List | Out-Host }
+            '2' { $l = @(Get-AlumnosPorAtender $mes)
+                  if ($l.Count) { $l | Format-Table -Wrap | Out-Host } else { Write-Host "Todos al dia." } }
+            '3' { $p = @(Get-ProblemasDatos)
+                  if ($p.Count) { $p | ForEach-Object { Write-Host " - $_" -ForegroundColor Yellow } } else { Write-Host "Sin problemas." } }
+            '4' { $r = Export-ReporteHtml $mes; Write-Host $r; Invoke-Item $r }
+            '5' { Sync-GoogleSheets }
+            'm' { $f = ConvertTo-Fecha "$(Read-Host 'Mes (yyyy-MM)')-01"; if ($f) { $mes = $f }; continue }
+            '0' { return }
+        }
+        Read-Host "ENTER para continuar" | Out-Null
+    }
+}
+
+
+
+==================================================
+ARCHIVO: niten-pagos.ps1
+==================================================
+# niten-pagos.ps1 - Reemplaza el registro de pagos (se carga despues de niten-mejoras.ps1)
+
+# Devuelve la beca vigente que mas descuenta sobre el monto (no se acumulan)
+function Get-MejorDescuento($IdAlumno, [decimal]$Base, [datetime]$Fecha) {
+    $mejor = [pscustomobject]@{ Valor = [decimal]0; Detalle = '' }
+    foreach ($b in @(Get-Tabla 'becas_descuentos.csv')) {
+        if ("$($b.IDAlumno)" -ne "$IdAlumno" -or $b.Estado -notin 'Activo','Vigente') { continue }
+        $ini = ConvertTo-Fecha $b.FechaInicio
+        $fin = ConvertTo-Fecha $b.FechaFin
+        if (($ini -and $Fecha.Date -lt $ini) -or ($fin -and $Fecha.Date -gt $fin)) { continue }
+        $porPct = [math]::Round($Base * (ConvertTo-Monto $b.Porcentaje) / 100)
+        $valor = [math]::Min($Base, [math]::Max($porPct, (ConvertTo-Monto $b.MontoFijo)))
+        if ($valor -gt $mejor.Valor) { $mejor = [pscustomobject]@{ Valor = $valor; Detalle = $b.Concepto } }
+    }
+    $mejor
+}
+
+function Select-DeLista([string]$Titulo, [string[]]$Opciones) {
+    while ($true) {
+        Write-Host "`n$Titulo" -ForegroundColor Cyan
+        for ($i = 0; $i -lt $Opciones.Count; $i++) { Write-Host ("{0,2}. {1}" -f ($i + 1), $Opciones[$i]) }
+        $r = "$(Read-Host 'Opcion (0 = cancelar)')".Trim()
+        if ($r -eq '0' -or $r -eq '') { return }
+        $n = 0
+        if ([int]::TryParse($r, [ref]$n) -and $n -ge 1 -and $n -le $Opciones.Count) { return $Opciones[$n - 1] }
+        Write-Host "Opcion invalida." -ForegroundColor Yellow
+    }
+}
+
+function Registrar-Pago {
+    Clear-Host
+    Write-Host "=== REGISTRO DE PAGOS ===" -ForegroundColor Cyan
+    $hoy = Get-Date
+    $pagos = @(Get-Tabla 'pagos.csv')
+    $activos = @(Get-AlumnosActivos)
+
+    # Si el archivo tiene el formato antiguo, no escribir encima
+    if ($pagos.Count -and $pagos[0].PSObject.Properties.Name -notcontains 'IDPago') {
+        Write-Host "pagos.csv tiene un formato antiguo (sin IDPago). Revisalo antes de registrar." -ForegroundColor Red
+        Pause; return
+    }
+
+    $pagaron = @($pagos | Where-Object { $_.Tipo -eq 'Mensualidad' -and (Test-EnMes $_.Fecha $hoy) } | ForEach-Object { "$($_.IDAlumno)" })
+    $pendientes = @($activos | Where-Object { "$($_.ID)" -notin $pagaron })
+    Write-Host "Mensualidad del mes: $($activos.Count - $pendientes.Count) de $($activos.Count) alumnos activos registrados."
+
+    $dojo = Select-DeLista 'Dojo' @(Get-Tabla 'dojos.csv' | ForEach-Object { $_.Nombre.Trim() })
+    if (-not $dojo) { return }
+    $delDojo = @($activos | Where-Object { "$($_.Dojo)".Trim() -eq $dojo } | Sort-Object Nombre)
+    if (-not $delDojo.Count) { Write-Host "No hay alumnos activos en $dojo."; Pause; return }
+
+    Write-Host ""
+    foreach ($a in $delDojo) {
+        $marca = if ("$($a.ID)" -in $pagaron) { 'al dia' } else { 'PENDIENTE' }
+        Write-Host ("{0,4}  {1,-30} {2,-8} {3}" -f $a.ID, $a.Nombre, $a.Kyu, $marca)
+    }
+    $id = "$(Read-Host 'ID del alumno (ENTER = cancelar)')".Trim()
+    $al = $delDojo | Where-Object { "$($_.ID)" -eq $id } | Select-Object -First 1
+    if (-not $al) { if ($id) { Write-Host "ID no encontrado." -ForegroundColor Yellow; Pause }; return }
+
+    $tipo = Select-DeLista 'Tipo de pago' @('Mensualidad','Shinai','Bokuto','Hakama','Gi','Bogu','Kodachi','Tenugui','Obi','Tsuba','Seminario','Torneo','Clase de Prueba','Otro')
+    if (-not $tipo) { return }
+    $concepto = $tipo
+    if ($tipo -eq 'Otro') { $concepto = "$(Read-Host 'Concepto')".Trim(); if (-not $concepto) { return } }
+
+    $previos = @($pagos | Where-Object { "$($_.IDAlumno)" -eq $id -and $_.Concepto -eq $concepto } |
+        Sort-Object { ConvertTo-Fecha $_.Fecha } -Descending)
+    if ($previos.Count) {
+        Write-Host "`nUltimos pagos de ${concepto}:"
+        $previos | Select-Object -First 3 | ForEach-Object { Write-Host "  $($_.Fecha)  $(Format-Pesos (ConvertTo-Monto $_.Monto))" }
+    }
+    # Aviso de duplicado solo cuando corresponde: mismo mes (mensualidad) o mismo dia
+    $dup = @($previos | Where-Object {
+        if ($tipo -eq 'Mensualidad') { Test-EnMes $_.Fecha $hoy }
+        else { $f = ConvertTo-Fecha $_.Fecha; $f -and $f.Date -eq $hoy.Date }
+    })
+    if ($dup.Count -and (Read-Host 'Parece DUPLICADO. Registrar igual? (S/N)') -ne 'S') { return }
+
+    do {
+        $txt = "$(Read-Host 'Monto antes de descuentos (0 = cancelar)')".Trim()
+        if ($txt -eq '0' -or $txt -eq '') { return }
+        $base = ConvertTo-Monto $txt
+        if ($base -le 0) { Write-Host "Monto invalido." -ForegroundColor Yellow }
+    } while ($base -le 0)
+
+    $desc = [decimal]0
+    $obs = "$(Read-Host 'Observaciones (ENTER = ninguna)')".Trim()
+    if ($tipo -eq 'Mensualidad') {
+        $beca = Get-MejorDescuento $id $base $hoy
+        if ($beca.Valor -gt 0 -and (Read-Host "Aplicar '$($beca.Detalle)' por $(Format-Pesos $beca.Valor)? (S/N)") -eq 'S') {
+            $desc = $beca.Valor
+            $obs = "$obs [Base $(Format-Pesos $base); beca -$(Format-Pesos $desc)]".Trim()
+        }
+    }
+    $total = $base - $desc
+
+    Write-Host "`n$($al.Nombre) | $dojo | $concepto | TOTAL $(Format-Pesos $total)"
+    if ((Read-Host 'Confirmar? (S/N)') -ne 'S') { return }
+
+    $max = 0
+    foreach ($p in $pagos) { $n = 0; if ([int]::TryParse($p.IDPago, [ref]$n) -and $n -gt $max) { $max = $n } }
+    $nuevo = [pscustomobject]@{
+        IDPago = $max + 1; IDAlumno = $id; Alumno = $al.Nombre; Dojo = $dojo
+        Fecha = $hoy.ToString('yyyy-MM-dd'); Monto = $total; Concepto = $concepto; Tipo = $tipo; Observaciones = $obs
+    }
+    if (Test-Path $DB_PAGOS) { Copy-Item $DB_PAGOS "$DB_PAGOS.bak" -Force }
+    if ($pagos.Count) { $nuevo | Export-Csv $DB_PAGOS -NoTypeInformation -Encoding UTF8 -Append }
+    else { $nuevo | Export-Csv $DB_PAGOS -NoTypeInformation -Encoding UTF8 }
+    Write-Host "Pago N. $($max + 1) guardado." -ForegroundColor Green
+
+    # Comprobante: si falla, el pago ya quedo guardado
+    if ((Read-Host 'Generar comprobante PDF? (S/N)') -eq 'S') {
+        try {
+            $fono = (Get-Tabla 'alumnos_info.csv' | Where-Object { "$($_.ID)" -eq $id } | Select-Object -First 1).Telefono
+            $r = Generar-ComprobantePDF -Nombre $al.Nombre -ID $id -Dojo $dojo -MontoBase $base -Descuento $desc `
+                -Concepto ($concepto -replace '[\\/:*?"<>|]', '-') -Rol 'Alumno' -Telefono $fono -Tipo $tipo
+            Write-Host "Comprobante: $($r.Ruta)"
+            if (Get-FonoChile $r.Telefono) {
+                Enviar-WhatsAppWeb -Telefono $r.Telefono -Mensaje $r.Mensaje
+                Write-Host "Se abrio WhatsApp Web; adjunta el PDF en el chat."
+            } else { Write-Host "Sin celular valido ('$($r.Telefono)'): no se abre WhatsApp. El PDF quedo guardado." -ForegroundColor Yellow }
+        } catch {
+            Write-Host "No se pudo generar o enviar el comprobante: $($_.Exception.Message)" -ForegroundColor Yellow
+            Write-Host "No registres el pago otra vez."
+        }
+    }
+    Pause
+}
+
+# Celular chileno: 9 digitos que empiezan con 9 (con o sin +56)
+function Get-FonoChile($Telefono) {
+    $t = "$Telefono" -replace '\D', ''
+    $t = $t -replace '^56(?=9\d{8}$)', ''
+    if ($t -match '^9\d{8}$') { "56$t" }
+}
+
+function Enviar-WhatsAppWeb {
+    param([string]$Telefono, [string]$Mensaje)
+    $tel = Get-FonoChile $Telefono
+    if (-not $tel) {
+        if ($Telefono) { Write-Host "Numero '$Telefono' no valido: no se abre WhatsApp." -ForegroundColor Yellow }
+        return
+    }
+    Start-Process "https://wa.me/${tel}?text=$([uri]::EscapeDataString($Mensaje))"
+}
+
+
+
+==================================================
+ARCHIVO: niten-paneles.ps1
+==================================================
+# niten-paneles.ps1 : dashboard, mensualidades, proyeccion e indicadores.
+# Cargar AL FINAL (usa niten-mejoras, niten-pagos, niten-finanzas y niten-materiales).
+
+# Una sola fuente para todos los ingresos y gastos
+function Get-Movimientos {
+    foreach ($p in @(Get-Tabla 'pagos.csv')) {
+        $f = ConvertTo-Fecha $p.Fecha
+        if ($f) { [pscustomobject]@{ Clase = 'Ingreso'; Concepto = "$($p.Tipo)"; Dojo = "$($p.Dojo)".Trim(); Fecha = $f; Valor = ConvertTo-Monto $p.Monto; IDAlumno = "$($p.IDAlumno)" } }
+    }
+    foreach ($par in @(@('seminario_inscritos_base.csv','Seminario (inscripcion)'), @('seminario_inscritos.csv','Seminario (actividades)'))) {
+        foreach ($s in @(Get-Tabla $par[0])) {
+            $f = ConvertTo-Fecha $s.FechaPago
+            $v = ConvertTo-Monto $s.MontoPagado
+            if ($f -and $v -gt 0) { [pscustomobject]@{ Clase = 'Ingreso'; Concepto = $par[1]; Dojo = "$($s.Dojo)".Trim(); Fecha = $f; Valor = $v; IDAlumno = "$($s.AlumnoID)" } }
+        }
+    }
+    foreach ($g in @(Get-Tabla 'gastos.csv')) {
+        $f = ConvertTo-Fecha $g.Fecha
+        if ($f) { [pscustomobject]@{ Clase = 'Gasto'; Concepto = "$($g.Concepto)"; Dojo = "$($g.Dojo)".Trim(); Fecha = $f; Valor = ConvertTo-Monto $g.Monto; IDAlumno = '' } }
+    }
+    foreach ($i in @(Get-Tabla 'pagos_instructor.csv')) {
+        $f = ConvertTo-Fecha $i.FechaPago
+        if ($f) { [pscustomobject]@{ Clase = 'Gasto'; Concepto = 'Instructores'; Dojo = "$($i.Dojo)".Trim(); Fecha = $f; Valor = ConvertTo-Monto $i.Monto; IDAlumno = '' } }
+    }
+}
+
+function Panel-Suma($Filas) { Measure-Monto @($Filas) 'Valor' }
+
+# Reemplaza la de niten-mejoras: suma seminarios y no pierde montos sin dojo
+function Get-ResumenDojos([datetime]$Mes) {
+    $mov = @(Get-Movimientos)
+    $delMes = @($mov | Where-Object { $_.Fecha.Year -eq $Mes.Year -and $_.Fecha.Month -eq $Mes.Month })
+    $ant = $Mes.AddMonths(-1)
+    $delAnt = @($mov | Where-Object { $_.Clase -eq 'Ingreso' -and $_.Fecha.Year -eq $ant.Year -and $_.Fecha.Month -eq $ant.Month })
+    $activos = @(Get-AlumnosActivos)
+    $asis = @(Get-Tabla 'asistencias.csv' | Where-Object { Test-EnMes $_.Fecha $Mes })
+    $nombres = @(Get-Tabla 'dojos.csv' | ForEach-Object { "$($_.Nombre)".Trim() })
+
+    foreach ($n in @($nombres) + 'Otros') {
+        if ($n -eq 'Otros') {
+            $m = @($delMes | Where-Object { $nombres -notcontains $_.Dojo })
+            $a = @($delAnt | Where-Object { $nombres -notcontains $_.Dojo })
+            if (-not $m.Count -and -not $a.Count) { continue }
+        } else {
+            $m = @($delMes | Where-Object { $_.Dojo -eq $n })
+            $a = @($delAnt | Where-Object { $_.Dojo -eq $n })
+        }
+        $al = @($activos | Where-Object { "$($_.Dojo)".Trim() -eq $n })
+        $as = @($asis | Where-Object { "$($_.Dojo)".Trim() -eq $n })
+        $clases = @($as | ForEach-Object { $_.Fecha } | Sort-Object -Unique).Count
+        $pct = 0
+        if ($clases -gt 0 -and $al.Count -gt 0) {
+            $ids = @($al | ForEach-Object { "$($_.ID)" })
+            $pct = [math]::Round(100 * @($as | Where-Object { $ids -contains "$($_.ID)" }).Count / ($clases * $al.Count))
+        }
+        $ing = Panel-Suma @($m | Where-Object { $_.Clase -eq 'Ingreso' })
+        $gas = Panel-Suma @($m | Where-Object { $_.Clase -eq 'Gasto' -and $_.Concepto -ne 'Instructores' })
+        $ins = Panel-Suma @($m | Where-Object { $_.Clase -eq 'Gasto' -and $_.Concepto -eq 'Instructores' })
+        [pscustomobject]@{ Dojo = $n; Activos = $al.Count; Clases = $clases; AsistPct = $pct; Ingresos = $ing
+            MesAnterior = (Panel-Suma $a); Gastos = $gas; Instructores = $ins; Balance = $ing - $gas - $ins }
+    }
+}
+
+# Reemplaza la de niten-finanzas: incluye inscripciones y abonos parciales
+function Get-Desglose([datetime]$Mes) {
+    Get-Movimientos | Where-Object { $_.Fecha.Year -eq $Mes.Year -and $_.Fecha.Month -eq $Mes.Month } |
+        Group-Object Clase, Concepto | ForEach-Object {
+            [pscustomobject]@{ Clase = $_.Group[0].Clase; Concepto = $_.Group[0].Concepto; Cantidad = $_.Count; Total = Panel-Suma $_.Group }
+        } | Sort-Object Clase, @{e='Total';Descending=$true}
+}
+
+function Panel-PedirMes {
+    $t = "$(Read-Host 'Mes (yyyy-MM, ENTER = actual)')".Trim()
+    if (-not $t) { return (Get-Date) }
+    $f = ConvertTo-Fecha "$t-01"
+    if (-not $f) { Write-Host "Mes no valido, se usa el actual." -ForegroundColor Yellow; return (Get-Date) }
+    return $f
+}
+
+function Dashboard-General {
+    Clear-Host
+    Write-Host "=== DASHBOARD GENERAL ===" -ForegroundColor Cyan
+    $hoy = Get-Date
+    $mov = @(Get-Movimientos)
+    foreach ($p in @(@("Mes $($hoy.ToString('MM/yyyy'))", @($mov | Where-Object { $_.Fecha.Year -eq $hoy.Year -and $_.Fecha.Month -eq $hoy.Month })),
+                     @("Anio $($hoy.Year)", @($mov | Where-Object { $_.Fecha.Year -eq $hoy.Year })))) {
+        $ing = Panel-Suma @($p[1] | Where-Object { $_.Clase -eq 'Ingreso' })
+        $gas = Panel-Suma @($p[1] | Where-Object { $_.Clase -eq 'Gasto' -and $_.Concepto -ne 'Instructores' })
+        $ins = Panel-Suma @($p[1] | Where-Object { $_.Clase -eq 'Gasto' -and $_.Concepto -eq 'Instructores' })
+        Write-Host "`n$($p[0])"
+        Write-Host ("  Ingresos {0}   Gastos {1}   Instructores {2}" -f (Format-Pesos $ing), (Format-Pesos $gas), (Format-Pesos $ins))
+        $color = if (($ing - $gas - $ins) -lt 0) { 'Red' } else { 'Green' }
+        Write-Host ("  Balance  {0}" -f (Format-Pesos ($ing - $gas - $ins))) -ForegroundColor $color
+    }
+    Write-Host ""
+    Show-Pesos (Get-ResumenDojos $hoy | Select-Object Dojo, Activos, AsistPct, Ingresos, Balance) 'Ingresos','Balance'
+
+    $pagaron = @($mov | Where-Object { $_.Concepto -eq 'Mensualidad' -and $_.Fecha.Year -eq $hoy.Year -and $_.Fecha.Month -eq $hoy.Month } | ForEach-Object { $_.IDAlumno })
+    $activos = @(Get-AlumnosActivos)
+    Write-Host "Alumnos activos            : $($activos.Count)"
+    Write-Host "Sin mensualidad registrada : $(@($activos | Where-Object { $pagaron -notcontains "$($_.ID)" }).Count)  (detalle en opcion 11)"
+    Write-Host "Materiales prestados       : $(@(Get-Tabla 'asignaciones_material.csv' | Where-Object { Mat-Activa $_ }).Count)"
+    Write-Host "Materiales en reparacion   : $(@(Get-Tabla 'materiales.csv' | Where-Object { $_.Estado -eq 'En reparacion' }).Count)"
+    $prox = @(Get-Tabla 'torneos.csv' | ForEach-Object { ConvertTo-Fecha $_.Fecha } | Where-Object { $_ -ge $hoy.Date } | Sort-Object)
+    if ($prox.Count) { Write-Host "Proximo torneo             : $($prox[0].ToString('dd-MM-yyyy')) (en $(($prox[0] - $hoy.Date).Days) dias)" }
+    else { Write-Host "Proximo torneo             : (no definido)" }
+    Pause
+}
+
+function Estado-Mensualidades {
+    Clear-Host
+    Write-Host "=== ESTADO DE MENSUALIDADES ===" -ForegroundColor Cyan
+    $mes = Panel-PedirMes
+    $mens = @(Get-Movimientos | Where-Object { $_.Concepto -eq 'Mensualidad' })
+    $asis = @(Get-Tabla 'asistencias.csv' | Where-Object { Test-EnMes $_.Fecha $mes })
+    $ini = Get-Date -Year $mes.Year -Month $mes.Month -Day 1
+    $becas = @(Get-Tabla 'becas_descuentos.csv' | Where-Object { $_.Estado -in 'Activo','Vigente' })
+
+    $filas = @(foreach ($a in @(Get-AlumnosActivos | Sort-Object Dojo, Nombre)) {
+        $id = "$($a.ID)"
+        $suyos = @($mens | Where-Object { $_.IDAlumno -eq $id })
+        $delMes = @($suyos | Where-Object { $_.Fecha.Year -eq $mes.Year -and $_.Fecha.Month -eq $mes.Month })
+        $ultimo = $suyos | Sort-Object Fecha | Select-Object -Last 1
+        $libre = @($becas | Where-Object {
+            $desde = ConvertTo-Fecha $_.FechaInicio; $hasta = ConvertTo-Fecha $_.FechaFin
+            "$($_.IDAlumno)" -eq $id -and (ConvertTo-Monto $_.Porcentaje) -ge 100 -and
+            (-not $desde -or $desde -lt $ini.Date.AddMonths(1)) -and (-not $hasta -or $hasta -ge $ini.Date)
+        }).Count -gt 0
+        $estado = if ($delMes.Count) { 'Pagado' } elseif ($libre) { 'Liberado' } else { 'Pendiente' }
+        [pscustomobject]@{ ID = $id; Nombre = $a.Nombre; Dojo = $a.Dojo; Pagado = Panel-Suma $delMes
+            UltimoPago = $(if ($ultimo) { $ultimo.Fecha.ToString('yyyy-MM-dd') } else { '' })
+            Asistencias = @($asis | Where-Object { "$($_.ID)" -eq $id }).Count; Estado = $estado }
+    })
+
+    foreach ($e in 'Pendiente','Pagado','Liberado') {
+        $l = @($filas | Where-Object { $_.Estado -eq $e })
+        Write-Host "`n--- $e ($($l.Count)) ---"
+        if ($l.Count) { Show-Pesos ($l | Select-Object ID, Nombre, Dojo, Pagado, UltimoPago, Asistencias) 'Pagado' }
+    }
+
+    Write-Host "`nMENSUALIDADES COBRADAS POR ANIO Y MES"
+    $formato = "{0,-5}" + ((1..12 | ForEach-Object { "{$_,9}" }) -join "") + "{13,11}"
+    Write-Host ($formato -f 'Anio','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','TOTAL')
+    foreach ($anio in @($mens | ForEach-Object { $_.Fecha.Year } | Sort-Object -Unique)) {
+        $delAnio = @($mens | Where-Object { $_.Fecha.Year -eq $anio })
+        $v = @($anio) + @(1..12 | ForEach-Object { $m = $_; Panel-Suma @($delAnio | Where-Object { $_.Fecha.Month -eq $m }) }) + @(Panel-Suma $delAnio)
+        Write-Host ($formato -f $v)
+    }
+    Pause
+}
+
+# Promedios de los 3 ultimos meses COMPLETOS (el mes en curso no se cuenta)
+function Proyeccion-Financiera {
+    Clear-Host
+    Write-Host "=== PROYECCION FINANCIERA ===" -ForegroundColor Cyan
+    $hoy = Get-Date
+    $fin = (Get-Date -Year $hoy.Year -Month $hoy.Month -Day 1).Date
+    $ini = $fin.AddMonths(-3)
+    $mov = @(Get-Movimientos | Where-Object { $_.Fecha -ge $ini -and $_.Fecha -lt $fin })
+    if (-not $mov.Count) { Write-Host "No hay movimientos entre $($ini.ToString('MM/yyyy')) y $($fin.AddDays(-1).ToString('MM/yyyy'))."; Pause; return }
+    $n = @($mov | ForEach-Object { $_.Fecha.ToString('yyyy-MM') } | Sort-Object -Unique).Count
+    $ing = @($mov | Where-Object { $_.Clase -eq 'Ingreso' })
+    $gas = @($mov | Where-Object { $_.Clase -eq 'Gasto' })
+    $ingProm = [math]::Round((Panel-Suma $ing) / $n)
+    $gasProm = [math]::Round((Panel-Suma $gas) / $n)
+
+    $porDojo = @($mov | Group-Object Dojo | Sort-Object Name | ForEach-Object {
+        $i = [math]::Round((Panel-Suma @($_.Group | Where-Object { $_.Clase -eq 'Ingreso' })) / $n)
+        $g = [math]::Round((Panel-Suma @($_.Group | Where-Object { $_.Clase -eq 'Gasto' })) / $n)
+        [pscustomobject]@{ Dojo = $_.Name; IngresoMes = $i; GastoMes = $g; Balance = $i - $g }
+    })
+
+    $mens = @($ing | Where-Object { $_.Concepto -eq 'Mensualidad' })
+    $cuotas = @($mens).Count
+    $cuota = if ($cuotas) { [math]::Round((Panel-Suma $mens) / $cuotas) } else { 0 }
+    $necesarios = if ($cuota -gt 0) { [math]::Ceiling($gasProm / $cuota) } else { 'sin datos' }
+    $recurrente = Panel-Suma $mens
+    $extra = (Panel-Suma $ing) - $recurrente
+
+    # Becas vigentes hoy: solo la mayor de cada alumno, igual que al cobrar
+    $impacto = [decimal]0
+    foreach ($a in @(Get-AlumnosActivos)) { $impacto += (Get-MejorDescuento $a.ID $cuota $hoy).Valor }
+
+    $resumen = @(
+        [pscustomobject]@{ Indicador = 'Ingreso mensual estimado'; Valor = Format-Pesos $ingProm }
+        [pscustomobject]@{ Indicador = 'Gasto mensual estimado (con instructores)'; Valor = Format-Pesos $gasProm }
+        [pscustomobject]@{ Indicador = 'Balance estimado'; Valor = Format-Pesos ($ingProm - $gasProm) }
+        [pscustomobject]@{ Indicador = 'Mensualidad promedio cobrada'; Valor = Format-Pesos $cuota }
+        [pscustomobject]@{ Indicador = 'Mensualidades por mes para cubrir gastos'; Valor = "$necesarios" }
+        [pscustomobject]@{ Indicador = 'Descuento mensual por becas (estimado)'; Valor = Format-Pesos $impacto }
+        [pscustomobject]@{ Indicador = 'Mensualidades en el periodo'; Valor = Format-Pesos $recurrente }
+        [pscustomobject]@{ Indicador = 'Otros ingresos en el periodo'; Valor = Format-Pesos $extra }
+    )
+    Write-Host "Base: $($ini.ToString('MM/yyyy')) a $($fin.AddDays(-1).ToString('MM/yyyy')), $n mes(es) con datos."
+    $resumen | Format-Table -AutoSize | Out-Host
+    Show-Pesos $porDojo 'IngresoMes','GastoMes','Balance'
+
+    if ((Read-Host 'Guardar reporte HTML? (S/N)') -eq 'S') {
+        $dir = Join-Path $script:NitenDir 'Reportes'
+        if (-not (Test-Path $dir)) { New-Item -ItemType Directory $dir | Out-Null }
+        $ruta = Join-Path $dir "proyeccion_$($hoy.ToString('yyyy-MM-dd_HHmm')).html"
+        "<!doctype html><meta charset=utf-8><style>body{font-family:sans-serif}table{border-collapse:collapse}th,td{border:1px solid #999;padding:4px 8px}td.n{text-align:right}</style><h1>Proyeccion financiera</h1>" +
+            (ConvertTo-TablaHtml $resumen 'Sin datos.') + "<h2>Por dojo</h2>" + (ConvertTo-TablaHtml $porDojo 'Sin datos.') |
+            Set-Content $ruta -Encoding UTF8
+        Write-Host $ruta -ForegroundColor Green
+        Invoke-Item $ruta
+    }
+    Pause
+}
+
+function Menu-IndicadoresAlumnoDojo {
+    Clear-Host
+    Write-Host "=== INDICADORES POR ALUMNO Y DOJO ===" -ForegroundColor Cyan
+    Write-Host "1. Mensuales`n2. Anuales`n0. Volver"
+    $sub = Read-Host 'Opcion'
+    if ($sub -notin '1','2') { return }
+    if ($sub -eq '1') {
+        $mes = Panel-PedirMes
+        $desde = (Get-Date -Year $mes.Year -Month $mes.Month -Day 1).Date; $hasta = $desde.AddMonths(1); $meses = 1
+        $titulo = $mes.ToString('MM/yyyy')
+    } else {
+        $t = "$(Read-Host 'Anio (ENTER = actual)')".Trim()
+        $anio = if ($t -match '^20\d{2}$') { [int]$t } else { (Get-Date).Year }
+        $desde = (Get-Date -Year $anio -Month 1 -Day 1).Date; $hasta = $desde.AddYears(1)
+        $meses = if ($anio -eq (Get-Date).Year) { (Get-Date).Month } else { 12 }
+        $titulo = "$anio"
+    }
+    $t = "$(Read-Host 'Asistencias minimas por mes para considerarla buena (ENTER = 4)')".Trim()
+    $umbral = if ($t -match '^\d{1,2}$' -and [int]$t -gt 0) { [int]$t } else { 4 }
+
+    $mov = @(Get-Movimientos | Where-Object { $_.Fecha -ge $desde -and $_.Fecha -lt $hasta })
+    $asis = @(Get-Tabla 'asistencias.csv' | Where-Object { $f = ConvertTo-Fecha $_.Fecha; $f -and $f -ge $desde -and $f -lt $hasta })
+    $alumnos = @(Get-Tabla 'alumnos.csv')
+    $conPago = @($mov | ForEach-Object { $_.IDAlumno })
+    $veces = @{}
+    foreach ($r in $asis) { $veces["$($r.ID)"] = 1 + $veces["$($r.ID)"] }
+    # Activo en el periodo: asistio o pago algo
+    $activos = @($alumnos | Where-Object { $veces["$($_.ID)"] -or $conPago -contains "$($_.ID)" })
+
+    $tabla = @(foreach ($d in @(Get-Tabla 'dojos.csv' | ForEach-Object { "$($_.Nombre)".Trim() })) {
+        $al = @($activos | Where-Object { "$($_.Dojo)".Trim() -eq $d })
+        $m = @($mov | Where-Object { $_.Dojo -eq $d })
+        $ing = Panel-Suma @($m | Where-Object { $_.Clase -eq 'Ingreso' })
+        $gas = Panel-Suma @($m | Where-Object { $_.Clase -eq 'Gasto' })
+        $total = 0; $buenos = 0
+        foreach ($a in $al) { $c = [int]$veces["$($a.ID)"]; $total += $c; if ($c / $meses -ge $umbral) { $buenos++ } }
+        $na = $al.Count
+        [pscustomobject]@{ Dojo = $d; Activos = $na
+            AsisPorMes = $(if ($na) { [math]::Round($total / $na / $meses, 1) } else { 0 })
+            BuenaAsis = $(if ($na) { "$([math]::Round(100 * $buenos / $na))%" } else { '-' })
+            Ingresos = $ing; Gastos = $gas
+            IngresoPorAlumno = $(if ($na) { [math]::Round($ing / $na) } else { 0 })
+            CostoPorAlumno = $(if ($na) { [math]::Round($gas / $na) } else { 0 })
+            Margen = $(if ($ing -gt 0) { "$([math]::Round(100 * ($ing - $gas) / $ing))%" } else { '-' }) }
+    })
+    Write-Host "`n--- DOJOS $titulo ---"
+    Show-Pesos ($tabla | Sort-Object @{e={ $_.Ingresos - $_.Gastos };Descending=$true}) 'Ingresos','Gastos','IngresoPorAlumno','CostoPorAlumno'
+
+    Write-Host "--- INGRESOS POR TIPO ---"
+    $total = Panel-Suma @($mov | Where-Object { $_.Clase -eq 'Ingreso' })
+    $tipos = @($mov | Where-Object { $_.Clase -eq 'Ingreso' } | Group-Object Concepto | ForEach-Object {
+        $v = Panel-Suma $_.Group
+        [pscustomobject]@{ Tipo = $_.Name; Ingreso = $v; Porcentaje = $(if ($total -gt 0) { "$([math]::Round(100 * $v / $total))%" } else { '-' }) }
+    } | Sort-Object Ingreso -Descending)
+    if ($tipos.Count) { Show-Pesos $tipos 'Ingreso' } else { Write-Host "Sin ingresos." }
+
+    if ($activos.Count -and $total -gt 0) {
+        $t = "$(Read-Host 'Abandono mensual estimado en % para el valor de vida (ENTER = 5)')".Trim()
+        $churn = ConvertTo-Monto $t
+        if ($churn -le 0 -or $churn -gt 100) { $churn = 5 }
+        $mensual = $total / $activos.Count / $meses
+        Write-Host ("Ingreso mensual por alumno: {0}   Permanencia: {1} meses   Valor de vida: {2}" -f (Format-Pesos $mensual), [math]::Round(100 / $churn, 1), (Format-Pesos ($mensual * 100 / $churn)))
+    }
+    Pause
+}
+
+
+
+==================================================
+ARCHIVO: niten-recordatorios.ps1
+==================================================
+# niten-recordatorios.ps1
+# Alumnos sin pago de mensualidad en el mes actual, con aviso por WhatsApp
+
+function Recordar-Mensualidades {
+    Clear-Host
+    Write-Host "=== RECORDATORIO DE MENSUALIDAD ===" -ForegroundColor Cyan
+    Write-Host ""
+
+    if (-not (Test-Path $DB_ALUMNOS) -or -not (Test-Path $DB_PAGOS)) {
+        Write-Host "Faltan alumnos.csv o pagos.csv."
+        Pause
+        return
+    }
+
+    $mes = Get-Date -Format "yyyy-MM"
+    $info = @(if (Test-Path $DB_ALUMNOS_INFO) { Import-Csv $DB_ALUMNOS_INFO })
+
+    # se considera la fecha en que se registro el pago
+    $pagaron = @(Import-Csv $DB_PAGOS |
+        Where-Object { "$($_.Tipo)".Trim() -eq "Mensualidad" -and "$($_.Fecha)".StartsWith($mes) } |
+        ForEach-Object { "$($_.IDAlumno)".Trim() })
+
+    $pendientes = @(foreach ($a in Import-Csv $DB_ALUMNOS) {
+        $i = $info | Where-Object { $_.ID -eq $a.ID } | Select-Object -First 1
+        if ($i.Estado -eq "Inactivo") { continue }
+        if ($pagaron -contains "$($a.ID)".Trim()) { continue }
+        [pscustomobject]@{
+            ID       = $a.ID
+            Nombre   = $a.Nombre
+            Dojo     = $a.Dojo
+            Telefono = $i.Telefono
+        }
+    })
+
+    if ($pendientes.Count -eq 0) {
+        Write-Host "No hay mensualidades pendientes este mes." -ForegroundColor Green
+        Pause
+        return
+    }
+
+    $pendientes | Sort-Object Dojo, Nombre | Format-Table -AutoSize | Out-Host
+
+    while ($true) {
+        $id = Read-Host "ID para enviar recordatorio (ENTER = volver)"
+        if ([string]::IsNullOrWhiteSpace($id)) { return }
+
+        $p = $pendientes | Where-Object { $_.ID -eq $id.Trim() } | Select-Object -First 1
+        if (-not $p) { Write-Host "Ese ID no esta en la lista."; continue }
+        if (-not $p.Telefono) { Write-Host "$($p.Nombre) no tiene telefono registrado."; continue }
+
+        $msg = "Hola $($p.Nombre), te recordamos que la mensualidad de este mes figura pendiente. Si ya pagaste, avisanos. Gracias!"
+        Enviar-WhatsAppWeb -Telefono $p.Telefono -Mensaje $msg
+    }
+}
+
+
+
+==================================================
+ARCHIVO: niten-respaldos.ps1
+==================================================
+# niten-respaldos.ps1
+# Respaldo y restauracion de los CSV del sistema
+
+$DIR_RESPALDOS = Join-Path $BASE "Respaldos"
+
+function Crear-RespaldoNiten {
+    param(
+        [string]$Etiqueta = "manual",
+        [int]$Conservar = 30
+    )
+
+    $csv = @(Get-ChildItem -LiteralPath $BASE -Filter *.csv -File)
+    if ($csv.Count -eq 0) { return $null }
+
+    if (-not (Test-Path -LiteralPath $DIR_RESPALDOS)) {
+        New-Item -ItemType Directory -Path $DIR_RESPALDOS | Out-Null
+    }
+
+    $nombre  = "niten_{0}_{1}.zip" -f (Get-Date -Format "yyyyMMdd_HHmmss"), $Etiqueta
+    $destino = Join-Path $DIR_RESPALDOS $nombre
+    Compress-Archive -LiteralPath $csv.FullName -DestinationPath $destino -Force
+
+    # la limpieza solo afecta a los respaldos automaticos
+    Get-ChildItem -LiteralPath $DIR_RESPALDOS -Filter "niten_*_auto.zip" |
+        Sort-Object Name -Descending |
+        Select-Object -Skip $Conservar |
+        Remove-Item
+
+    return $destino
+}
+
+function Restaurar-RespaldoNiten {
+    Clear-Host
+    Write-Host "=== RESTAURAR RESPALDO ===" -ForegroundColor Cyan
+
+    $zips = @(Get-ChildItem -Path $DIR_RESPALDOS -Filter "niten_*.zip" -ErrorAction SilentlyContinue |
+        Sort-Object Name -Descending | Select-Object -First 15)
+
+    if ($zips.Count -eq 0) {
+        Write-Host "No hay respaldos."
+        Pause
+        return
+    }
+
+    for ($i = 0; $i -lt $zips.Count; $i++) {
+        Write-Host ("{0,2}. {1}" -f ($i + 1), $zips[$i].Name)
+    }
+
+    $op = Read-Host "Numero a restaurar (ENTER = cancelar)"
+    [int]$n = 0
+    if (-not [int]::TryParse($op, [ref]$n) -or $n -lt 1 -or $n -gt $zips.Count) { return }
+
+    $conf = Read-Host "Se sobrescribiran los CSV actuales. Escriba SI para confirmar"
+    if ($conf -cne "SI") { return }
+
+    try {
+        # copia del estado actual antes de tocar nada
+        Crear-RespaldoNiten -Etiqueta "antes_restaurar" | Out-Null
+        Expand-Archive -LiteralPath $zips[$n - 1].FullName -DestinationPath $BASE -Force
+        Write-Host "Respaldo restaurado." -ForegroundColor Green
+    }
+    catch {
+        Write-Host "Error al restaurar: $($_.Exception.Message)" -ForegroundColor Red
+    }
+    Pause
+}
+
+function Menu-Respaldos {
+    while ($true) {
+        Clear-Host
+        Write-Host "=== RESPALDOS ===" -ForegroundColor Cyan
+        Write-Host "1. Crear respaldo ahora"
+        Write-Host "2. Restaurar un respaldo"
+        Write-Host "0. Volver"
+
+        switch (Read-Host "Opcion") {
+            "1" {
+                try {
+                    $ruta = Crear-RespaldoNiten
+                    if ($ruta) { Write-Host "Creado: $ruta" -ForegroundColor Green }
+                    else       { Write-Host "No hay CSV para respaldar." }
+                }
+                catch { Write-Host "Error: $($_.Exception.Message)" -ForegroundColor Red }
+                Pause
+            }
+            "2" { Restaurar-RespaldoNiten }
+            "0" { return }
+        }
+    }
+}
+
+# Respaldo automatico: uno por dia, al abrir el sistema
+try {
+    $hoy = Get-Date -Format "yyyyMMdd"
+    if (-not (Test-Path (Join-Path $DIR_RESPALDOS "niten_${hoy}_*_auto.zip"))) {
+        Crear-RespaldoNiten -Etiqueta "auto" | Out-Null
+    }
+}
+catch {
+    Write-Warning "No se pudo crear el respaldo automatico: $($_.Exception.Message)"
+    Start-Sleep -Seconds 3
+}
+
+
+
+==================================================
+ARCHIVO: niten-seminarios.ps1
+==================================================
+# niten-seminarios.ps1 : inscripciones, cobros y reportes de seminarios.
+# Cargar DESPUES de niten-materiales.ps1 (usa sus funciones Mat-*).
+
+$script:SemCols = @("ID","Nombre","FechaInicio","FechaFin","Lugar","ValorBase","Estado","Observaciones")
+$script:ActCols = @("ID","SeminarioID","Tipo","Nombre","Fecha","Lugar","Costo","Estado")
+$script:InsTail = @("AlumnoID","Alumno","Dojo","EstadoInscripcion","EstadoPago","MontoPagado","FechaPago","TipoParticipante","Observaciones")
+
+function Sem-Monto($Texto) { $n = Mat-Numero $Texto; if ($null -eq $n) { return [decimal]0 }; return $n }
+function Sem-Lista($Texto) { "$Texto" -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique }
+
+# Todo lo cobrable de un seminario: inscripcion base (B) y actividades (A)
+function Sem-Lineas($Sem) {
+    $acts = @{}
+    foreach ($a in @(Mat-Leer $DB_SEMINARIO_ACTIVIDADES | Where-Object { $_.SeminarioID -eq $Sem.ID })) { $acts["$($a.ID)"] = $a }
+    $origen = @()
+    foreach ($r in @(Mat-Leer $DB_SEMINARIO_INSCRITOS_BASE | Where-Object { $_.SeminarioID -eq $Sem.ID })) {
+        $origen += ,@("B", $r, "Inscripcion seminario", (Sem-Monto $Sem.ValorBase))
+    }
+    foreach ($r in @(Mat-Leer $DB_SEMINARIO_INSCRITOS | Where-Object { $acts.ContainsKey("$($_.ActividadID)") })) {
+        $a = $acts["$($r.ActividadID)"]
+        $origen += ,@("A", $r, $a.Nombre, (Sem-Monto $a.Costo))
+    }
+    foreach ($o in $origen) {
+        $r = $o[1]; $valor = $o[3]; $pagado = Sem-Monto $r.MontoPagado
+        $saldo = [Math]::Max([decimal]0, $valor - $pagado)
+        if ($r.EstadoPago -eq "Pagado" -or $r.EstadoInscripcion -match 'Anulad|Cancel|Retirad') { $saldo = [decimal]0 }
+        [pscustomobject]@{ Clave = "$($o[0])$($r.ID)"; Concepto = $o[2]; Alumno = $r.Alumno; Dojo = $r.Dojo
+            Valor = $valor; Pagado = $pagado; Saldo = $saldo; FechaPago = $r.FechaPago }
+    }
+}
+
+function Sem-Tabla($Lineas) {
+    @($Lineas) | Sort-Object Dojo, Alumno, Concepto |
+        Format-Table Clave, Alumno, Dojo, Concepto, @{N="Valor";E={ Fmt-Num $_.Valor }}, @{N="Pagado";E={ Fmt-Num $_.Pagado }}, @{N="Saldo";E={ Fmt-Num $_.Saldo }}, FechaPago -AutoSize | Out-Host
+}
+
+# ---------- inscripciones ----------
+function Sem-Inscribir($Ruta, $Campo, $Valor, $Titulo) {
+    Clear-Host
+    Write-Host "=== INSCRIPCION: $Titulo ===" -ForegroundColor Cyan
+    $alumnos = @(Mat-Leer $DB_ALUMNOS)
+    $texto = "$(Read-Host 'Filtrar alumnos por nombre o dojo (ENTER = todos)')".Trim()
+    $vista = @($alumnos | Where-Object { "$($_.Nombre) $($_.Dojo)" -match [regex]::Escape($texto) })
+    $vista | Sort-Object Dojo, Nombre | Format-Table ID, Nombre, Dojo, Kyu -AutoSize | Out-Host
+    $ids = @(Sem-Lista (Read-Host "IDs de alumnos separados por coma (ENTER = ninguno)"))
+    $invitados = @(Sem-Lista (Read-Host "Invitados externos, nombres separados por coma (ENTER = ninguno)"))
+    $origenInv = ""
+    if ($invitados.Count -gt 0) { $origenInv = Read-Host "Dojo o institucion de los invitados" }
+
+    $filas = @(Mat-Leer $Ruta)
+    $deEste = @($filas | Where-Object { $_.$Campo -eq $Valor })
+    $nuevos = @()
+    foreach ($id in $ids) {
+        $al = $alumnos | Where-Object { $_.ID -eq $id } | Select-Object -First 1
+        if (-not $al) { Write-Host "ID $id no existe." -ForegroundColor Yellow; continue }
+        if (@($deEste | Where-Object { $_.AlumnoID -eq $id }).Count -gt 0) { Write-Host "$($al.Nombre) ya estaba inscrito." -ForegroundColor Yellow; continue }
+        $nuevos += [pscustomobject]@{ AlumnoID = $al.ID; Alumno = $al.Nombre; Dojo = $al.Dojo; Tipo = "Alumno" }
+    }
+    foreach ($n in $invitados) {
+        if (@($deEste | Where-Object { $_.Alumno -eq $n -and $_.Dojo -eq $origenInv }).Count -gt 0) { Write-Host "$n ya estaba inscrito." -ForegroundColor Yellow; continue }
+        $nuevos += [pscustomobject]@{ AlumnoID = ""; Alumno = $n; Dojo = $origenInv; Tipo = "Invitado" }
+    }
+    foreach ($p in $nuevos) {
+        $fila = [ordered]@{ ID = (Mat-SiguienteID $filas); $Campo = $Valor; AlumnoID = $p.AlumnoID; Alumno = $p.Alumno; Dojo = $p.Dojo
+            EstadoInscripcion = "Inscrito"; EstadoPago = "Pendiente"; MontoPagado = 0; FechaPago = ""; TipoParticipante = $p.Tipo; Observaciones = "" }
+        $filas += [pscustomobject]$fila
+    }
+    if ($nuevos.Count -gt 0) { Mat-Guardar $Ruta $filas (@("ID", $Campo) + $script:InsTail) }
+    Write-Host "Inscritos: $($nuevos.Count)" -ForegroundColor Green
+    Pause
+}
+
+function Inscribir-AlumnoSeminarioBase {
+    param([string]$SeminarioID)
+    $s = Mat-Leer $DB_SEMINARIOS | Where-Object { $_.ID -eq $SeminarioID } | Select-Object -First 1
+    if (-not $s) { Write-Host "Seminario no encontrado."; Pause; return }
+    Sem-Inscribir $DB_SEMINARIO_INSCRITOS_BASE "SeminarioID" $SeminarioID $s.Nombre
+}
+
+function Inscribir-AlumnoSeminario {
+    param([string]$ActividadID, [string]$SeminarioID)
+    $a = Mat-Leer $DB_SEMINARIO_ACTIVIDADES | Where-Object { $_.ID -eq $ActividadID } | Select-Object -First 1
+    if (-not $a) { Write-Host "Actividad no encontrada."; Pause; return }
+    Sem-Inscribir $DB_SEMINARIO_INSCRITOS "ActividadID" $ActividadID $a.Nombre
+}
+
+# ---------- cobros ----------
+function Sem-Aplicar($Clave, $NuevoPagado, $Valor, $Fecha) {
+    if ($Clave.StartsWith("B")) { $ruta = $DB_SEMINARIO_INSCRITOS_BASE; $campo = "SeminarioID" }
+    else { $ruta = $DB_SEMINARIO_INSCRITOS; $campo = "ActividadID" }
+    $filas = @(Mat-Leer $ruta)
+    foreach ($f in $filas) {
+        if ($f.ID -ne $Clave.Substring(1)) { continue }
+        $f.MontoPagado = $NuevoPagado
+        $f.FechaPago = $Fecha
+        if ($NuevoPagado -ge $Valor) { $f.EstadoPago = "Pagado" }
+        elseif ($NuevoPagado -gt 0) { $f.EstadoPago = "Parcial" }
+        else { $f.EstadoPago = "Pendiente"; $f.FechaPago = "" }
+    }
+    Mat-Guardar $ruta $filas (@("ID", $campo) + $script:InsTail)
+}
+
+function Sem-Cobrar($Sem) {
+    Clear-Host
+    Write-Host "=== COBRAR: $($Sem.Nombre) ===" -ForegroundColor Cyan
+    $deudas = @(Sem-Lineas $Sem | Where-Object { $_.Saldo -gt 0 })
+    if ($deudas.Count -eq 0) { Write-Host "No hay saldos pendientes."; Pause; return }
+    Sem-Tabla $deudas
+    $claves = @(Sem-Lista (Read-Host "Clave(s) a cobrar, ej: B1,A3 (ENTER = cancelar)"))
+    if ($claves.Count -eq 0) { return }
+    $sel = @($deudas | Where-Object { $claves -contains $_.Clave })
+    if ($sel.Count -ne $claves.Count) { Write-Host "Hay claves no validas." -ForegroundColor Yellow; Pause; return }
+
+    $total = ($sel | Measure-Object Saldo -Sum).Sum
+    $abono = $null
+    if ($sel.Count -eq 1) {
+        $t = "$(Read-Host "Monto recibido (ENTER = saldo $total)")".Trim()
+        if ($t) {
+            $abono = Mat-Numero $t
+            if ($null -eq $abono -or $abono -le 0 -or $abono -gt $total) { Write-Host "Monto no valido (1 a $total)." -ForegroundColor Yellow; Pause; return }
+            $total = $abono
+        }
+    }
+    $fecha = Mat-PedirFecha "Fecha de pago" (Get-Date -Format "yyyy-MM-dd")
+    if (-not $fecha) { return }
+    if ((Read-Host "Registrar $total ? (S/N)") -ne "S") { return }
+    foreach ($l in $sel) {
+        $suma = if ($null -ne $abono) { $abono } else { $l.Saldo }
+        Sem-Aplicar $l.Clave ($l.Pagado + $suma) $l.Valor $fecha
+    }
+    Write-Host "Pago registrado." -ForegroundColor Green
+    Pause
+}
+
+function Menu-PagosSeminario {
+    $s = Seleccionar-Seminario
+    if ($s) { Sem-Cobrar $s }
+}
+
+function Editar-PagosSeminario {
+    $s = Seleccionar-Seminario
+    if (-not $s) { return }
+    Clear-Host
+    Write-Host "=== CORREGIR PAGOS: $($s.Nombre) ===" -ForegroundColor Cyan
+    $lineas = @(Sem-Lineas $s)
+    Sem-Tabla $lineas
+    $c = "$(Read-Host 'Clave a corregir (ENTER = cancelar)')".Trim()
+    $l = $lineas | Where-Object { $_.Clave -eq $c } | Select-Object -First 1
+    if (-not $l) { return }
+    $n = Mat-Numero (Read-Host "Total pagado correcto (actual $($l.Pagado))")
+    if ($null -eq $n) { Write-Host "Monto no valido."; Pause; return }
+    $f = Mat-PedirFecha "Fecha de pago" (Get-Date -Format "yyyy-MM-dd")
+    if (-not $f) { return }
+    Sem-Aplicar $l.Clave $n $l.Valor $f
+    Write-Host "Corregido." -ForegroundColor Green
+    Pause
+}
+
+# ---------- actividades y seminarios ----------
+# Incluye actividades ya cerradas, para poder cobrar o inscribir despues de la fecha
+function Seleccionar-ActividadSeminario {
+    param([string]$SeminarioID)
+    $acts = @(Mat-Leer $DB_SEMINARIO_ACTIVIDADES | Where-Object { $_.SeminarioID -eq $SeminarioID -and $_.Estado -ne "Cancelado" })
+    if ($acts.Count -eq 0) { Write-Host "Este seminario no tiene actividades."; Pause; return $null }
+    $acts | Sort-Object Fecha | Format-Table ID, Tipo, Nombre, Fecha, Costo, Estado -AutoSize | Out-Host
+    $id = "$(Read-Host 'ID de actividad (ENTER = cancelar)')".Trim()
+    return ($acts | Where-Object { $_.ID -eq $id } | Select-Object -First 1)
+}
+
+function Editar-ActividadSeminario {
+    param([string]$SeminarioID)
+    $a = Seleccionar-ActividadSeminario -SeminarioID $SeminarioID
+    if (-not $a) { return }
+    $filas = @(Mat-Leer $DB_SEMINARIO_ACTIVIDADES)
+    $f = $filas | Where-Object { $_.ID -eq $a.ID } | Select-Object -First 1
+    foreach ($c in @("Nombre","Lugar")) { $v = "$(Read-Host "$c [$($f.$c)]")".Trim(); if ($v) { $f.$c = $v } }
+    $d = Mat-PedirFecha "Fecha" "$($f.Fecha)"
+    if ($null -ne $d) { $f.Fecha = $d }
+    $v = "$(Read-Host "Costo [$($f.Costo)]")".Trim()
+    if ($v) { $n = Mat-Numero $v; if ($null -ne $n) { $f.Costo = $n } else { Write-Host "Costo no valido, se mantiene." } }
+    Mat-Guardar $DB_SEMINARIO_ACTIVIDADES $filas $script:ActCols
+    # Un cambio de costo recalcula el estado de pago de sus inscritos
+    foreach ($r in @(Mat-Leer $DB_SEMINARIO_INSCRITOS | Where-Object { $_.ActividadID -eq $f.ID -and (Sem-Monto $_.MontoPagado) -gt 0 })) {
+        Sem-Aplicar "A$($r.ID)" (Sem-Monto $r.MontoPagado) (Sem-Monto $f.Costo) $r.FechaPago
+    }
+    Write-Host "Actividad actualizada." -ForegroundColor Green
+    Pause
+}
+
+function Eliminar-ActividadSeminario {
+    param([string]$SeminarioID)
+    if (-not $SeminarioID) { $s = Seleccionar-Seminario; if (-not $s) { return }; $SeminarioID = $s.ID }
+    $a = Seleccionar-ActividadSeminario -SeminarioID $SeminarioID
+    if (-not $a) { return }
+    $ins = @(Mat-Leer $DB_SEMINARIO_INSCRITOS)
+    $suyos = @($ins | Where-Object { $_.ActividadID -eq $a.ID })
+    if (@($suyos | Where-Object { (Sem-Monto $_.MontoPagado) -gt 0 }).Count -gt 0) {
+        Write-Host "Tiene pagos registrados: no se elimina. Corrija los pagos primero." -ForegroundColor Yellow; Pause; return
+    }
+    if ((Read-Host "Eliminar '$($a.Nombre)' y sus $($suyos.Count) inscripciones? (S/N)") -ne "S") { return }
+    Mat-Guardar $DB_SEMINARIO_INSCRITOS @($ins | Where-Object { $_.ActividadID -ne $a.ID }) (@("ID","ActividadID") + $script:InsTail)
+    Mat-Guardar $DB_SEMINARIO_ACTIVIDADES @(Mat-Leer $DB_SEMINARIO_ACTIVIDADES | Where-Object { $_.ID -ne $a.ID }) $script:ActCols
+    Write-Host "Actividad eliminada." -ForegroundColor Green
+    Pause
+}
+
+function Menu-ActividadesSeminario {
+    while ($true) {
+        Clear-Host
+        Write-Host "=== ACTIVIDADES DE SEMINARIO ===" -ForegroundColor Cyan
+        Write-Host "1) Agregar  2) Listar  3) Editar  4) Eliminar  ENTER) Volver"
+        $op = Read-Host "Opcion"
+        if (-not $op) { return }
+        $s = Seleccionar-Seminario
+        if (-not $s) { continue }
+        switch ($op) {
+            "1" { Agregar-ActividadSeminario -SeminarioID ([int]$s.ID) }
+            "2" { Listar-ActividadesSeminario -SeminarioID ([int]$s.ID) }
+            "3" { Editar-ActividadSeminario -SeminarioID $s.ID }
+            "4" { Eliminar-ActividadSeminario -SeminarioID $s.ID }
+        }
+    }
+}
+
+function Eliminar-Seminario {
+    $s = Seleccionar-Seminario
+    if (-not $s) { return }
+    if (@(Sem-Lineas $s | Where-Object { $_.Pagado -gt 0 }).Count -gt 0) {
+        if ((Read-Host "Tiene pagos: no se borra. Marcarlo como Cancelado? (S/N)") -ne "S") { return }
+        $filas = @(Mat-Leer $DB_SEMINARIOS)
+        foreach ($f in $filas) { if ($f.ID -eq $s.ID) { $f.Estado = "Cancelado" } }
+        Mat-Guardar $DB_SEMINARIOS $filas $script:SemCols
+    } else {
+        if ((Read-Host "Eliminar '$($s.Nombre)' con sus actividades e inscritos? (S/N)") -ne "S") { return }
+        $ids = @(Mat-Leer $DB_SEMINARIO_ACTIVIDADES | Where-Object { $_.SeminarioID -eq $s.ID } | ForEach-Object { $_.ID })
+        Mat-Guardar $DB_SEMINARIO_INSCRITOS @(Mat-Leer $DB_SEMINARIO_INSCRITOS | Where-Object { $ids -notcontains $_.ActividadID }) (@("ID","ActividadID") + $script:InsTail)
+        Mat-Guardar $DB_SEMINARIO_INSCRITOS_BASE @(Mat-Leer $DB_SEMINARIO_INSCRITOS_BASE | Where-Object { $_.SeminarioID -ne $s.ID }) (@("ID","SeminarioID") + $script:InsTail)
+        Mat-Guardar $DB_SEMINARIO_ACTIVIDADES @(Mat-Leer $DB_SEMINARIO_ACTIVIDADES | Where-Object { $_.SeminarioID -ne $s.ID }) $script:ActCols
+        Mat-Guardar $DB_SEMINARIOS @(Mat-Leer $DB_SEMINARIOS | Where-Object { $_.ID -ne $s.ID }) $script:SemCols
+    }
+    Write-Host "Listo." -ForegroundColor Green
+    Pause
+}
+
+# ---------- reportes ----------
+function Sem-Resumen($Lineas, $Campo) {
+    @($Lineas) | Group-Object $Campo | Sort-Object Name | ForEach-Object {
+        [pscustomobject]@{ $Campo = $_.Name; Inscripciones = $_.Count
+            Recaudado = ($_.Group | Measure-Object Pagado -Sum).Sum; Pendiente = ($_.Group | Measure-Object Saldo -Sum).Sum }
+    }
+}
+
+# Devuelve la ruta del PDF, o del HTML si Word no esta disponible
+function Generar-ReporteSeminario {
+    param([string]$SeminarioID)
+    $s = Mat-Leer $DB_SEMINARIOS | Where-Object { $_.ID -eq $SeminarioID } | Select-Object -First 1
+    if (-not $s) { return $null }
+    $l = @(Sem-Lineas $s | Sort-Object Dojo, Alumno, Concepto)
+    $html = "<html><head><meta charset='UTF-8'><style>body{font-family:Arial;font-size:10pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:4px}</style></head><body>"
+    $html += "<h2>DOJO NITEN</h2><h3>$([System.Net.WebUtility]::HtmlEncode($s.Nombre)) ($($s.FechaInicio) a $($s.FechaFin))</h3>"
+    $bloques = [ordered]@{
+        "Resumen por concepto" = @(Sem-Resumen $l "Concepto")
+        "Resumen por dojo"     = @(Sem-Resumen $l "Dojo")
+        "Saldos pendientes"    = @($l | Where-Object { $_.Saldo -gt 0 } | Select-Object Alumno, Dojo, Concepto, Valor, Pagado, Saldo)
+        "Detalle"              = @($l | Select-Object Alumno, Dojo, Concepto, Valor, Pagado, Saldo, FechaPago)
+    }
+    foreach ($t in $bloques.Keys) {
+        $html += "<h3>$t</h3>"
+        if (@($bloques[$t]).Count -eq 0) { $html += "<p>Sin registros.</p>" }
+        else { $html += ($bloques[$t] | ConvertTo-Html -Fragment) -join "`n" }
+    }
+    $html += "</body></html>"
+
+    $dir = Join-Path $DIR_REPORTES "Reporte-Seminario"
+    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    $base = Join-Path $dir ("Seminario_{0}_{1}" -f $s.ID, (Get-Date -Format "yyyy-MM-dd_HHmmss"))
+    Set-Content -LiteralPath "$base.html" -Value $html -Encoding UTF8
+    $word = $null
+    try {
+        $word = New-Object -ComObject Word.Application
+        $doc = $word.Documents.Open("$base.html")
+        $doc.SaveAs([ref][string]"$base.pdf", [ref]17)
+        $doc.Close()
+        return "$base.pdf"
+    } catch {
+        return "$base.html"
+    } finally {
+        if ($word) { $word.Quit() }
+    }
+}
+
+function Menu-ReportesSeminario {
+    while ($true) {
+        Clear-Host
+        Write-Host "=== REPORTES DE SEMINARIO ===" -ForegroundColor Cyan
+        Write-Host "1) Deudores  2) Recaudacion  3) Generar PDF  ENTER) Volver"
+        $op = Read-Host "Opcion"
+        if (-not $op) { return }
+        $s = Seleccionar-Seminario
+        if (-not $s) { continue }
+        $l = @(Sem-Lineas $s)
+        switch ($op) {
+            "1" { $d = @($l | Where-Object { $_.Saldo -gt 0 }); if ($d.Count) { Sem-Tabla $d } else { Write-Host "Sin deudores." } }
+            "2" {
+                Sem-Resumen $l "Concepto" | Format-Table -AutoSize | Out-Host
+                Sem-Resumen $l "Dojo" | Format-Table -AutoSize | Out-Host
+                Write-Host ("Recaudado: {0}   Pendiente: {1}" -f (Fmt-Num -Valor ([double]($l | Measure-Object Pagado -Sum).Sum)), (Fmt-Num -Valor ([double]($l | Measure-Object Saldo -Sum).Sum)))
+            }
+            "3" { Write-Host "Generado: $(Generar-ReporteSeminario -SeminarioID $s.ID)" -ForegroundColor Green }
+        }
+        Pause
+    }
+}
+
+
+
+==================================================
+ARCHIVO: niten-torneos.ps1
+==================================================
+# niten-torneos.ps1 - Cobro de inscripciones y resumen (cargar despues de niten-mejoras.ps1)
+# No cambia el formato de torneos.csv: el script original espera Fecha como dd-MM-yyyy.
+
+function Mostrar-Panel-Torneos {
+    $prox = Get-Tabla 'torneos.csv' | ForEach-Object {
+        $f = ConvertTo-Fecha $_.Fecha
+        if ($f -and $f -ge (Get-Date).Date) { [pscustomobject]@{ Nombre = $_.Nombre; Dia = $f } }
+    } | Sort-Object Dia | Select-Object -First 1
+    Write-Host "Seccion: Torneos"
+    if ($prox) { Write-Host "Proximo: $($prox.Nombre) ($($prox.Dia.ToString('dd-MM-yyyy')))" }
+    else { Write-Host "Sin torneos proximos." }
+}
+
+function Get-ResumenTorneos {
+    $part = @(Get-Tabla 'torneos_participantes.csv')
+    foreach ($t in @(Get-Tabla 'torneos.csv')) {
+        $p = @($part | Where-Object { "$($_.IDTorneo)" -eq "$($t.ID)" })
+        # la inscripcion se cobra una vez por alumno, aunque tenga varias categorias
+        $ins = @($p.IDAlumno | Sort-Object -Unique)
+        $pag = @($p | Where-Object { "$($_.EstadoPago)".Trim() -eq 'PAGADO' } | ForEach-Object { $_.IDAlumno } | Sort-Object -Unique)
+        $costo = ConvertTo-Monto $t.CostoInscripcion
+        [pscustomobject]@{
+            ID = $t.ID; Torneo = $t.Nombre; Fecha = $t.Fecha; Inscritos = $ins.Count; Pagados = $pag.Count
+            Recaudado = $costo * $pag.Count; Pendiente = $costo * ($ins.Count - $pag.Count)
+            Medallas = @($p | Where-Object { "$($_.Medalla)".Trim() }).Count
+        }
+    }
+}
+
+function Show-ResumenTorneos {
+    Clear-Host
+    Write-Host "=== RESUMEN DE TORNEOS ===" -ForegroundColor Cyan
+    Get-ResumenTorneos | ForEach-Object { $_.Recaudado = Format-Pesos $_.Recaudado; $_.Pendiente = Format-Pesos $_.Pendiente; $_ } |
+        Format-Table -AutoSize | Out-Host
+    Pause
+}
+
+# Registra el cobro (una sola vez) y marca todas las categorias del alumno
+function Set-InscripcionPagada($Torneo, [string]$IdAlumno) {
+    $part = @(Get-Tabla 'torneos_participantes.csv')
+    $suyas = @($part | Where-Object { "$($_.IDTorneo)" -eq "$($Torneo.ID)" -and "$($_.IDAlumno)" -eq $IdAlumno })
+    if (-not $suyas.Count) { return "El alumno no esta inscrito." }
+
+    $pagos = @(Get-Tabla 'pagos.csv')
+    if ($pagos.Count -and $pagos[0].PSObject.Properties.Name -notcontains 'IDPago') { return "pagos.csv tiene formato antiguo; revisalo." }
+    $marca = "(ID $($Torneo.ID))"
+    $yaCobrado = @($pagos | Where-Object { "$($_.IDAlumno)" -eq $IdAlumno -and $_.Tipo -eq 'Torneo' -and "$($_.Observaciones)".Contains($marca) }).Count
+    $costo = ConvertTo-Monto $Torneo.CostoInscripcion
+    $al = Get-Tabla 'alumnos.csv' | Where-Object { "$($_.ID)" -eq $IdAlumno } | Select-Object -First 1
+    $msg = "Marcado como PAGADO."
+
+    if (-not $yaCobrado -and $costo -gt 0) {
+        $max = 0
+        foreach ($p in $pagos) { $n = 0; if ([int]::TryParse($p.IDPago, [ref]$n) -and $n -gt $max) { $max = $n } }
+        $ruta = Join-Path $script:NitenDir 'pagos.csv'
+        if (Test-Path $ruta) { Copy-Item $ruta "$ruta.bak" -Force }
+        $nuevo = [pscustomobject]@{
+            IDPago = $max + 1; IDAlumno = $IdAlumno; Alumno = $al.Nombre; Dojo = $al.Dojo
+            Fecha = (Get-Date).ToString('yyyy-MM-dd'); Monto = $costo; Concepto = "Torneo: $($Torneo.Nombre)"; Tipo = 'Torneo'
+            Observaciones = "Pago inscripcion torneo $($Torneo.Nombre) $marca"
+        }
+        if ($pagos.Count) { $nuevo | Export-Csv $ruta -NoTypeInformation -Encoding UTF8 -Append }
+        else { $nuevo | Export-Csv $ruta -NoTypeInformation -Encoding UTF8 }
+        $msg = "Cobro de $(Format-Pesos $costo) registrado."
+    } elseif ($yaCobrado) { $msg = "Ya estaba cobrado: solo se actualizo el estado." }
+
+    foreach ($r in $suyas) { $r.EstadoPago = 'PAGADO' }
+    $rutaPart = Join-Path $script:NitenDir 'torneos_participantes.csv'
+    Copy-Item $rutaPart "$rutaPart.bak" -Force
+    $part | Export-Csv $rutaPart -NoTypeInformation -Encoding UTF8
+    $msg
+}
+
+function Control-PagosTorneo {
+    $torneo = Seleccionar-Torneo
+    if (-not $torneo) { return }
+    while ($true) {
+        Clear-Host
+        Write-Host "=== PAGOS: $($torneo.Nombre) ===" -ForegroundColor Cyan
+        $alumnos = @(Get-Tabla 'alumnos.csv')
+        $lista = @(Get-Tabla 'torneos_participantes.csv' | Where-Object { "$($_.IDTorneo)" -eq "$($torneo.ID)" } |
+            Group-Object IDAlumno | ForEach-Object {
+                $id = $_.Name
+                [pscustomobject]@{
+                    ID = $id
+                    Nombre = ($alumnos | Where-Object { "$($_.ID)" -eq $id } | Select-Object -First 1).Nombre
+                    Categorias = ($_.Group.Categoria | Where-Object { $_ }) -join ', '
+                    Estado = $(if (@($_.Group | Where-Object { "$($_.EstadoPago)".Trim() -ne 'PAGADO' }).Count) { 'PENDIENTE' } else { 'PAGADO' })
+                }
+            } | Sort-Object Estado, Nombre)
+        if (-not $lista.Count) { Write-Host "Sin inscritos."; Pause; return }
+        $lista | Format-Table -AutoSize | Out-Host
+        Write-Host "Costo: $(Format-Pesos (ConvertTo-Monto $torneo.CostoInscripcion))  |  Pendientes: $(@($lista | Where-Object Estado -eq 'PENDIENTE').Count)"
+        $id = "$(Read-Host 'ID que paga (ENTER = volver)')".Trim()
+        if (-not $id) { return }
+        if ((Read-Host "Confirmar pago del ID $id? (S/N)") -eq 'S') { Write-Host (Set-InscripcionPagada $torneo $id); Pause }
+    }
+}
+
